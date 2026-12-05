@@ -64,10 +64,10 @@ p{max-width:62ch}
 .btn.p{background:var(--ink);color:#fff;padding-right:8px;box-shadow:0 8px 18px -12px rgba(22,23,27,.6)}
 .btn.p .go{width:32px;height:32px;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .3s var(--ease)}
 .btn.p .go .ic{width:16px;height:16px;stroke-width:2.2}
-.btn.p:hover{background:#000;transform:translateY(-1px)}
-.btn.p:hover .go{transform:translateX(2px)}
+.btn.p:hover{background:#000;transform:scale(1.06)}
+.btn.p:hover .go{transform:none}
 .btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.btn.g:hover{border-color:#cfccc5;transform:translateY(-1px)}
+.btn.g:hover{border-color:#cfccc5;transform:scale(1.06)}
 .btn.sm{height:40px;font-size:14px;padding:0 16px}
 .btn.p.sm{padding-right:6px}.btn.p.sm .go{width:28px;height:28px}
 .btn .ic{width:18px;height:18px}
@@ -132,14 +132,10 @@ p{max-width:62ch}
 .badge small{color:var(--mut);font-size:12px}
 
 /* hero: soft colour accents */
-.hero.sheet{background:
-  radial-gradient(60% 70% at 0% 0%,rgba(255,48,40,.055),transparent 70%),
-  radial-gradient(55% 75% at 100% 100%,rgba(0,159,227,.09),transparent 70%),
-  linear-gradient(180deg,#fff 0%,var(--sheet) 100%)}
-.hero::before{inset:-20% -8% auto auto;width:46%;height:90%;background:radial-gradient(closest-side,rgba(0,159,227,.10),transparent)}
-.hero::after{content:"";position:absolute;left:-6%;bottom:-30%;width:40%;height:60%;background:radial-gradient(closest-side,rgba(255,48,40,.06),transparent);pointer-events:none}
+.hero.sheet{background:#fff}
+.hero::before,.hero::after{display:none}
 .h-copy .kicker{padding:8px 14px 8px 12px;border-radius:999px;background:linear-gradient(90deg,var(--red-t),var(--blue-t));border:1px solid rgba(0,159,227,.12);color:#4a5360}
-.h-copy h1 .w:last-child>span,.h-copy h1 .hl{background:linear-gradient(100deg,#1b6fa8 0%,#009fe3 55%,#3fb7e8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-copy h1 .w:last-child>span,.h-copy h1 .hl{background:none;color:#14aef0}
 .figs{gap:12px;border-top:0;padding-top:0}
 .figs>div{padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid var(--line2);box-shadow:0 1px 2px rgba(22,23,27,.03);transition:transform .3s var(--ease),box-shadow .3s}
 .figs>div:nth-child(odd){background:linear-gradient(180deg,#fff,var(--red-t))}
@@ -157,7 +153,6 @@ p{max-width:62ch}
 .badge{animation:hFloat 6s ease-in-out infinite}
 .badge .dot{--pc:rgba(31,157,92,.35);animation:hPulse 2.4s ease-out infinite}
 .badge .dot.off{--pc:rgba(217,58,50,.35)}
-.h-copy h1 .w:last-child>span{background-size:200% 100%;animation:hShine 8s ease-in-out infinite}
 .h-copy .kicker::before{animation:hDots 3s ease-in-out infinite}
 .hero::before,.hero::after{animation:hBlob 16s ease-in-out infinite}
 .hero::after{animation-delay:-8s}
@@ -165,11 +160,46 @@ p{max-width:62ch}
 .frame{transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
 .h-media:hover .frame{transform:translateY(-4px);box-shadow:0 2px 4px rgba(22,23,27,.05),0 40px 70px -34px rgba(0,100,160,.35)}
 .btn.p .go{transition:transform .35s var(--ease)}
-.btn.p:hover .go{transform:translateX(4px)}
+.btn.p:hover{transform:scale(1.06)}
 .btn.g:hover{border-color:rgba(0,159,227,.4);color:#0b7fb6;background:var(--blue-t)}
 .figs>div b{transition:transform .3s var(--ease)}
 .figs>div:hover b{transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){.badge,.badge .dot,.h-copy h1 .w:last-child>span,.h-copy .kicker::before,.hero::before,.hero::after,.h-media::before{animation:none!important}}
+/* hero intro on load */
+@keyframes inUp{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes inFade{from{opacity:0}to{opacity:1}}
+@keyframes inDown{from{opacity:0;translate:0 -14px}to{opacity:1;translate:0 0}}
+@keyframes inSheet{from{opacity:0;scale:.985}to{opacity:1;scale:1}}
+@keyframes inFrame{from{opacity:0;scale:.96;translate:0 14px;filter:blur(6px)}to{opacity:1;scale:1;translate:0 0;filter:blur(0)}}
+@keyframes inPrint{from{opacity:0;translate:-40px 20px}to{opacity:1;translate:0 0}}
+@keyframes inPop{0%{opacity:0;scale:.85}70%{opacity:1;scale:1.02}100%{opacity:1;scale:1}}
+.hd{animation:inDown .8s var(--ease) both}
+.hero.sheet{animation:inSheet 1s var(--ease) both}
+.h-copy .kicker{animation:inUp .8s var(--ease) .25s both}
+.h-copy .lead{animation:inUp .9s var(--ease) .75s both}
+.h-copy .cta>*{animation:inUp .8s var(--ease) both}
+.h-copy .cta>:nth-child(1){animation-delay:.9s}.h-copy .cta>:nth-child(2){animation-delay:1s}
+.figs>div{animation:inUp .8s var(--ease) both}
+.figs>div:nth-child(1){animation-delay:1.1s}.figs>div:nth-child(2){animation-delay:1.18s}.figs>div:nth-child(3){animation-delay:1.26s}.figs>div:nth-child(4){animation-delay:1.34s}
+.h-media .frame{animation:inFrame 1.2s var(--ease) .4s both}
+.h-media .print{animation:inPrint 1.1s var(--ease) .85s both}
+.h-media .badge{animation:inPop .7s var(--ease) 1.3s both,hFloat 6s ease-in-out 2s infinite}
+.hero-sec .mq-row{animation:inFade 1s ease 1.5s both}
+.split .w>span{transition-delay:calc(.35s + var(--k)*55ms)}
+@media (prefers-reduced-motion:reduce){.hd,.hero.sheet,.h-copy .kicker,.h-copy .lead,.h-copy .cta>*,.figs>div,.h-media .frame,.h-media .print,.h-media .badge,.hero-sec .mq-row{animation:none!important}}
+/* backdrop behind hero card */
+.hero-sec{position:relative;isolation:isolate}
+.hero-sec::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(22,23,27,.07) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000 30%,transparent 80%);mask-image:radial-gradient(70% 60% at 50% 40%,#000 30%,transparent 80%)}
+.hero-sec::after{content:"";position:absolute;inset:-60px 0 -40px;z-index:-2;pointer-events:none;
+  background:radial-gradient(32% 40% at 12% 20%,rgba(255,48,40,.10),transparent 70%),
+             radial-gradient(36% 46% at 88% 70%,rgba(0,159,227,.13),transparent 70%),
+             radial-gradient(30% 36% at 60% 5%,rgba(0,159,227,.07),transparent 70%);
+  filter:blur(10px);animation:bgDrift 22s ease-in-out infinite alternate}
+@keyframes bgDrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2%,-2%,0) scale(1.04)}100%{transform:translate3d(-2%,1.5%,0) scale(1.02)}}
+html,body{overflow-x:clip;max-width:100%}
+@media (prefers-reduced-motion:reduce){.hero-sec::after{animation:none}}
 
 /* info strip under the hero */
 .mq{max-width:1180px;margin:22px auto 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
@@ -576,14 +606,14 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 <section class="hero-sec" id="home">
   <div class="sheet hero">
     <div class="h-copy">
-      <span class="kicker rv">Co-working in Dwarka Sector 26</span>
+      <span class="kicker">Co-working in Dwarka Sector 26</span>
       <h1 class="split">A Calm, Ready Office Opposite Yashobhoomi.</h1>
-      <p class="lead rv" style="--i:2">Dedicated seats, private cabins, meeting rooms and a business address in Dwarka Sector&nbsp;26. For individuals and well-established companies alike, 100&nbsp;metres from the Dwarka Sector&nbsp;25 metro.</p>
-      <div class="cta rv" style="--i:3">
+      <p class="lead">Dedicated seats, private cabins, meeting rooms and a business address in Dwarka Sector&nbsp;26. For individuals and well-established companies alike, 100&nbsp;metres from the Dwarka Sector&nbsp;25 metro.</p>
+      <div class="cta">
         <a class="btn p" href="#plan">Plan Your Workspace <span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
         <a class="btn g" href="#spaces">See the Spaces</a>
       </div>
-      <div class="figs rv" style="--i:4">
+      <div class="figs">
         <div><b data-n="556">556<i>+</i></b><span>Seating<br>capacity</span></div>
         <div><b data-n="200">200<i>+</i></b><span>Happy<br>customers</span></div>
         <div><b data-n="20">20<i>+</i></b><span>Companies<br>work here</span></div>
@@ -591,7 +621,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
       </div>
     </div>
 
-    <div class="h-media rv" style="--i:2">
+    <div class="h-media">
       <div class="print drift" data-drift="-0.05" data-rot="5"><img id="nextPh" src="images/space/workstations.webp" alt=""></div>
       <div class="badge"><span class="dot" id="hDot"></span><span><b id="hState">Open Now</b><small id="hTime">Delhi time</small></span></div>
       <figure class="frame" id="show" aria-roledescription="slideshow" aria-label="Photos of Co Works City">
@@ -622,7 +652,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
       <div class="loc rv" style="--i:4"><span class="ico r"><svg class="ic"><use href="#i-pin"/></svg></span><span><b>Dwarka Sector 26</b><small>Opposite Yashobhoomi (IICC)</small></span></div>
     </div>
     <div>
-      <span class="kicker rv">About Us</span>
+      <span class="kicker">About Us</span>
       <h2 class="split">Take the First Step to Success by Working From an Office.</h2>
       <p class="lead rv">Co Works City provides a hassle-free environment with abundant amenities, making it the go-to destination for anyone looking for a peaceful and productive workspace in Dwarka, New Delhi.</p>
       <ul class="ticks">
@@ -644,7 +674,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 <section id="spaces" style="padding-top:24px">
   <div class="wrap">
     <div class="head c">
-      <span class="kicker rv">Workspaces</span>
+      <span class="kicker">Workspaces</span>
       <h2 class="split">A Workspace for Every Kind of Team</h2>
       <p class="lead rv">Start with what you need today and move to a different setup as your team grows.</p>
     </div>
@@ -674,7 +704,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
   <div class="wrap">
     <div class="head row">
       <div>
-        <span class="kicker rv">Gallery</span>
+        <span class="kicker">Gallery</span>
         <h2 class="split">Inside Co Works City</h2>
         <p class="lead rv">Real photos of our cabins, conference rooms and workstations. Tap any photo to see it larger.</p>
       </div>
@@ -715,7 +745,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 <section id="plan" class="band">
   <div class="wrap">
     <div class="head">
-      <span class="kicker rv">Plan Your Workspace</span>
+      <span class="kicker">Plan Your Workspace</span>
       <h2 class="split">Tell Us Who's Coming. We'll Size the Floor.</h2>
       <p class="lead rv">Pick what you need, your team size and how long. We'll suggest a setup you can send us in one tap.</p>
     </div>
@@ -765,7 +795,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 <section id="amenities">
   <div class="wrap">
     <div class="head c">
-      <span class="kicker rv">Amenities</span>
+      <span class="kicker">Amenities</span>
       <h2 class="split">Everything That Keeps the Work Running</h2>
       <p class="lead rv">Office space solutions designed for all your needs. The basics, done properly, so your team never has to think about them.</p>
     </div>
@@ -792,7 +822,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 <section id="reviews" style="padding-top:24px">
   <div class="wrap">
     <div class="head c">
-      <span class="kicker rv">Reviews</span>
+      <span class="kicker">Reviews</span>
       <h2 class="split">What Our Members Say</h2>
     </div>
     <div class="voices">
@@ -807,7 +837,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 <section id="visit" style="padding-top:24px">
   <div class="wrap">
     <div class="head">
-      <span class="kicker rv">Visit Us</span>
+      <span class="kicker">Visit Us</span>
       <h2 class="split">Right Opposite IICC, Dwarka</h2>
     </div>
     <div class="visit">
@@ -841,7 +871,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 <section style="padding:0 16px">
   <div class="sheet close-p">
     <div>
-      <span class="kicker rv">Come and See</span>
+      <span class="kicker">Come and See</span>
       <h2 class="split">The Best Way to Choose Is to Sit in It.</h2>
       <p class="lead rv">Drop by between 9:30 am and 7:30 pm, or message us and we'll keep a cabin ready to show you.</p>
       <div class="cta rv">
@@ -873,7 +903,6 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 </footer>
 
 <div class="qa" id="qa">
-  <a class="wa" href="https://wa.me/919958614447?text=Hi%20Co%20Works%20City!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
   <a href="#home" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></a>
 </div>
 
