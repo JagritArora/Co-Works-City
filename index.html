@@ -112,7 +112,8 @@ p{max-width:62ch}
 .frame{position:relative;background:#fff;padding:9px;border-radius:26px;box-shadow:var(--sh-lg);z-index:2}
 .frame .ph{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3.05;background:#e9e7e2}
 .frame .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.3s ease,transform 7s ease-out}
-.frame .ph img.on{opacity:1;transform:scale(1)}
+.frame .ph img.on{opacity:1;transform:scale(1);z-index:2;transition:opacity .45s ease,transform 7s ease-out}
+.frame .ph img.prev{opacity:1;transform:scale(1);z-index:1;transition:none}
 .frame .bar{position:absolute;left:21px;right:21px;bottom:21px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border-radius:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .frame .cap{font:600 14px/1.2 Inter,sans-serif;color:var(--ink)}
 .frame .cap small{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:3px}
@@ -126,11 +127,64 @@ p{max-width:62ch}
 .print img{border-radius:15px;aspect-ratio:4/3;object-fit:cover;width:100%;opacity:.95}
 .badge{position:absolute;z-index:3;left:-26px;top:34px;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:16px;background:#fff;box-shadow:var(--sh);font-size:13px;line-height:1.25}
 .badge .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(31,157,92,.13);flex:none}
-.badge .dot.off{background:#b9b6ae;box-shadow:0 0 0 4px rgba(0,0,0,.05)}
+.badge .dot.off{background:#d93a32;box-shadow:0 0 0 4px rgba(217,58,50,.14)}
 .badge b{display:block;color:var(--ink);font-weight:600}
 .badge small{color:var(--mut);font-size:12px}
 
+/* hero: soft colour accents */
+.hero.sheet{background:
+  radial-gradient(60% 70% at 0% 0%,rgba(255,48,40,.055),transparent 70%),
+  radial-gradient(55% 75% at 100% 100%,rgba(0,159,227,.09),transparent 70%),
+  linear-gradient(180deg,#fff 0%,var(--sheet) 100%)}
+.hero::before{inset:-20% -8% auto auto;width:46%;height:90%;background:radial-gradient(closest-side,rgba(0,159,227,.10),transparent)}
+.hero::after{content:"";position:absolute;left:-6%;bottom:-30%;width:40%;height:60%;background:radial-gradient(closest-side,rgba(255,48,40,.06),transparent);pointer-events:none}
+.h-copy .kicker{padding:8px 14px 8px 12px;border-radius:999px;background:linear-gradient(90deg,var(--red-t),var(--blue-t));border:1px solid rgba(0,159,227,.12);color:#4a5360}
+.h-copy h1 .w:last-child>span,.h-copy h1 .hl{background:linear-gradient(100deg,#1b6fa8 0%,#009fe3 55%,#3fb7e8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.figs{gap:12px;border-top:0;padding-top:0}
+.figs>div{padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid var(--line2);box-shadow:0 1px 2px rgba(22,23,27,.03);transition:transform .3s var(--ease),box-shadow .3s}
+.figs>div:nth-child(odd){background:linear-gradient(180deg,#fff,var(--red-t))}
+.figs>div:nth-child(even){background:linear-gradient(180deg,#fff,var(--blue-t))}
+.figs>div:nth-child(even) b i{color:var(--blue)}
+.figs>div:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.h-media::before{content:"";position:absolute;inset:6% 2% -4% 8%;border-radius:40px;background:linear-gradient(135deg,rgba(0,159,227,.16),rgba(255,48,40,.10));filter:blur(38px);z-index:0}
+.pips i.on{background:linear-gradient(90deg,var(--blue),#1b6fa8)}
+/* hero: subtle motion */
+@keyframes hFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes hPulse{0%{box-shadow:0 0 0 0 var(--pc)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes hShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes hBlob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-4%,3%) scale(1.08)}}
+@keyframes hDots{0%,100%{opacity:1}50%{opacity:.45}}
+.badge{animation:hFloat 6s ease-in-out infinite}
+.badge .dot{--pc:rgba(31,157,92,.35);animation:hPulse 2.4s ease-out infinite}
+.badge .dot.off{--pc:rgba(217,58,50,.35)}
+.h-copy h1 .w:last-child>span{background-size:200% 100%;animation:hShine 8s ease-in-out infinite}
+.h-copy .kicker::before{animation:hDots 3s ease-in-out infinite}
+.hero::before,.hero::after{animation:hBlob 16s ease-in-out infinite}
+.hero::after{animation-delay:-8s}
+.h-media::before{animation:hBlob 14s ease-in-out infinite reverse}
+.frame{transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.h-media:hover .frame{transform:translateY(-4px);box-shadow:0 2px 4px rgba(22,23,27,.05),0 40px 70px -34px rgba(0,100,160,.35)}
+.btn.p .go{transition:transform .35s var(--ease)}
+.btn.p:hover .go{transform:translateX(4px)}
+.btn.g:hover{border-color:rgba(0,159,227,.4);color:#0b7fb6;background:var(--blue-t)}
+.figs>div b{transition:transform .3s var(--ease)}
+.figs>div:hover b{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.badge,.badge .dot,.h-copy h1 .w:last-child>span,.h-copy .kicker::before,.hero::before,.hero::after,.h-media::before{animation:none!important}}
+
 /* info strip under the hero */
+.mq{max-width:1180px;margin:22px auto 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq-t{display:flex;width:max-content;animation:mq 60s linear infinite}
+.mq-g{display:flex;align-items:center}
+.mq span{font:600 clamp(1.4rem,2.6vw,2.2rem)/1.2 Outfit,sans-serif;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;padding:6px 0}
+.mq span:nth-of-type(even){color:transparent;-webkit-text-stroke:1px rgba(0,159,227,.6)}
+.mq i{width:9px;height:9px;border-radius:50%;margin:0 42px 0 28px;background:var(--red);box-shadow:14px 0 0 var(--blue);flex:none}
+@keyframes mq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.mq-row{max-width:1180px;margin:22px auto 0;display:flex;align-items:center;gap:20px}
+.mq-row .mq{flex:1;min-width:0;margin:0}
+.mq-lbl{flex:none;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+.mq-dots{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:10px 0 0 var(--blue);margin-right:12px}
+@media (max-width:640px){.mq-row{flex-direction:column;align-items:stretch;gap:12px;margin:16px 12px 0}.mq-lbl{align-self:center}}
+@media (prefers-reduced-motion:reduce){.mq-t{animation:none}}
 .strip{max-width:1180px;margin:18px auto 0;display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
 .strip>*{display:flex;gap:14px;align-items:center;padding:18px 22px;border-left:1px solid var(--line2);min-width:0}
 .strip>*:first-child{border-left:0}
@@ -538,30 +592,25 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
     </div>
 
     <div class="h-media rv" style="--i:2">
-      <div class="print drift" data-drift="-0.05" data-rot="5"><img src="images/space/cabin-screen-s.webp" alt=""></div>
-      <div class="badge"><span class="dot" id="hDot"></span><span><b id="hState">Open now</b><small id="hTime">Delhi time</small></span></div>
+      <div class="print drift" data-drift="-0.05" data-rot="5"><img id="nextPh" src="images/space/workstations.webp" alt=""></div>
+      <div class="badge"><span class="dot" id="hDot"></span><span><b id="hState">Open Now</b><small id="hTime">Delhi time</small></span></div>
       <figure class="frame" id="show" aria-roledescription="slideshow" aria-label="Photos of Co Works City">
         <div class="ph">
           <img class="on" src="images/space/conference.webp" alt="Conference room with glass walls, a TV screen and seating for eight" data-cap="Conference Room" data-sub="Glass walls, a screen and seats for 8 to 10">
-          <img src="images/space/workstations.webp" alt="Open floor of partitioned workstations" data-cap="Workstations" data-sub="Partitioned desks on an open floor" loading="lazy">
-          <img src="images/space/cabin-suite.webp" alt="Cabin with white desks, warm shelf lighting and hanging plants" data-cap="Cabin Suite" data-sub="Warm shelf lighting and hanging plants" loading="lazy">
-          <img src="images/space/hallway.webp" alt="Hallway with glass cabins on one side and desks along the wall" data-cap="Glass Cabins" data-sub="Cabins along a bright, quiet hallway" loading="lazy">
-          <img src="images/space/cabin-lounge.webp" alt="Large private cabin with a desk, storage wall and lounge seating" data-cap="Private Cabin" data-sub="Desk, storage wall and lounge seating" loading="lazy">
+          <img src="images/space/workstations.webp" alt="Open floor of partitioned workstations" data-cap="Workstations" data-sub="Partitioned desks on an open floor">
+          <img src="images/space/cabin-suite.webp" alt="Cabin with white desks, warm shelf lighting and hanging plants" data-cap="Cabin Suite" data-sub="Warm shelf lighting and hanging plants">
+          <img src="images/space/hallway.webp" alt="Hallway with glass cabins on one side and desks along the wall" data-cap="Glass Cabins" data-sub="Cabins along a bright, quiet hallway">
+          <img src="images/space/cabin-lounge.webp" alt="Large private cabin with a desk, storage wall and lounge seating" data-cap="Private Cabin" data-sub="Desk, storage wall and lounge seating">
         </div>
         <figcaption class="bar">
           <span class="cap" id="cap">Conference Room<small>Glass walls, a screen and seats for 8 to 10</small></span>
-          <span class="ctl"><span class="pips" id="pips"></span><button type="button" class="pz" id="pz" aria-label="Pause slideshow"><svg class="ic"><use href="#i-pause"/></svg></button></span>
+          <span class="ctl"><span class="pips" id="pips"></span></span>
         </figcaption>
       </figure>
     </div>
   </div>
 
-  <div class="strip rv" style="--i:5">
-    <div><span class="ico"><svg class="ic"><use href="#i-clock"/></svg></span><span><small>Open every day</small><b>9:30 am – 7:30 pm</b></span></div>
-    <a class="cell" href="https://www.google.com/maps/search/?api=1&query=CoWorks+City+Bharthal+Dwarka+Sector+26+New+Delhi" target="_blank" rel="noopener"><span class="ico"><svg class="ic"><use href="#i-pin"/></svg></span><span><small>Find us</small><b>497 Bharthal, Sector 26</b></span></a>
-    <div><span class="ico"><svg class="ic"><use href="#i-train"/></svg></span><span><small>Getting here</small><b>100 m from Dwarka Sector 25 metro</b></span></div>
-    <a class="cell" href="tel:+919958614447"><span class="ico r"><svg class="ic"><use href="#i-phone"/></svg></span><span><small>Call us</small><b>+91 99586 14447</b></span></a>
-  </div>
+  <div class="mq-row"><div class="mq-lbl"><span class="mq-dots"></span>Company with us</div><div class="mq" aria-hidden="true"><div class="mq-t"><div class="mq-g"><span>Co Works City</span><i></i><span>Co Works City</span><i></i><span>Co Works City</span><i></i><span>Co Works City</span><i></i><span>Co Works City</span><i></i><span>Co Works City</span><i></i></div><div class="mq-g"><span>Co Works City</span><i></i><span>Co Works City</span><i></i><span>Co Works City</span><i></i><span>Co Works City</span><i></i><span>Co Works City</span><i></i><span>Co Works City</span><i></i></div></div></div></div>
 </section>
 
 <!-- ============ ABOUT ============ -->
@@ -893,12 +942,11 @@ mn.addEventListener('click',e=>{if(e.target.tagName==='A'){mn.classList.remove('
 /* ---- hero slideshow (pausable) ---- */
 const sl=$$('#show .ph img'),pips=$('#pips');let si=0,playing=!RM,tm;
 sl.forEach((_,i)=>{const p=document.createElement('i');if(!i)p.className='on';pips.appendChild(p)});
-function go(i){sl[si].classList.remove('on');pips.children[si].classList.remove('on');si=(i+sl.length)%sl.length;
+function go(i){sl.forEach(s=>s.classList.remove("prev"));sl[si].classList.add("prev");sl[si].classList.remove("on");pips.children[si].classList.remove('on');si=(i+sl.length)%sl.length;
   sl[si].classList.add('on');pips.children[si].classList.add('on');
-  $('#cap').innerHTML=`${sl[si].dataset.cap}<small>${sl[si].dataset.sub}</small>`}
+  $('#cap').innerHTML=`${sl[si].dataset.cap}<small>${sl[si].dataset.sub}</small>`;
+  $('#nextPh').src=sl[(si+1)%sl.length].src}
 function tick(){clearInterval(tm);if(playing)tm=setInterval(()=>go(si+1),5500)}
-$('#pz').addEventListener('click',()=>{playing=!playing;tick();
-  $('#pz').innerHTML=`<svg class="ic"><use href="#i-${playing?'pause':'play'}"/></svg>`;$('#pz').setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow')});
 [...pips.children].forEach((p,i)=>p.addEventListener('click',()=>{go(i);tick()}));
 tick();
 
@@ -1013,10 +1061,10 @@ const ist=()=>{
   const t=d.toLocaleTimeString('en-IN',{...o,hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?(am|pm)/i,(_,a)=>' '+a.toLowerCase());
   const p=d.toLocaleTimeString('en-GB',{...o,hour:'2-digit',minute:'2-digit',hour12:false}).split(':');
   const m=+p[0]*60+ +p[1],open=m>=570&&m<1170;
-  $('#hState').textContent=open?'Open now':'Closed now';
-  $('#hTime').textContent=open?`${t} in Delhi · until 7:30 pm`:`${t} in Delhi · opens 9:30 am`;
+  $('#hState').textContent=open?'Open Now':'Closed Now';
+  $('#hTime').textContent=open?`${t} in Delhi · until 7:30 pm`:`${t} in Delhi · Opens 9:30 am`;
   $('#hDot').classList.toggle('off',!open);
-  $('#cOpenTx').textContent=open?'Open now · until 7:30 pm':'Closed · opens 9:30 am';
+  $('#cOpenTx').textContent=open?'Open Now · until 7:30 pm':'Closed · Opens 9:30 am';
   $('#cOpen').classList.toggle('off',!open);
 };
 ist();setInterval(ist,30000);
