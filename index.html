@@ -1,1079 +1,710 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Co Works City</title>
-<meta name="description" content="Coworking in Dwarka Sector 26, opposite the International Convention Center. Dedicated seats, private cabins, meeting rooms and a virtual office address.">
-<link rel="icon" type="image/png" href="https://coworkscity.com/wp-content/uploads/2021/01/10.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f5f4f1">
+<title>Co Works City · Co-working Space in Dwarka Sector 26, New Delhi</title>
+<meta name="description" content="Dedicated seats, private cabins, meeting rooms and virtual offices in Dwarka Sector 26, opposite Yashobhoomi (IICC), 100 metres from the Dwarka Sector 25 metro. Open 9:30 am to 7:30 pm.">
+<meta property="og:title" content="Co Works City · Shaping the Future of Work">
+<meta property="og:description" content="Co-working in Dwarka Sector 26, opposite Yashobhoomi. Seats, cabins, meeting rooms and virtual offices.">
+<meta property="og:image" content="images/space/conference.webp">
+<link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/space/conference.webp">
 <style>
+/* =========================================================
+   Co Works City · one page
+   Colours come straight from the logo: black, red #FF3028, blue #009FE3.
+   The page is neutral paper; colour is used in small, deliberate doses.
+   ========================================================= */
 :root{
-  --navy:#0c0e14; --navy2:#151822; --blue:#00a0e3; --blue2:#4cc3f2; --blued:#0079ae; --red:#ff3029; --redd:#e5231c; --amber:#ffb547; --mint:#3ddc97; --coral:#ff6b5b;
-  --ink:#0c0e14; --mut:#5b6785; --bg:#f5f7fb; --card:#fff; --line:#e3e8f2;
-  --head:"Manrope",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --paper:#f5f4f1; --sheet:#fbfaf8; --card:#fff;
+  --ink:#16171b; --ink2:#2a2c32; --text:#40434b; --mut:#6d717a;
+  --line:#e6e4df; --line2:#efede9;
+  --red:#ff3028; --blue:#009fe3;
+  --red-t:#fff1f0; --blue-t:#eaf6fc;
+  --ok:#1f9d5c;
+  --r:22px; --r-sm:14px;
+  --sh:0 1px 2px rgba(22,23,27,.04),0 14px 34px -22px rgba(22,23,27,.28);
+  --sh-lg:0 2px 4px rgba(22,23,27,.04),0 30px 60px -34px rgba(22,23,27,.42);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --wrap:1200px;
 }
-*{box-sizing:border-box;margin:0}
-html{font-size:clamp(16px,.9vw + 4.5px,24px);scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:var(--body);color:var(--ink);background:#f3f8fd;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-/* ---------- site-wide background: brand aurora + dot grid (fixed, same on every section) ---------- */
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:
-    radial-gradient(circle at 1px 1px,rgba(12,14,20,.13) 1.1px,transparent 1.6px) 0 0/28px 28px,
-    linear-gradient(135deg,#fff5f4 0%,#f6faff 38%,#eaf6fd 70%,#fff3f2 100%)}
-body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;will-change:transform;
-  background:
-    radial-gradient(40% 36% at 14% 18%,rgba(255,48,41,.20),transparent 70%),
-    radial-gradient(38% 40% at 88% 22%,rgba(0,160,227,.22),transparent 70%),
-    radial-gradient(42% 38% at 78% 86%,rgba(255,48,41,.13),transparent 70%),
-    radial-gradient(40% 40% at 10% 84%,rgba(0,160,227,.20),transparent 70%);
-  animation:aurora 28s ease-in-out infinite alternate}
-@keyframes aurora{0%{transform:translate3d(-2%,-1%,0) rotate(0) scale(1)}50%{transform:translate3d(3%,2%,0) rotate(6deg) scale(1.08)}100%{transform:translate3d(-1%,3%,0) rotate(-5deg) scale(1.03)}}
-a{color:inherit}
-.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.wrap{max-width:min(1560px,94vw);margin:0 auto;padding:0 24px}
-section{padding:56px 0}
-section:not(#hero){position:relative}
-section:not(#hero)::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1112px,calc(100% - 48px));height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--red) 18%,var(--blue) 82%,transparent);opacity:.45}
-.kicker{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blued);font-weight:600;display:block;margin-bottom:14px}
-h1,h2,h3{font-family:var(--head);letter-spacing:-.01em;line-height:1.1;text-transform:uppercase}
-h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;text-transform:uppercase}
-h2 em,h1 em{font-style:normal;color:var(--blued)}
-.lead{color:var(--mut);max-width:58ch;font-size:1.06rem;margin-top:16px}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
-.reveal.in{opacity:1;transform:none}
-.btn,.live{text-transform:uppercase;letter-spacing:.04em}
-.btn{display:inline-flex;gap:10px;align-items:center;padding:14px 24px;border-radius:12px;font:600 .96rem var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
-.btn.p{background:var(--redd);color:#fff;box-shadow:0 10px 28px -10px rgba(255,48,41,.75)}
-.btn.p:hover{background:#c71a14;transform:translateY(-2px)}
-.btn.g{background:transparent;border-color:rgba(255,255,255,.28);color:#fff}
-.btn.g:hover{background:rgba(255,255,255,.08)}
-.btn.o{background:#fff;border-color:var(--line);color:var(--ink)}
-.btn.o:hover{border-color:var(--blue);color:var(--blued)}
-#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--blue));z-index:50}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{font:400 16px/1.62 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{font-family:Outfit,Inter,sans-serif;color:var(--ink);font-weight:600;letter-spacing:-.02em;line-height:1.12}
+h1{font-size:clamp(2.25rem,3.7vw,3.45rem);line-height:1.06}
+h1,h2{text-wrap:balance}
+h2{font-size:clamp(1.8rem,2.75vw,2.55rem)}
+h3{font-size:1.22rem;letter-spacing:-.01em}
+p{max-width:62ch}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
 
-/* ---------- nav ---------- */
-nav.top{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s,box-shadow .3s,color .3s,opacity .3s,transform .3s;color:var(--ink)}
-nav.top ul a{text-transform:uppercase;letter-spacing:.06em}
-nav.top .logo{transition:opacity .3s}
-nav.top:not(.solid) .logo{opacity:0;pointer-events:none}
-nav.top{padding-top:12px}
-nav.top.solid{color:var(--ink)}
-nav .in{max-width:min(1560px,94vw);margin:0 auto;padding:6px 12px 6px 22px;display:flex;align-items:center;gap:22px;border-radius:26px;border:1.5px solid transparent;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,0)) padding-box,linear-gradient(90deg,transparent,transparent) border-box;transition:background .35s,box-shadow .35s,padding .35s}
-/* scrolled: floating glass pill with a slowly travelling red/blue outline */
-nav.top.solid .in{background:linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.78)) padding-box,linear-gradient(90deg,var(--red),var(--blue),var(--red),var(--blue),var(--red)) border-box;background-size:100% 100%,300% 100%;animation:navEdge 8s linear infinite;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 18px 40px -18px rgba(0,121,174,.5),0 6px 16px -10px rgba(255,48,41,.35)}
-@keyframes navEdge{to{background-position:0 0,300% 0}}
-.logo{display:flex;gap:10px;align-items:center;text-decoration:none;font:800 1.1rem var(--head);letter-spacing:-.02em;margin-right:auto}
-.to-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 26px -8px rgba(12,14,20,.35);display:grid;place-items:center;z-index:60;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s,box-shadow .2s}
-.to-top{transition:opacity .3s,transform .45s cubic-bezier(.34,1.56,.64,1),visibility .3s,box-shadow .25s,background .25s,color .25s;transform:translateY(18px) scale(.6)}
-.to-top.show{opacity:1;visibility:visible;transform:none}
-.to-top::before,.to-top::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-/* outer dashed ring: red/blue dashes that spin on hover */
-.to-top::before{inset:-7px;opacity:0;transform:scale(.8);transition:opacity .3s,transform .4s cubic-bezier(.34,1.4,.64,1);background:repeating-conic-gradient(var(--blue) 0 14deg,transparent 14deg 30deg,var(--red,#ff3029) 30deg 44deg,transparent 44deg 60deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
-.to-top:hover::before{opacity:1;transform:scale(1);animation:ttSpin 3.5s linear infinite}
-@keyframes ttSpin{to{transform:rotate(360deg)}}
-/* ripple ring that pulses outward */
-.to-top::after{inset:0;opacity:0;border:2px solid var(--blue)}
-.to-top:hover::after{animation:ttPulse 1.5s ease-out infinite}
-@keyframes ttPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0;border-color:var(--red,#ff3029)}}
-.to-top:hover{transform:translateY(-4px);border-color:transparent;box-shadow:0 14px 28px -8px rgba(0,160,227,.5),0 0 0 4px rgba(0,160,227,.08)}
-.to-top:active{transform:translateY(-1px) scale(.95);transition-duration:.12s}
-.to-top svg{width:24px;height:24px;transition:transform .3s}
-@media (prefers-reduced-motion:reduce){.to-top::before,.to-top::after{animation:none!important}}
-.logo .mark{width:25px;height:40px;flex:none;display:block}
-.logo .nav-logo{display:block;height:64px;width:auto;margin:-8px 0}
-.logo b{font-weight:800}.logo b span{font-weight:600;opacity:.8}
-.logo .nav-logo{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
-.logo:hover .nav-logo{transform:scale(1.07) rotate(-3deg)}
-nav ul{display:flex;gap:4px;list-style:none;padding:0}
-nav ul li{--c:#00a0e3;--c2:#0079ae;--t:rgba(0,160,227,.12)}
-nav ul li:nth-child(even){--c:#ff3029;--c2:#e5231c;--t:rgba(255,48,41,.11)}
-nav ul a{position:relative;display:block;text-decoration:none;font-size:.8rem;font-weight:600;padding:9px 14px;border-radius:999px;opacity:.78;transition:opacity .2s,color .25s,background .25s,transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
-nav ul a::after{content:"";position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--c);transform:scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-nav ul a:hover{opacity:1;color:var(--c2);background:var(--t);transform:translateY(-2px)}
-nav ul a:hover::after{transform:scale(1)}
-nav ul a:active{transform:translateY(0) scale(.95)}
-nav ul a.on{opacity:1;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 8px 18px -8px var(--c)}
-nav ul a.on::after{display:none}
-nav .btn.p{position:relative;overflow:hidden;padding:12px 22px;font-size:.88rem;border-radius:999px;background:linear-gradient(135deg,#ff3029,#e5231c 60%,#c71a14);animation:navPulse 2.6s ease-out 1.2s infinite}
-nav .btn.p:hover{background:linear-gradient(135deg,#ff4a43,#e5231c 60%,#c71a14)}
-nav .btn::after{content:"";position:absolute;top:0;bottom:0;width:46px;left:-70px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:navShine 4s ease-in-out 1.5s infinite}
-nav .btn:hover{animation-play-state:paused;transform:translateY(-2px) scale(1.05);box-shadow:0 14px 26px -10px rgba(255,48,41,.8)}
-nav .btn:active{transform:scale(.96)}
-@keyframes navPulse{0%{box-shadow:0 10px 28px -10px rgba(255,48,41,.75),0 0 0 0 rgba(255,48,41,.45)}70%,100%{box-shadow:0 10px 28px -10px rgba(255,48,41,.75),0 0 0 12px rgba(255,48,41,0)}}
-@keyframes navShine{0%,55%{left:-70px}100%{left:130%}}
+/* kicker: the logo's two people, as two small dots */
+.kicker{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:10px 0 0 var(--blue);margin-right:10px}
+.lead{font-size:1.075rem;color:var(--text);margin-top:16px}
+.head{margin-bottom:40px}
+.head.c{text-align:center}.head.c p{margin-left:auto;margin-right:auto}
+.head.row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 22px;border-radius:999px;font:600 15px/1 Inter,sans-serif;white-space:nowrap;transition:background .25s,border-color .25s,transform .25s var(--ease),box-shadow .25s}
+.btn.p{background:var(--ink);color:#fff;padding-right:8px;box-shadow:0 8px 18px -12px rgba(22,23,27,.6)}
+.btn.p .go{width:32px;height:32px;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.btn.p .go .ic{width:16px;height:16px;stroke-width:2.2}
+.btn.p:hover{background:#000;transform:translateY(-1px)}
+.btn.p:hover .go{transform:translateX(2px)}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.g:hover{border-color:#cfccc5;transform:translateY(-1px)}
+.btn.sm{height:40px;font-size:14px;padding:0 16px}
+.btn.p.sm{padding-right:6px}.btn.p.sm .go{width:28px;height:28px}
+.btn .ic{width:18px;height:18px}
+
+/* ---------- header: a floating pill ---------- */
+.hd{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 16px;pointer-events:none}
+.hd-in{pointer-events:auto;max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;height:66px;padding:0 10px 0 22px;border-radius:999px;background:rgba(255,255,255,.84);border:1px solid rgba(230,228,223,.9);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);transition:box-shadow .35s}
+.hd.on .hd-in{box-shadow:0 10px 30px -18px rgba(22,23,27,.35)}
+.hd .logo img{height:54px;width:auto}
+.hd nav{display:flex;gap:2px;margin-left:auto}
+.hd nav a{font:500 14.5px/1 Inter,sans-serif;color:var(--text);padding:10px 13px;border-radius:999px;transition:background .25s,color .25s}
+.hd nav a:hover{color:var(--ink);background:rgba(22,23,27,.04)}
+.hd nav a.on{color:var(--ink);background:#f0eeea}
+.hd .menu{display:none;width:44px;height:44px;border-radius:50%;place-items:center;border:1px solid var(--line);background:#fff}
+.mnav{display:none}
+
+/* ---------- motion (gentle, one time) ---------- */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease);transition-delay:calc(var(--k)*45ms)}
+.split.in .w>span{transform:none}
+.unveil{clip-path:inset(7% 7% 7% 7% round var(--r));transition:clip-path 1.2s var(--ease)}
+.unveil img{transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.unveil.in{clip-path:inset(0 0 0 0 round var(--r))}
+.unveil.in img{transform:none}
 
 /* ---------- hero ---------- */
-#hero{background:transparent;color:var(--ink);padding:0;position:relative;overflow:hidden}
-.hero{max-width:min(1600px,94vw);margin:0 auto;padding:96px 24px 64px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:36px;align-items:center}
-/* laptop: text left, photo collage on the right (phone/tablet stacks it last, see the 980px block) */
-.scene-wrap{width:100%;max-width:880px;margin:40px auto 0;align-self:start}
-.brand-logo{display:block;width:min(100%,520px);height:auto;margin:0 0 6px -8px;animation:pop .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
-h1{font-size:clamp(2rem,3.5vw,3.05rem);font-weight:800;margin:10px 0 16px}
-h1 em{color:var(--red)}
-#hero .lead{color:var(--mut);margin-top:0}
-#hero .btn.g{border-color:rgba(12,14,20,.25);color:var(--ink)}
-#hero .btn.g:hover{background:rgba(12,14,20,.05)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
-.live{display:inline-flex;gap:10px;align-items:center;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px -10px rgba(12,14,20,.25);font-size:.85rem;text-decoration:none;color:var(--ink)}
-.live .dot.off{background:var(--red);animation:none}.live.loc{transition:.2s}.live.loc:hover{background:var(--blued);border-color:var(--blued);color:#fff}
-.live.loc .ic{color:var(--red)}.live.loc:hover .ic{color:#fff}
-.mapbtn{position:absolute;left:18px;bottom:18px;z-index:2;box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.6)}70%,100%{box-shadow:0 0 0 10px transparent}}
-.modes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:28px;font-size:.84rem;color:var(--mut)}
-.modes button{font:500 .84rem var(--body);color:var(--ink);background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:99px;cursor:pointer;transition:.2s}
-.modes button:hover{border-color:var(--blue)}
-.modes button[aria-pressed=true]{background:var(--blued);border-color:var(--blued);color:#fff}
-.facts{display:flex;gap:34px;flex-wrap:wrap;margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}
-.facts b{display:block;font:800 1.6rem var(--head);letter-spacing:-.02em}
-.facts div:nth-child(1) b{color:var(--red)}.facts div:nth-child(2) b{color:var(--blued)}
-.facts span{font-size:.82rem;color:var(--mut)}
-.scene-wrap{position:relative;border-radius:34px;padding:20px;border:1.5px solid transparent;
-  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06)) padding-box,linear-gradient(135deg,rgba(255,48,41,.55),rgba(0,160,227,.15) 45%,rgba(0,160,227,.65)) border-box;
-  box-shadow:0 40px 80px -40px rgba(0,121,174,.45)}
-.scene-wrap::before{content:"";position:absolute;inset:-8% -6%;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(36px);
-  background:radial-gradient(45% 45% at 18% 20%,rgba(255,48,41,.22),transparent 70%),radial-gradient(45% 45% at 85% 82%,rgba(0,160,227,.28),transparent 70%)}
-#scene{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:7/5;transition:transform .25s ease-out;will-change:transform}
-#scene .ph{width:100%;height:100%;object-fit:cover;border-radius:22px;display:block;border:3px solid transparent;background:linear-gradient(135deg,#ff3029,#00a0e3) border-box;box-shadow:0 24px 40px -22px rgba(0,121,174,.55);transition:transform .4s ease,box-shadow .4s ease,filter .4s}
-#scene .ph:hover{transform:scale(1.025);box-shadow:0 30px 50px -22px rgba(0,121,174,.7);filter:saturate(1.12)}
-#scene .a{grid-row:1/3;border-bottom-left-radius:60px;border-top-right-radius:60px}
-#scene .b{border-top-right-radius:50px}
-#scene .c{border-bottom-right-radius:50px}
-.facts span{text-transform:uppercase;letter-spacing:.06em}
-/* right column: collage + "Find us" card (on phone/tablet the wrapper disappears and the card is hidden) */
-.scene-col{display:contents}
-.find{display:none}
-@media(min-width:981px){
-  /* column is as tall as the text on the left: collage floats in the middle, "Find us" card ends level with the stat cards */
-  .scene-col{display:flex;flex-direction:column;gap:22px;align-self:stretch;width:100%;max-width:none;margin:0}
-  .scene-wrap{align-self:stretch;margin:auto 0;max-width:none}
-  #scene{aspect-ratio:6/5;max-height:560px}
-  .find{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;min-height:148px;padding:18px 22px 18px 26px;border-radius:18px;
-    background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.6));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.95);
-    box-shadow:0 22px 40px -26px rgba(0,121,174,.55)}
-  .find::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#ff3029,#00a0e3)}
-  .find-in{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 280px}
-  .find-pin{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#00a0e3,#0079ae);box-shadow:0 10px 20px -8px rgba(0,160,227,.8)}
-  .find-pin .ic{width:22px;height:22px}
-  .find-tx small{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:700}
-  .find-tx b{display:block;font:700 1.02rem var(--head);color:var(--ink);margin:2px 0}
-  .find-tx span{display:block;font-size:.84rem;color:var(--mut);line-height:1.4}
-  .find-act{display:flex;gap:10px;flex:none}
-  .find-act .btn{padding:11px 18px;font-size:.84rem;border-radius:999px}
-  .find-act .btn .ic{width:16px;height:16px}
-}
+.hero-sec{padding:98px 16px 0}
+.sheet{border-radius:30px;background:linear-gradient(180deg,#fff 0%,var(--sheet) 100%);border:1px solid var(--line2);box-shadow:0 1px 2px rgba(22,23,27,.03)}
+.hero{max-width:1290px;margin:0 auto;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center;padding:52px 56px 52px 64px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% 30%;height:70%;background:radial-gradient(closest-side,rgba(0,159,227,.07),transparent);pointer-events:none}
+.h-copy{position:relative}
+.h-copy .lead{max-width:50ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.figs{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px 34px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.figs b{display:block;font:600 1.7rem/1 Outfit,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.figs b i{font-style:normal;color:var(--red)}
+.figs span{display:block;font-size:13px;color:var(--mut);margin-top:7px;line-height:1.35}
 
-/* ---- hero: funky glass restyle ---- */
-.brand-logo{filter:drop-shadow(0 18px 26px rgba(12,14,20,.14));transition:transform .5s cubic-bezier(.3,1.4,.5,1),filter .4s}
-.brand-logo:hover{transform:scale(1.03) rotate(-1deg);filter:drop-shadow(0 22px 30px rgba(0,160,227,.28))}
-.live{position:relative;isolation:isolate;font-weight:600;padding:10px 18px;border:0;background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(255,255,255,.66));-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);
-  box-shadow:0 14px 30px -18px rgba(12,14,20,.45);transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s,background .3s,color .3s}
-.live::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(90deg,#ff3029,#00a0e3,#ff3029,#00a0e3,#ff3029);background-size:300% 100%;animation:edgeRun 6s linear infinite;pointer-events:none;
-  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.live:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 34px -16px rgba(0,160,227,.55)}
-.live.loc::before{background-position:100% 0}
-.live.loc:hover{background:linear-gradient(135deg,#00a0e3,#0079ae);border:0}
-.live .dot{box-shadow:0 0 0 0 rgba(61,220,151,.55)}
-h1 em{position:relative;background:linear-gradient(100deg,#ff3029,#e5231c 45%,#ff6b5b 70%,#ff3029);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:edgeRun 5s linear infinite}
-#hero .lead{position:relative;padding-left:18px}
-#hero .lead::before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:4px;border-radius:4px;background:linear-gradient(var(--red),var(--blue))}
-#hero .cta .btn{border-radius:999px;padding:16px 30px;position:relative;overflow:hidden}
-#hero .cta .btn.p{background:linear-gradient(135deg,#ff3029,#e5231c 60%,#c71a14);animation:navPulse 2.6s ease-out 1.2s infinite}
-#hero .cta .btn.p::after{content:"";position:absolute;top:0;bottom:0;width:46px;left:-70px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:navShine 4.2s ease-in-out 2s infinite}
-#hero .cta .btn.p .ic{transition:transform .25s}
-#hero .cta .btn.p:hover{animation-play-state:paused;transform:translateY(-3px) scale(1.04);background:linear-gradient(135deg,#ff4a43,#e5231c 60%,#c71a14)}
-#hero .cta .btn.p:hover .ic{transform:translateX(5px)}
-#hero .cta .btn.g{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid rgba(0,160,227,.5);color:var(--blued);transition:transform .25s,box-shadow .25s,background .25s,color .25s,border-color .25s}
-#hero .cta .btn.g:hover{background:linear-gradient(135deg,#00a0e3,#0079ae);color:#fff;border-color:transparent;transform:translateY(-3px) scale(1.04);box-shadow:0 14px 30px -12px rgba(0,160,227,.7)}
-.facts{border-top:0;gap:14px}
-.facts>div{--c:#ff3029;--c2:#e5231c;position:relative;overflow:hidden;padding:14px 22px 12px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.55));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.95);
-  box-shadow:0 16px 30px -22px color-mix(in srgb,var(--c) 70%,transparent);transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
-.facts>div:nth-child(2){--c:#00a0e3;--c2:#0079ae}
-.facts>div:nth-child(3){--c:#ff3029;--c2:#e5231c}
-.facts>div::before{content:"";position:absolute;left:0;top:0;height:4px;width:34px;border-radius:0 0 6px 0;background:linear-gradient(90deg,var(--c),var(--c2));transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.facts>div:hover{transform:translateY(-5px);box-shadow:0 24px 38px -20px color-mix(in srgb,var(--c) 75%,transparent)}
-.facts>div:hover::before{width:100%}
-.facts div:nth-child(3) b{color:var(--red)}
-/* laptop: three bigger cards in one row (phone/tablet has its own sizes in the 980px block) */
-@media(min-width:981px){
-  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .facts>div{padding:18px 16px;min-height:148px;display:flex;flex-direction:column;justify-content:center}
-  .facts b{font-size:clamp(1.4rem,1.9vw,1.85rem);white-space:nowrap}
-  .facts span{font-size:.9rem;display:block;margin-top:6px}
-}
-@media(prefers-reduced-motion:reduce){.live::before,h1 em,#hero .cta .btn.p,#hero .cta .btn.p::after{animation:none}}
-.chip{position:absolute;transition:transform .25s ease-out}
-.chip{--c:#00a0e3;--c2:#0079ae;cursor:default}
-.chip:nth-child(3),.chip:nth-child(5){--c:#ff3029;--c2:#e5231c}
-.chip>div{position:relative;overflow:hidden;text-transform:uppercase;letter-spacing:.05em;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);color:var(--ink);padding:7px 16px 7px 7px;border-radius:99px;border:1.5px solid rgba(255,255,255,.95);font-size:.82rem;font-weight:700;box-shadow:0 14px 30px -12px rgba(0,121,174,.5),0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent);animation:bob 5s ease-in-out infinite;transition:scale .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background .3s,color .3s}
-.chip>div::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);transition:left .6s ease}
-.chip>div:hover{scale:1.09;animation-play-state:paused;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;border-color:transparent;box-shadow:0 18px 34px -10px color-mix(in srgb,var(--c) 70%,transparent)}
-.chip>div:hover::after{left:130%}
-.chip>div:active{scale:.96}
-.chip .ic{width:30px;height:30px;padding:6px;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2));animation:ring 2.6s ease-out infinite;transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s}
-.chip>div:hover .ic{background:#fff;color:var(--c);transform:rotate(360deg) scale(1.1);animation:none}
-@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 50%,transparent)}70%,100%{box-shadow:0 0 0 10px transparent}}
-.scene-wrap .chip>div{opacity:1}
-.scene-wrap:not(.in) .chip>div{opacity:0;scale:.5}
-.scene-wrap.in .chip:nth-child(2)>div{transition-delay:.35s,0s,0s,0s}.scene-wrap.in .chip:nth-child(3)>div{transition-delay:.5s,0s,0s,0s}
-.scene-wrap.in .chip:nth-child(4)>div{transition-delay:.65s,0s,0s,0s}.scene-wrap.in .chip:nth-child(5)>div{transition-delay:.8s,0s,0s,0s}
-.chip:nth-child(2)>div{animation-delay:-1.2s}.chip:nth-child(3)>div{animation-delay:-2.4s}.chip:nth-child(4)>div{animation-delay:-3.6s}
-@keyframes bob{50%{transform:translateY(-7px)}}
-/* scene animation */
-.mode{opacity:0;transition:opacity .5s}
-#scene[data-mode=dev] .m-dev,#scene[data-mode=design] .m-design,#scene[data-mode=biz] .m-biz{opacity:1}
-.ln{transform-box:fill-box;transform-origin:left center;animation:type 7s ease-in-out infinite;animation-delay:calc(var(--i)*.3s)}
-@keyframes type{0%{transform:scaleX(0)}14%,86%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-.bar2{transform-box:fill-box;transform-origin:bottom;animation:grow 4.5s ease-in-out infinite;animation-delay:calc(var(--i)*.12s)}
-@keyframes grow{0%{transform:scaleY(.15)}30%,85%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
-.trend{stroke-dasharray:300;animation:draw 4.5s ease-in-out infinite}
-@keyframes draw{0%{stroke-dashoffset:300}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:300}}
-.fl{animation:bob 4s ease-in-out infinite}
-.blink{animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.steam{transform-box:fill-box;animation:steam 3s ease-in-out infinite}
-@keyframes steam{0%{opacity:0;transform:translateY(5px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-9px)}}
-.speak{animation:speak 1.6s ease-in-out infinite}
-@keyframes speak{50%{stroke-opacity:.2}}
+.h-media{position:relative;padding:18px 34px 26px 0}
+.frame{position:relative;background:#fff;padding:9px;border-radius:26px;box-shadow:var(--sh-lg);z-index:2}
+.frame .ph{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3.05;background:#e9e7e2}
+.frame .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.3s ease,transform 7s ease-out}
+.frame .ph img.on{opacity:1;transform:scale(1)}
+.frame .bar{position:absolute;left:21px;right:21px;bottom:21px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border-radius:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.frame .cap{font:600 14px/1.2 Inter,sans-serif;color:var(--ink)}
+.frame .cap small{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:3px}
+.ctl{display:flex;align-items:center;gap:10px}
+.pips{display:flex;gap:5px}
+.pips i{width:7px;height:7px;border-radius:999px;background:#d6d3cc;transition:width .4s var(--ease),background .4s;cursor:pointer}
+.pips i.on{width:20px;background:var(--ink)}
+.pz{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:#fff}
+.pz .ic{width:14px;height:14px}
+.print{position:absolute;top:-4px;right:0;width:62%;background:#fff;padding:8px;border-radius:22px;box-shadow:var(--sh);transform:rotate(5deg);z-index:1;will-change:transform}
+.print img{border-radius:15px;aspect-ratio:4/3;object-fit:cover;width:100%;opacity:.95}
+.badge{position:absolute;z-index:3;left:-26px;top:34px;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:16px;background:#fff;box-shadow:var(--sh);font-size:13px;line-height:1.25}
+.badge .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(31,157,92,.13);flex:none}
+.badge .dot.off{background:#b9b6ae;box-shadow:0 0 0 4px rgba(0,0,0,.05)}
+.badge b{display:block;color:var(--ink);font-weight:600}
+.badge small{color:var(--mut);font-size:12px}
 
-/* ---------- about ---------- */
-.about-head{text-align:center;margin-bottom:56px}
-.about-head h2{font-size:clamp(2.4rem,5vw,3.6rem)}
-.about-head h2 em{color:var(--redd)}
-.about-head .bar{display:flex;justify-content:center;gap:6px;margin-top:18px}
-.about-head .bar i{display:block;height:5px;border-radius:9px;width:56px;background:var(--red)}
-.about-head .bar i+i{width:22px;background:var(--blue)}
-.about-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:72px;align-items:center}
-.collage{position:relative;display:grid;grid-template-columns:1fr 1.04fr;gap:12px;padding:0 0 22px 22px}
-.collage::before{content:"";position:absolute;left:0;bottom:0;width:56%;height:62%;border-radius:26px;background:repeating-linear-gradient(135deg,rgba(255,48,41,.16) 0 2px,transparent 2px 10px);z-index:0}
-.collage::after{content:"";position:absolute;right:-14px;top:-14px;width:42%;height:34%;border-radius:26px;border:3px solid var(--blue);opacity:.5;z-index:0}
-.tile{position:relative;z-index:1;border-radius:20px;overflow:hidden;box-shadow:0 26px 50px -26px rgba(12,14,20,.55);border:4px solid #fff;background:#fff}
-.tile svg{display:block;width:100%;height:100%}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.tile.a,.tile.c{aspect-ratio:4/3}
-/* laptop: collage stretches to the full height of the text column so there is no empty gap above it */
-@media(min-width:981px){
-  .about-grid{align-items:stretch}
-  .collage{grid-template-rows:1fr 1fr}
-  .tile.a,.tile.c{aspect-ratio:auto;min-height:200px}
-}
-.tile.b{grid-column:2;grid-row:1/3}
-.tile.c{grid-column:1;grid-row:2}
-.badge{position:absolute;z-index:2;left:-2px;bottom:-4px;display:flex;gap:12px;align-items:center;background:var(--navy);color:#fff;padding:14px 20px 14px 14px;border-radius:16px;box-shadow:0 24px 44px -16px rgba(12,14,20,.6);animation:bob 6s ease-in-out infinite}
-.badge .pin{width:42px;height:42px;border-radius:12px;background:var(--red);display:grid;place-items:center;flex:none}
-.badge .pin .ic{width:22px;height:22px;color:#fff}
-.badge b,.badge small{text-transform:uppercase}
-.badge b{display:block;font:700 .95rem var(--head);line-height:1.2}
-.badge small{font-size:.76rem;color:rgba(255,255,255,.68)}
-.about-copy h3{font-size:clamp(1.7rem,3vw,2.35rem);font-weight:800;line-height:1.15}
-.about-copy h3 em{font-style:normal;color:var(--blued)}
-.about-copy p{color:var(--mut);margin-top:18px;font-size:1.04rem;max-width:56ch}
-.ticks{list-style:none;padding:0;margin-top:26px;display:grid;gap:12px}
-.ticks li{display:flex;gap:14px;align-items:center;font:700 1.06rem var(--head);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:12px 16px;transition:transform .2s,box-shadow .2s}
-.ticks li:hover{transform:translateX(6px);box-shadow:0 16px 34px -20px rgba(0,121,174,.5)}
-.ticks .ck{width:30px;height:30px;border-radius:9px;background:var(--redd);color:#fff;display:grid;place-items:center;flex:none}
-.ticks li:nth-child(even) .ck{background:var(--blued)}
-.ticks .ck .ic{width:23px;height:23px;stroke-width:3.4}
-.about-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+/* info strip under the hero */
+.strip{max-width:1180px;margin:18px auto 0;display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
+.strip>*{display:flex;gap:14px;align-items:center;padding:18px 22px;border-left:1px solid var(--line2);min-width:0}
+.strip>*:first-child{border-left:0}
+.strip .ico{width:40px;height:40px}
+.strip small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
+.strip b{display:block;font-weight:600;color:var(--ink);font-size:14.5px;line-height:1.35;margin-top:3px}
+a.cell:hover b{text-decoration:underline;text-decoration-color:#cfccc5;text-underline-offset:3px}
 
-/* ---- about: funky glass restyle ---- */
-#about{position:relative;isolation:isolate;overflow:hidden}
-#about::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(520px circle at 8% 18%,rgba(255,48,41,.10),transparent 65%),radial-gradient(560px circle at 96% 70%,rgba(0,160,227,.14),transparent 65%),radial-gradient(380px circle at 55% 100%,rgba(255,48,41,.07),transparent 70%);
-  animation:aboutDrift 14s ease-in-out infinite alternate}
-@keyframes aboutDrift{to{transform:translate3d(-2%,2%,0) scale(1.06)}}
-.collage::after{border:0;padding:3px;opacity:.9;background:linear-gradient(90deg,#ff3029,#00a0e3,#ff3029,#00a0e3,#ff3029);background-size:300% 100%;animation:edgeRun 6s linear infinite;
-  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.tile{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 26px 50px -26px rgba(12,14,20,.55),0 0 0 1px rgba(255,255,255,.7)}
-.tile img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.tile::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s}
-.tile:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 36px 60px -26px rgba(0,121,174,.55),0 0 0 1px rgba(255,255,255,.9)}
-.tile:hover img{transform:scale(1.07)}
-.tile:hover::after{transform:translateX(120%)}
-.badge{background:linear-gradient(135deg,rgba(12,14,20,.96),rgba(21,24,34,.92));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16)}
-.badge .pin{position:relative;background:linear-gradient(135deg,#ff3029,#d41e17);animation:navPulse 2.6s ease-out infinite}
-.about-copy h3 em{background:linear-gradient(100deg,#00a0e3,#0079ae 55%,#00a0e3);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:edgeRun 5s linear infinite;
-  position:relative}
-.about-copy h3 em::after{content:"";position:absolute;left:0;right:0;bottom:-.08em;height:.14em;border-radius:9px;background:linear-gradient(90deg,#ff3029,#00a0e3);opacity:.75;transform-origin:left;animation:aboutUl 3.6s cubic-bezier(.2,.8,.2,1) infinite}
-@keyframes aboutUl{0%{transform:scaleX(0)}45%,85%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
-.ticks li{--c:#ff3029;--c2:#e5231c;--tint:rgba(255,48,41,.10);position:relative;overflow:hidden;isolation:isolate;border-radius:16px;padding:13px 18px 13px 16px;
-  background:radial-gradient(260px circle at 100% 50%,var(--tint),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.62));
-  border:1.5px solid rgba(255,255,255,.95);box-shadow:0 14px 30px -24px color-mix(in srgb,var(--c) 70%,transparent);
-  transition:opacity .7s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
-.ticks li:nth-child(even){--c:#00a0e3;--c2:#0079ae;--tint:rgba(0,160,227,.13)}
-.ticks li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--c),var(--c2));transform:scaleY(.35);transform-origin:center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.ticks li.in:hover{transform:translateX(8px);border-color:color-mix(in srgb,var(--c) 40%,#fff);box-shadow:0 20px 38px -22px color-mix(in srgb,var(--c) 65%,transparent)}
-.ticks li:hover::before{transform:scaleY(1)}
-.ticks .ck{background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 8px 16px -8px var(--c);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.ticks li:hover .ck{transform:rotate(-10deg) scale(1.18)}
-.ticks .ck path{stroke-dasharray:24;stroke-dashoffset:24}
-.ticks li.in .ck path{animation:tickDraw .55s ease-out .35s forwards}
-@keyframes tickDraw{to{stroke-dashoffset:0}}
-.about-cta .btn{border-radius:999px;padding:15px 28px;position:relative;overflow:hidden}
-.about-cta .btn.p{background:linear-gradient(135deg,#ff3029,#e5231c 60%,#c71a14);animation:navPulse 2.6s ease-out 1.2s infinite}
-.about-cta .btn.p::after{content:"";position:absolute;top:0;bottom:0;width:46px;left:-70px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:navShine 4.2s ease-in-out 2s infinite}
-.about-cta .btn.p .ic{transition:transform .25s}
-.about-cta .btn.p:hover{animation-play-state:paused;transform:translateY(-3px) scale(1.04);background:linear-gradient(135deg,#ff4a43,#e5231c 60%,#c71a14)}
-.about-cta .btn.p:hover .ic{transform:translateX(5px)}
-.about-cta .btn.o{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid rgba(0,160,227,.45);color:var(--blued);transition:transform .25s,box-shadow .25s,background .25s,color .25s,border-color .25s}
-.about-cta .btn.o:hover{background:linear-gradient(135deg,#00a0e3,#0079ae);color:#fff;border-color:transparent;transform:translateY(-3px) scale(1.04);box-shadow:0 14px 30px -12px rgba(0,160,227,.7)}
-@media(prefers-reduced-motion:reduce){#about::after,.collage::after,.about-copy h3 em,.about-copy h3 em::after,.badge .pin,.about-cta .btn.p,.about-cta .btn.p::after{animation:none}.ticks .ck path{stroke-dashoffset:0}.about-copy h3 em::after{transform:none}}
+/* icon tile */
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--blue-t);color:var(--blue);flex:none}
+.ico .ic{width:21px;height:21px}
+.ico.r{background:var(--red-t);color:var(--red)}
+.ico.k{background:#f1f0ed;color:var(--ink)}
 
-/* ---------- spaces ---------- */
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:48px}
-.card{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:30px 28px;transition:transform .25s,box-shadow .25s,border-color .25s;box-shadow:0 1px 2px rgba(16,28,56,.04)}
-.card:hover{border-color:#a9ddf2;box-shadow:0 24px 50px -24px rgba(0,121,174,.35)}
-.ico{width:52px;height:52px;border-radius:14px;background:#e3f4fb;color:var(--blue);display:grid;place-items:center;margin-bottom:22px}
-.ico .ic{width:26px;height:26px}
-.card h3{font-size:1.3rem;font-weight:700;margin-bottom:8px}
-.card p{color:var(--mut);font-size:.96rem}
-.tag{display:inline-block;margin-top:18px;font-size:.7rem;letter-spacing:.12em;font-weight:600;color:var(--blued);background:#e3f4fb;padding:5px 10px;border-radius:6px}
+/* ---------- sections ---------- */
+section{padding:96px 0}
+.tint{margin:0 16px;border-radius:30px;background:linear-gradient(180deg,#eef0f1 0%,#f2f3f3 100%);border:1px solid #e7e9ea}
 
-.card[data-space]{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.card[data-space]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.more{display:flex;align-items:center;gap:6px;margin-top:16px;font:700 .88rem var(--head);color:var(--redd)}
-.more .ic{width:16px;height:16px;transition:transform .2s}
-.card:hover .more .ic{transform:translateX(4px)}
-.card:hover .ico{background:var(--blue);color:#fff}
-.ico{transition:background .25s,color .25s}
-/* space cards: glass + accent colour + spotlight */
-.grid4{counter-reset:sp}
-.card[data-space]{--c:#00a0e3;--c2:#0079ae;--tint:rgba(0,160,227,.14);counter-increment:sp;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;isolation:isolate;
-  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),var(--tint),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.55));
-  border:1.5px solid rgba(255,255,255,.95);box-shadow:0 18px 40px -26px rgba(0,121,174,.4),0 0 0 1px rgba(0,160,227,.08);
-  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s,opacity .7s}
-.card[data-space="cabin"],.card[data-space="virtual"]{--c:#ff3029;--c2:#e5231c;--tint:rgba(255,48,41,.13);box-shadow:0 18px 40px -26px rgba(255,48,41,.4),0 0 0 1px rgba(255,48,41,.08)}
-.card[data-space]::before{content:"";position:absolute;left:0;top:0;height:4px;width:44px;border-radius:0 0 6px 0;background:linear-gradient(90deg,var(--c),var(--c2));transition:width .5s cubic-bezier(.2,.8,.2,1);z-index:1}
-.card[data-space]::after{content:"0" counter(sp);position:absolute;right:20px;top:8px;font:800 4.4rem/1 var(--head);color:var(--c);opacity:.09;z-index:-1;transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.card[data-space]:hover{border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:0 30px 56px -24px color-mix(in srgb,var(--c) 60%,transparent),0 0 0 1px color-mix(in srgb,var(--c) 25%,transparent)}
-.card[data-space]:hover::before{width:100%}
-.card[data-space]:hover::after{opacity:.2;transform:translateY(6px) scale(1.08)}
-.card[data-space] .ico{position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,#fff),color-mix(in srgb,var(--c) 8%,#fff));color:var(--c);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 25%,transparent);transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s,box-shadow .3s}
-.card[data-space] .ico::after{content:"";position:absolute;inset:-1px;border-radius:14px;border:2px solid var(--c);opacity:0;animation:icoRing 2.8s ease-out infinite}
-@keyframes icoRing{0%{opacity:.55;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.45)}}
-.card[data-space]:hover .ico{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;transform:rotate(-8deg) scale(1.12);box-shadow:0 12px 24px -8px color-mix(in srgb,var(--c) 70%,transparent)}
-.card[data-space] .tag{color:var(--c2);background:color-mix(in srgb,var(--c) 11%,#fff);border:1px solid color-mix(in srgb,var(--c) 22%,transparent);border-radius:99px;padding:5px 12px;transition:background .3s,color .3s}
-.card[data-space]:hover .tag{background:var(--c2);color:#fff}
-.card[data-space] .more{margin-top:auto;padding-top:18px;width:100%;position:relative}
-.card[data-space] p{margin-bottom:0}
-.card[data-space] .tag{margin-bottom:18px}
-.card[data-space] .more::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 40%,transparent),transparent)}
-.card[data-space] .more{color:var(--c2)}
-.card[data-space]:hover .more .ic{transform:translateX(7px)}
-.grid4>.card:nth-child(2){transition-delay:.08s,0s,0s,.08s}.grid4>.card:nth-child(3){transition-delay:.16s,0s,0s,.16s}.grid4>.card:nth-child(4){transition-delay:.24s,0s,0s,.24s}
-.grid4>.card.in{transition-delay:0s}
-@media(prefers-reduced-motion:reduce){.card[data-space] .ico::after{animation:none}}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center}
+.stack{position:relative;padding:0 40px 60px 0}
+.stack .big{border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-lg);aspect-ratio:4/3.3}
+.stack .big img{width:100%;height:100%;object-fit:cover}
+.stack .small{position:absolute;right:0;bottom:0;width:48%;background:#fff;padding:7px;border-radius:20px;box-shadow:var(--sh-lg);transform:rotate(-3deg)}
+.stack .small img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.stack .loc{position:absolute;left:18px;bottom:78px;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:16px;background:#fff;box-shadow:var(--sh);font-size:13px;line-height:1.3}
+.stack .loc .ico{width:36px;height:36px;border-radius:11px}
+.stack .loc .ico .ic{width:18px;height:18px}
+.stack .loc b{display:block;color:var(--ink);font-weight:600}
+.stack .loc small{color:var(--mut)}
+.ticks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0 28px}
+.ticks li{display:flex;gap:11px;align-items:flex-start;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);font-size:14.5px;line-height:1.4;color:var(--ink2)}
+.ticks .ck{width:22px;height:22px;border-radius:50%;background:var(--blue-t);color:var(--blue);display:grid;place-items:center;flex:none;margin-top:-1px}
+.ticks .ck .ic{width:13px;height:13px;stroke-width:2.6}
+.why{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 30px;color:var(--text);font-size:15px}
+.why b{color:var(--ink);font-weight:600;display:block;margin-bottom:4px}
 
-/* ---------- space details popup (photos + prices) ---------- */
-dialog.sp{margin:auto;border:0;padding:0;border-radius:24px;width:min(940px,calc(100% - 24px));max-height:calc(100vh - 24px);background:#fff;color:var(--ink);box-shadow:0 40px 90px -30px rgba(12,14,20,.6);overflow:auto;overscroll-behavior:contain}
-dialog.sp::backdrop{background:rgba(12,14,20,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-dialog.sp[open]{animation:spin .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes spin{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
-.sp-in{padding:34px 34px 30px;position:relative}
-.sp-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font:400 1.5rem/1 var(--body);cursor:pointer;display:grid;place-items:center;transition:.2s}
-.sp-x:hover{background:var(--redd);border-color:var(--redd);color:#fff}
-.sp-head{display:flex;gap:16px;align-items:center;margin-bottom:8px;padding-right:48px}
-.sp-head .ico{margin:0;flex:none}
-.sp-in h3{font-size:1.7rem;font-weight:800}
-.sp-in .sub{color:var(--mut);max-width:62ch;margin:4px 0 22px}
-.sp-in h4{font:700 .78rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--blued);margin:0 0 12px}
-.sp-gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:28px}
-.sp-gal.one{grid-template-columns:minmax(0,560px)}
-/* one-photo popup: photo on the left, prices + button on the right, all in one frame */
-@media(min-width:760px){
-dialog.sp.one{width:min(980px,calc(100% - 24px))}
-dialog.sp.one .sp-in{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto auto auto auto 1fr;column-gap:30px;align-items:start;padding:30px 34px 28px}
-dialog.sp.one .sp-head,dialog.sp.one .sub{grid-column:1/-1}
-dialog.sp.one .sub{margin-bottom:18px;max-width:none}
-dialog.sp.one .h-ph{display:none}
-dialog.sp.one .sp-gal{grid-column:1;grid-row:3/7;margin:0;grid-template-columns:1fr;height:100%}
-dialog.sp.one .sp-gal figure{aspect-ratio:auto;height:100%;min-height:340px}
-dialog.sp.one .h-pr{grid-column:2;grid-row:3}
-dialog.sp.one .sp-prices{grid-column:2;grid-row:4;grid-template-columns:1fr;gap:10px;margin-bottom:18px}
-dialog.sp.one .sp-prices div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
-dialog.sp.one .sp-prices b{margin:0}
-dialog.sp.one .sp-prices b.ask{padding:0;font-size:.98rem}
-dialog.sp.one .sp-cta{grid-column:2;grid-row:5;align-self:start;flex-direction:column;align-items:flex-start}
-dialog.sp.one .sp-gal figure{min-height:min(340px,42vh)}
-}
-/* keep every popup inside one frame: shorter photos, tighter spacing */
-dialog.sp .sp-in{padding:26px 30px 24px}
-dialog.sp .sp-in .sub{margin-bottom:14px}
-dialog.sp .sp-in h4{margin-bottom:9px}
-dialog.sp .sp-gal{margin-bottom:16px}
-dialog.sp .sp-prices{margin-bottom:18px}
-dialog.sp .sp-prices div{padding:12px 16px}
-dialog.sp:not(.one) .sp-gal figure{aspect-ratio:auto;height:clamp(140px,30vh,300px)}
-@media(max-width:759px){dialog.sp.one .sp-gal figure{aspect-ratio:auto;height:clamp(150px,28vh,260px)}}
-@media(max-width:560px){dialog.sp .sp-in{padding:24px 18px 20px}}
-/* popup animations */
-@keyframes spUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes spPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-@keyframes spIco{0%{opacity:0;transform:scale(.4) rotate(-25deg)}60%{transform:scale(1.12) rotate(6deg)}100%{opacity:1;transform:none}}
-@keyframes spRing{0%{box-shadow:0 0 0 0 rgba(255,48,41,.45)}70%,100%{box-shadow:0 0 0 14px rgba(255,48,41,0)}}
-dialog.sp[open] .sp-head .ico{animation:spIco .6s cubic-bezier(.2,.9,.3,1) .1s backwards}
-dialog.sp[open] .sp-head h3{animation:spUp .5s cubic-bezier(.2,.9,.3,1) .12s backwards}
-dialog.sp[open] .sub{animation:spUp .5s cubic-bezier(.2,.9,.3,1) .2s backwards}
-dialog.sp[open] .sp-in h4{animation:spUp .5s cubic-bezier(.2,.9,.3,1) .26s backwards}
-dialog.sp[open] .sp-gal figure{animation:spPop .6s cubic-bezier(.2,.9,.3,1) .3s backwards}
-dialog.sp[open] .sp-gal figure:nth-child(2){animation-delay:.42s}
-dialog.sp[open] .sp-gal figure:nth-child(3){animation-delay:.54s}
-dialog.sp[open] .sp-prices div{animation:spUp .55s cubic-bezier(.2,.9,.3,1) .5s backwards}
-dialog.sp[open] .sp-prices div:nth-child(2){animation-delay:.6s}
-dialog.sp[open] .sp-prices div:nth-child(3){animation-delay:.7s}
-dialog.sp[open] .sp-cta{animation:spUp .55s cubic-bezier(.2,.9,.3,1) .75s backwards}
-dialog.sp[open] .sp-cta .btn{animation:spRing 2s ease-out 1.4s 3}
-.sp-gal img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.sp-gal figure:hover img{transform:scale(1.07)}
-.sp-prices div{transition:transform .25s,box-shadow .25s,border-color .25s}
-.sp-prices div:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 14px 28px -16px rgba(0,160,227,.5)}
-@media(prefers-reduced-motion:reduce){dialog.sp[open] *{animation:none!important}.sp-gal img,.sp-prices div{transition:none}}
-.sp-gal figure{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#fff1f0,#e8f6fd);border:1px dashed #b9d9ea}
-.sp-gal .ph{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:var(--blued);font:600 .8rem var(--body);text-align:center;padding:8px}
-.sp-gal .ph .ic{width:30px;height:30px;opacity:.8}
-.sp-gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
-.sp-prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:26px}
-.sp-prices div{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:linear-gradient(180deg,#fff,#f6fbfe)}
-.sp-prices small{display:block;color:var(--mut);font-size:.84rem}
-.sp-prices b{display:block;font:800 1.5rem var(--head);letter-spacing:-.02em;margin-top:2px}
-.sp-prices b.ask{font-size:1.05rem;color:var(--mut);font-weight:700;padding:5px 0}
-.sp-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.sp-cta span{color:var(--mut);font-size:.88rem}
-html.lock{overflow:hidden}
-@media(max-width:560px){.sp-in{padding:26px 18px 22px}.sp-in h3{font-size:1.35rem}}
-@media(prefers-reduced-motion:reduce){dialog.sp[open]{animation:none}}
+/* workspace cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s,opacity .8s var(--ease);box-shadow:0 1px 2px rgba(22,23,27,.03)}
+.card.in:hover{transform:translateY(-3px);box-shadow:var(--sh-lg)}
+.card .pic{aspect-ratio:4/3;overflow:hidden;background:#e9e7e2;position:relative}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card:hover .pic img{transform:scale(1.04)}
+.card .pic .n{position:absolute;top:12px;left:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.92);font:600 11.5px/1 Inter,sans-serif;color:var(--ink);letter-spacing:.02em}
+.card .body{padding:0 22px 22px;display:flex;flex-direction:column;flex:1}
+.card .ico{margin-top:-23px;position:relative;border:3px solid #fff;width:52px;height:52px}
+.card h3{margin:14px 0 8px}
+.card p{font-size:14.5px;line-height:1.55;color:var(--text);flex:1}
+.card .more{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:600 14px/1 Inter,sans-serif;color:var(--ink)}
+.card .more .ic{width:16px;height:16px;transition:transform .3s var(--ease)}
+.card:hover .more .ic{transform:translateX(3px)}
 
-/* ---------- planner ---------- */
-#plan{background:transparent}
-.plan{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:48px}
-.panel{border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:34px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 20px 50px -30px rgba(0,121,174,.35)}
-.panel.dk{background:var(--navy);color:#fff;border-color:var(--navy);display:flex;flex-direction:column;background-image:radial-gradient(400px 260px at 100% 0,rgba(0,160,227,.35),transparent 70%)}
-label.f{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+/* gallery reel */
+.reel{--h:400px;--pad:max(28px,calc((100% - var(--wrap))/2 + 28px));display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px var(--pad) 14px;scrollbar-width:none;scroll-padding:0 var(--pad)}
+.reel::-webkit-scrollbar{display:none}
+.reel .it{flex:none;height:var(--h);width:calc(var(--h)*var(--ar,1.33));border-radius:var(--r);overflow:hidden;position:relative;scroll-snap-align:start;background:#e2e0da;cursor:zoom-in;box-shadow:var(--sh)}
+.reel .it img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.reel .it:hover img{transform:scale(1.035)}
+.reel .it figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;line-height:1.35;color:var(--mut)}
+.reel .it figcaption em{display:block;font:600 11px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;margin-bottom:6px;color:var(--blue)}
+.reel .it figcaption b{display:block;color:var(--ink);font-weight:600;font-size:14.5px}
+.reel-nav{display:flex;align-items:center;gap:10px}
+.arrow{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);transition:border-color .25s,opacity .25s}
+.arrow:hover{border-color:#cfccc5}
+.arrow:disabled{opacity:.4;cursor:default}
+.arrow .ic{width:18px;height:18px}
+.reel-pips{display:flex;justify-content:center;gap:6px;margin-top:20px}
+.reel-pips i{width:7px;height:7px;border-radius:999px;background:#d1cec6;transition:width .4s var(--ease),background .4s;cursor:pointer}
+.reel-pips i.on{width:22px;background:var(--ink)}
+
+/* quote */
+.quote{text-align:center;padding:88px 0}
+.quote .mk{font:700 64px/0.6 Outfit,sans-serif;color:var(--red);height:30px;display:block}
+.quote .mk span{color:var(--blue)}
+.quote h2{max-width:22ch;margin:18px auto 18px}
+.quote p{margin:0 auto;color:var(--text)}
+
+/* planner: the one strong band */
+.band{margin:0 16px;border-radius:30px;background:#16171b;color:#c9cbd1;overflow:hidden;position:relative}
+.band::before{content:"";position:absolute;width:560px;height:560px;right:-180px;top:-240px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,159,227,.14),transparent);pointer-events:none}
+.band h2{color:#fff}
+.band .kicker{color:#9fa3ab}
+.band .lead{color:#b5b8bf}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative}
+.ctrls{padding:8px 0}
+.f{display:block;font:600 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8e929b;margin:0 0 12px}
+.ctrls .chips{margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips input{position:absolute;opacity:0;pointer-events:none}
-.chips label{padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.9rem;font-weight:500;transition:.2s}
-.chips label:hover{border-color:var(--blue2)}
-.chips input:checked+label{background:var(--blued);color:#fff;border-color:var(--blued)}
+.chips label{padding:11px 16px;border-radius:999px;border:1px solid #33363d;color:#d6d8dd;font-size:14.5px;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.chips label:hover{border-color:#50545d}
+.chips input:checked+label{background:#fff;border-color:#fff;color:var(--ink);font-weight:600}
 .chips input:focus-visible+label{outline:2px solid var(--blue);outline-offset:2px}
-.big{font:800 3rem var(--head);line-height:1;letter-spacing:-.03em}
-.big small{font:500 1rem var(--body);color:var(--mut);letter-spacing:0}
-.range{width:100%;accent-color:var(--blue);margin:10px 0 4px}
-#floor{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:18px 0 28px}
-#floor div{color:#c5cee4;transition:color .25s,transform .25s}
-#floor div svg{width:100%;height:auto;fill:transparent;transition:fill .25s}
-#floor div{transition:color .3s,transform .35s cubic-bezier(.3,0,.2,1),opacity .3s}
-#floor div.on{color:var(--blue);transform:translateY(-2px);animation:deskOn .6s cubic-bezier(.2,.9,.3,1) var(--d,0s) backwards}
-#floor div.on svg{fill:rgba(0,160,227,.14);animation:deskScr .9s ease-out var(--d,0s) backwards}
-@keyframes deskOn{0%{transform:translateY(10px) scale(.55);opacity:0}55%{transform:translateY(-7px) scale(1.2);opacity:1}78%{transform:translateY(0) scale(.95)}100%{transform:translateY(-2px) scale(1)}}
-@keyframes deskScr{0%{fill:rgba(0,160,227,.75);filter:drop-shadow(0 0 7px rgba(0,160,227,.9))}100%{fill:rgba(0,160,227,.14);filter:drop-shadow(0 0 0 rgba(0,160,227,0))}}
-@media(prefers-reduced-motion:reduce){#floor div.on,#floor div.on svg{animation:none}}
-.panel.dk .kicker{color:var(--mint)}
-#recT{font-size:1.75rem;font-weight:800;margin:4px 0 12px}
-#recP{color:rgba(255,255,255,.74)}
-.sum{display:grid;grid-template-columns:.7fr 1fr 1.7fr;gap:10px;margin:24px 0 22px}
-.sum div{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.05)}
-.sum small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:600}
-.sum b{display:block;font:800 1.05rem var(--head);margin-top:4px}
-.inc-h{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:600;margin-bottom:12px}
-.recph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 8px}
-.recph[hidden]{display:none}
-.recph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.14);display:block;animation:phIn .6s cubic-bezier(.2,.9,.3,1) backwards}
-.recph img:nth-child(2){animation-delay:.12s}
+.bigN{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.bigN b{font:600 3.2rem/1 Outfit,sans-serif;color:#fff;letter-spacing:-.03em;min-width:1.4ch}
+.bigN small{font-size:15px;color:#9fa3ab}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--blue) calc(var(--f,0)*100%),#33363d 0);outline:none;margin:8px 0 18px;cursor:pointer}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--blue);cursor:grab;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:6px solid var(--blue);cursor:grab}
+.seats{display:grid;grid-template-columns:repeat(25,1fr);gap:5px;margin-bottom:30px}
+.seats i{aspect-ratio:1;border-radius:4px;background:#2a2c32;transition:background .35s;transition-delay:var(--d,0ms)}
+.seats i.on{background:var(--blue)}
+.res{background:#fff;color:var(--text);border-radius:24px;padding:30px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.res .kicker{color:var(--mut)}
+.res h3{font-size:1.6rem;letter-spacing:-.02em}
+.res #recP{margin-top:10px;font-size:15px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:22px 0}
+.sum div{background:#faf9f7;padding:12px 14px}
+.sum small{display:block;font-size:11.5px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.sum b{display:block;color:var(--ink);font-weight:600;margin-top:4px;font-size:14.5px}
+.inc{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;font-size:14px;color:var(--ink2)}
+.inc li{display:flex;gap:9px;align-items:flex-start;line-height:1.4}
+.inc .ic{width:16px;height:16px;color:var(--blue);stroke-width:2.6;margin-top:1px}
+.recph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 .recph.one{grid-template-columns:1fr}
-@keyframes phIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
-.inc{list-style:none;margin:0;padding:0;display:grid;gap:11px}
-.inc li{display:flex;gap:12px;align-items:center;color:rgba(255,255,255,.86);font-size:.95rem}
-.inc .ck{width:24px;height:24px;border-radius:8px;background:var(--redd);color:#fff;display:grid;place-items:center;flex:none}
-.inc li:nth-child(even) .ck{background:var(--blued)}
-.inc .ck svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:26px}
-.note{margin-top:16px;font-size:.8rem;color:rgba(255,255,255,.5)}
+.recph img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+.recph.one img{aspect-ratio:21/9}
+.res .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.res.swap #recT,.res.swap #recP{animation:sw .5s var(--ease)}
+@keyframes sw{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-/* ---- planner: funky + professional layer ---- */
-/* light panel: glass with a red→blue outline */
-.panel:not(.dk){border:1.5px solid transparent;position:relative;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.66)) padding-box,linear-gradient(135deg,rgba(255,48,41,.55),rgba(0,160,227,.18) 45%,rgba(0,160,227,.65)) border-box;box-shadow:0 30px 60px -34px rgba(0,121,174,.5)}
-.plan label.f{display:flex;align-items:center;gap:9px}
-.plan label.f::before{content:"";width:8px;height:8px;border-radius:3px;background:linear-gradient(135deg,var(--red),var(--blue));transform:rotate(45deg);flex:none}
-/* option chips */
-.plan .chips label{border-radius:999px;padding:10px 20px;font-weight:600;border:1.5px solid var(--line);background:rgba(255,255,255,.85);transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,background .25s,color .25s,border-color .25s}
-.plan .chips label:hover{transform:translateY(-3px);border-color:var(--blue);color:var(--blued);box-shadow:0 10px 20px -10px rgba(0,160,227,.55)}
-.plan .chips input:checked+label{background:linear-gradient(135deg,#00a0e3,#0079ae);border-color:transparent;color:#fff;box-shadow:0 12px 22px -10px rgba(0,121,174,.8);animation:chipPop .45s cubic-bezier(.34,1.56,.64,1)}
-.plan .panel>.chips:last-child input:checked+label{background:linear-gradient(135deg,#ff3029,#d41e17);box-shadow:0 12px 22px -10px rgba(255,48,41,.8)}
-.plan .panel>.chips:last-child label:hover{border-color:var(--red);color:var(--redd);box-shadow:0 10px 20px -10px rgba(255,48,41,.5)}
-.plan .panel>.chips:last-child input:checked+label:hover{color:#fff}
-.plan .chips input:checked+label:hover{color:#fff}
-@keyframes chipPop{0%{transform:scale(.88)}100%{transform:scale(1)}}
-/* team-size number + slider */
-#size{display:inline-block}
-#size.pop{animation:numPop .35s cubic-bezier(.34,1.56,.64,1)}
-@keyframes numPop{0%{transform:translateY(8px) scale(.8);opacity:.4}100%{transform:none;opacity:1}}
-.range{-webkit-appearance:none;appearance:none;height:10px;margin:18px 0 8px;border-radius:99px;cursor:pointer;outline:none;background:linear-gradient(90deg,var(--blue),var(--red)) left/calc(12px + (100% - 24px) * var(--f,.08)) 100% no-repeat,#dbe3f1;box-shadow:inset 0 1px 2px rgba(12,14,20,.12)}
-.range::-webkit-slider-runnable-track{height:10px;background:transparent;border-radius:99px}
-.range::-moz-range-track{height:10px;background:transparent;border-radius:99px}
-.range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:#fff;border:5px solid var(--blue);box-shadow:0 6px 14px -4px rgba(0,121,174,.7),0 0 0 0 rgba(0,160,227,.25);transition:transform .2s,border-color .2s,box-shadow .25s}
-.range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:5px solid var(--blue);box-shadow:0 6px 14px -4px rgba(0,121,174,.7);transition:transform .2s,border-color .2s}
-.range:hover::-webkit-slider-thumb{transform:scale(1.12);box-shadow:0 6px 14px -4px rgba(0,121,174,.7),0 0 0 8px rgba(0,160,227,.16)}
-.range:active::-webkit-slider-thumb{transform:scale(1.2);border-color:var(--red);box-shadow:0 6px 14px -4px rgba(255,48,41,.7),0 0 0 10px rgba(255,48,41,.14)}
-.range:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
-/* desks: every third one is red, like the logo's people */
-#floor div:hover{transform:translateY(-3px) scale(1.08)}
-#floor div.on:hover{transform:translateY(-5px) scale(1.12)}
-#floor div.on:nth-child(3n){color:var(--red)}
-#floor div.on:nth-child(3n) svg{fill:rgba(255,48,41,.12);animation-name:deskScrR}
-@keyframes deskScrR{0%{fill:rgba(255,48,41,.7);filter:drop-shadow(0 0 7px rgba(255,48,41,.9))}100%{fill:rgba(255,48,41,.12);filter:drop-shadow(0 0 0 rgba(255,48,41,0))}}
-/* dark panel stays black: just a gradient edge and a slow glow */
-.panel.dk{position:relative;overflow:hidden;isolation:isolate;border:1.5px solid transparent;background:radial-gradient(420px 280px at 100% 0,rgba(0,160,227,.34),transparent 70%) padding-box,radial-gradient(360px 260px at 0 100%,rgba(255,48,41,.16),transparent 70%) padding-box,linear-gradient(var(--navy),var(--navy)) padding-box,linear-gradient(135deg,rgba(0,160,227,.9),rgba(255,255,255,.08) 38%,rgba(255,255,255,.08) 62%,rgba(255,48,41,.9)) border-box;box-shadow:0 34px 70px -34px rgba(12,14,20,.9)}
-.panel.dk::before{content:"";position:absolute;z-index:-1;width:320px;height:320px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(0,160,227,.28),transparent 68%);animation:dkDrift 9s ease-in-out infinite alternate;pointer-events:none}
-@keyframes dkDrift{to{transform:translate(-120px,130px) scale(1.25)}}
-#recT{position:relative;padding-bottom:14px;text-transform:uppercase}
-#recT::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:64px;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--blue))}
-.panel.dk.swap #recT,.panel.dk.swap #recP{animation:recIn .5s cubic-bezier(.2,.9,.3,1) both}
-.panel.dk.swap #recP{animation-delay:.07s}
-.panel.dk.swap .sum div{animation:recIn .5s cubic-bezier(.2,.9,.3,1) both}
-.panel.dk.swap .sum div:nth-child(2){animation-delay:.07s}.panel.dk.swap .sum div:nth-child(3){animation-delay:.14s}
-.panel.dk.swap .inc li{animation:recIn .5s cubic-bezier(.2,.9,.3,1) both}
-.panel.dk.swap .inc li:nth-child(2){animation-delay:.08s}.panel.dk.swap .inc li:nth-child(3){animation-delay:.16s}.panel.dk.swap .inc li:nth-child(4){animation-delay:.24s}
-@keyframes recIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.sum div{position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .25s,background .25s}
-.sum div::before{content:"";position:absolute;left:0;top:0;height:3px;width:28px;border-radius:0 0 3px 0;background:var(--blue);transition:width .35s}
-.sum div:nth-child(2)::before{background:var(--red)}
-.sum div:hover{transform:translateY(-4px);border-color:rgba(0,160,227,.6);background:rgba(0,160,227,.08)}
-.sum div:hover::before{width:100%}
-.inc li{transition:transform .25s,color .25s}
-.inc li:hover{transform:translateX(5px);color:#fff}
-.inc .ck{transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
-.inc li:hover .ck{transform:rotate(-10deg) scale(1.15);box-shadow:0 6px 14px -4px currentColor}
-.recph img{transition:transform .35s cubic-bezier(.34,1.3,.64,1),box-shadow .3s,border-color .3s}
-.recph img:hover{transform:scale(1.04) rotate(-.6deg);border-color:rgba(0,160,227,.7);box-shadow:0 16px 30px -12px rgba(0,160,227,.5)}
-.row .btn{position:relative;overflow:hidden;border-radius:999px;padding:13px 24px}
-.row .btn.p{background:linear-gradient(135deg,#ff3029,#d41e17);animation:navPulse 2.8s ease-out 1.5s infinite}
-.row .btn.p::after{content:"";position:absolute;top:0;bottom:0;width:46px;left:-70px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:navShine 4.2s ease-in-out 2s infinite}
-.row .btn.p:hover{animation-play-state:paused;transform:translateY(-2px) scale(1.04)}
-.row .btn.g:hover{background:rgba(0,160,227,.14);border-color:var(--blue);transform:translateY(-2px)}
-.row .btn:active{transform:scale(.96)}
+/* amenities */
+.amen{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.amen>div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .35s var(--ease),box-shadow .35s,opacity .8s var(--ease)}
+.amen>div.in:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.amen b{display:block;font:600 1.06rem/1.25 Outfit,sans-serif;color:var(--ink);margin:18px 0 6px}
+.amen small{display:block;font-size:14px;line-height:1.5;color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.stats>div{padding:26px 28px;border-left:1px solid var(--line2)}
+.stats>div:first-child{border-left:0}
+.stats b{display:block;font:600 2.4rem/1 Outfit,sans-serif;color:var(--ink);letter-spacing:-.03em}
+.stats b i{font-style:normal;color:var(--red)}
+.stats span{display:block;color:var(--mut);font-size:14px;margin-top:8px}
 
-/* ---------- amenities (dark) ---------- */
-#utilities{background:transparent;color:var(--ink);position:relative;overflow:hidden}
-.dev{position:absolute;color:rgba(0,121,174,.12);animation:bob 7s ease-in-out infinite;pointer-events:none}
-.dev .ic{width:100%;height:100%;stroke-width:1.2}
-.amen{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;position:relative;counter-reset:am}
-.amen>div{--c:#00a0e3;--c2:#0079ae;--tint:rgba(0,160,227,.15);counter-increment:am;position:relative;overflow:hidden;isolation:isolate;border-radius:20px;padding:28px 26px 26px;
-  background:radial-gradient(240px circle at var(--mx,85%) var(--my,0%),var(--tint),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.58));
-  -webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);
-  border:1.5px solid rgba(255,255,255,.95);box-shadow:0 18px 40px -28px rgba(0,121,174,.45),0 0 0 1px rgba(0,160,227,.08);
-  transition:opacity .7s,transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
-.amen>div:nth-child(even){--c:#ff3029;--c2:#e5231c;--tint:rgba(255,48,41,.13);box-shadow:0 18px 40px -28px rgba(255,48,41,.45),0 0 0 1px rgba(255,48,41,.08)}
-.amen>div::before{content:"";position:absolute;left:0;top:0;height:4px;width:46px;border-radius:0 0 6px 0;background:linear-gradient(90deg,var(--c),var(--c2));transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.amen>div::after{content:"0" counter(am);position:absolute;right:18px;top:6px;font:800 4.2rem/1 var(--head);color:var(--c);opacity:.08;z-index:-1;transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.amen>div.in:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:0 30px 54px -24px color-mix(in srgb,var(--c) 60%,transparent),0 0 0 1px color-mix(in srgb,var(--c) 25%,transparent)}
-.amen>div:hover::before{width:100%}
-.amen>div:hover::after{opacity:.2;transform:translateY(6px) scale(1.08)}
-.amen .ic{box-sizing:border-box;width:54px;height:54px;padding:14px;border-radius:16px;color:var(--c);
-  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,#fff),color-mix(in srgb,var(--c) 7%,#fff));
-  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 25%,transparent);animation:amRing 3s ease-out infinite;
-  transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s}
-.amen>div:nth-child(2) .ic{animation-delay:-.5s}.amen>div:nth-child(3) .ic{animation-delay:-1s}.amen>div:nth-child(4) .ic{animation-delay:-1.5s}.amen>div:nth-child(5) .ic{animation-delay:-2s}.amen>div:nth-child(6) .ic{animation-delay:-2.5s}
-.amen>div:hover .ic{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;transform:rotate(-8deg) scale(1.1)}
-.amen b{display:block;font:700 1.12rem var(--head);margin:20px 0 6px}
-.amen small{display:block;color:var(--mut);font-size:.94rem;line-height:1.55}
-@keyframes amRing{0%{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 25%,transparent),0 0 0 0 color-mix(in srgb,var(--c) 40%,transparent)}70%,100%{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 25%,transparent),0 0 0 14px transparent}}
-@media(prefers-reduced-motion:reduce){.amen .ic{animation:none}}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:64px;padding-top:48px;position:relative}
-.stats::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#ff3029 20%,#00a0e3 80%,transparent);opacity:.55}
-.stats>div{position:relative;overflow:hidden;text-align:center;padding:30px 16px 26px;border-radius:20px;
-  background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.58));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  border:1.5px solid rgba(255,255,255,.95);box-shadow:0 18px 40px -28px rgba(0,121,174,.45)}
-.stats>div::before{content:"";position:absolute;left:50%;top:0;width:46px;height:4px;transform:translateX(-50%);border-radius:0 0 6px 6px;background:linear-gradient(90deg,#00a0e3,#0079ae)}
-.stats>div:nth-child(odd)::before{background:linear-gradient(90deg,#ff3029,#e5231c)}
-.stats b{font:800 clamp(2.4rem,4vw,3.2rem) var(--head);letter-spacing:-.03em;display:block;line-height:1;color:var(--redd)}
-.stats>div:nth-child(even) b{color:var(--blued)}
-.stats span{display:block;margin-top:10px;color:var(--mut);font-size:.92rem}
-@media(max-width:820px){.stats{gap:18px}}
-@media(max-width:640px){.stats{gap:14px}.stats>div{padding:24px 10px 20px}.stats b{font-size:2.4rem}}
+/* reviews */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.voices figure{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
+.voices .stars{color:#e9a81c;letter-spacing:3px;font-size:14px;margin-bottom:14px}
+.voices blockquote{color:var(--ink2);font-size:15.5px;line-height:1.6;flex:1}
+.voices figcaption{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line2)}
+.voices figcaption i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 13px/1 Inter,sans-serif;font-style:normal;color:var(--ink);background:#f1f0ed;flex:none}
+.voices figure:nth-child(1) figcaption i{background:var(--red-t);color:#d42019}
+.voices figure:nth-child(2) figcaption i{background:var(--blue-t);color:#0a79b0}
+.voices figcaption b{display:block;color:var(--ink);font-weight:600;font-size:14.5px}
+.voices figcaption small{color:var(--mut);font-size:13px}
 
-/* ---------- reviews ---------- */
-.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:48px}
-.voices figure{background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:34px;position:relative}
-.voices figure::before{content:"“";position:absolute;top:10px;right:26px;font:800 6rem var(--head);color:#ffe1df;line-height:1}
-.voices blockquote{font-size:1.12rem;line-height:1.55;position:relative}
-.voices figcaption{display:flex;gap:12px;align-items:center;margin-top:26px;font-weight:600;font-size:.95rem}
-.voices figcaption i{width:42px;height:42px;border-radius:50%;background:var(--redd);color:#fff;display:grid;place-items:center;font:700 .9rem var(--head);font-style:normal}
-.voices figcaption small{display:block;font-weight:400;color:var(--mut)}
+/* visit */
+.visit{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:stretch}
+.map{position:relative;border-radius:var(--r);overflow:hidden;background:#e7e9ea;border:1px solid var(--line);min-height:480px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.8)}
+.map .ways{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:var(--sh)}
+.ways div{display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.3;color:var(--ink2)}
+.ways .ico{width:32px;height:32px;border-radius:10px}
+.ways .ico .ic{width:16px;height:16px}
+.contact{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
+.c-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.c-head h3{font-size:1.4rem}
+.c-open{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2);background:#f3f2ef;padding:7px 12px;border-radius:999px}
+.c-open i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.c-open.off i{background:#b9b6ae}
+.line{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line2);font-size:14.5px;color:var(--ink2);line-height:1.4}
+.line .k{color:var(--blue)}
+.line small{display:block;font-size:12px;color:var(--mut)}
+.line .go{margin-left:auto;width:16px;height:16px;color:#b5b2ab;transition:transform .3s var(--ease),color .3s}
+.line:hover .go{transform:translateX(3px);color:var(--ink)}
+.form{display:grid;gap:10px;margin-top:22px}
+.form .f{color:var(--mut);margin-bottom:4px}
+.t{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#faf9f7;border:1px solid var(--line);border-radius:12px;padding:13px 14px;resize:vertical;transition:border-color .25s,background .25s}
+.t:focus{outline:none;border-color:var(--blue);background:#fff}
+.form .btn{justify-content:space-between}
 
-/* ---------- visit ---------- */
-#find{background:transparent}
-.find{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:48px}
-.map{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:380px;background:#e9eefa}
-.map svg{width:100%;height:100%;display:block;overflow:visible}
-.path{stroke-dasharray:8 9;animation:dash 1.2s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-17}}
-.contact{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:30px 30px 28px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 24px 60px -34px rgba(15,26,48,.35);display:flex;flex-direction:column}
-.contact::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--redd),var(--blue),var(--redd));background-size:200% 100%;animation:cBar 6s linear infinite}
-@keyframes cBar{to{background-position:-200% 0}}
-.c-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.c-head h3{font-size:1.35rem;font-weight:800;letter-spacing:-.01em}
-.c-open{display:inline-flex;align-items:center;gap:8px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blued);background:rgba(0,160,227,.1);border-radius:99px;padding:6px 12px;transition:.3s}
-.c-open.off{color:#c0241d;background:rgba(255,48,41,.1)}
-.c-open.off i{background:var(--red);animation:none}
-.c-open i{width:8px;height:8px;border-radius:50%;background:#22b573;box-shadow:0 0 0 0 rgba(34,181,115,.5);animation:cPulse 2s infinite}
-@keyframes cPulse{70%{box-shadow:0 0 0 8px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
-.contact a.line{position:relative;display:flex;gap:16px;align-items:center;text-decoration:none;padding:12px;margin:0 -12px;border-radius:16px;line-height:1.4;transition:background .25s,transform .25s}
-.contact a.line:hover{background:rgba(0,160,227,.07);transform:translateX(4px)}
-.contact a.line>span{flex:1;min-width:0;font-weight:500}
-.contact a.line>.ic:first-child{box-sizing:content-box;width:20px;height:20px;padding:11px;border-radius:14px;color:var(--blued);background:linear-gradient(135deg,#e6f5fc,#fff);border:1px solid #cfe9f7;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
-.contact a.line:hover>.ic:first-child{background:var(--blue);border-color:var(--blue);color:#fff;transform:rotate(-6deg) scale(1.06);box-shadow:0 10px 20px -8px rgba(0,160,227,.7)}
-.contact a.line>.go{width:18px;height:18px;color:var(--blue);opacity:0;transform:translateX(-8px);transition:.25s}
-.contact a.line:hover>.go{opacity:1;transform:none}
-.contact small{display:block;color:var(--mut);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:2px}
-.c-div{display:flex;align-items:center;gap:12px;margin:18px 0 8px;font:800 .8rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:#fff}
-.c-div::before,.c-div::after{content:"";height:2px;flex:1;border-radius:2px;background:linear-gradient(90deg,rgba(0,160,227,0),#00a0e3)}
-.c-div::after{background:linear-gradient(270deg,rgba(255,48,41,0),#ff3029)}
-.c-div span{padding:8px 18px;border-radius:99px;background:linear-gradient(90deg,#ff3029,#00a0e3);box-shadow:0 6px 16px -6px rgba(0,160,227,.6)}
-input.t,textarea.t{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;color:var(--ink);font:inherit;font-size:.95rem;transition:border-color .2s,box-shadow .2s,transform .2s}
-input.t:hover,textarea.t:hover{border-color:#b9d9ea}
-input.t:focus,textarea.t:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,160,227,.16)}
-textarea.t{resize:vertical;min-height:84px}
-#form{display:grid;gap:10px;margin-top:12px}
-#form .btn{position:relative;overflow:hidden;padding:15px 24px}
-#form .btn::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:cShine 4.5s ease-in-out 1.5s infinite}
-@keyframes cShine{0%,60%{left:-90px}100%{left:120%}}
-#form .btn .ic{width:18px;height:18px;transition:transform .25s}
-#form .btn:hover .ic{transform:translateX(5px)}
-.contact.in .c-head,.contact.in a.line,.contact.in .c-div,.contact.in #form>*{animation:cUp .6s cubic-bezier(.2,.9,.3,1) backwards}
-.contact.in .c-head{animation-delay:.1s}
-.contact.in a.line:nth-of-type(1){animation-delay:.2s}.contact.in a.line:nth-of-type(2){animation-delay:.3s}.contact.in a.line:nth-of-type(3){animation-delay:.4s}.contact.in a.line:nth-of-type(4){animation-delay:.5s}
-.contact.in .c-div{animation-delay:.6s}
-.contact.in #form>:nth-child(1){animation-delay:.68s}.contact.in #form>:nth-child(2){animation-delay:.76s}.contact.in #form>:nth-child(3){animation-delay:.84s}.contact.in #form>:nth-child(4){animation-delay:.92s}
-@keyframes cUp{from{opacity:0;transform:translateY(18px)}}
-@media(prefers-reduced-motion:reduce){.contact::before,.c-open i,#form .btn::after{animation:none}.contact.in *{animation:none!important}}
-/* visit: funky glass map + contact card */
-@keyframes edgeRun{to{background-position:300% 0}}
-.map,.contact{--edge:linear-gradient(90deg,#ff3029,#00a0e3,#ff3029,#00a0e3,#ff3029)}
-.map::after,.contact::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;background:var(--edge);background-size:300% 100%;animation:edgeRun 8s linear infinite;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.map{border:0;border-radius:24px;background:radial-gradient(420px circle at 78% 62%,rgba(0,160,227,.18),transparent 70%),radial-gradient(360px circle at 12% 18%,rgba(255,48,41,.12),transparent 70%),linear-gradient(160deg,rgba(236,241,252,.7),rgba(236,241,252,.42));
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 28px 60px -34px rgba(0,121,174,.5),0 0 0 1px rgba(255,255,255,.7) inset}
-.map svg g[fill]{opacity:.65}
-.map svg rect[fill="#cfdcfb"]{animation:zoneGlow 3.2s ease-in-out infinite}
-@keyframes zoneGlow{50%{fill:#bcd2fb;stroke:#00a0e3}}
-.map .walker{filter:drop-shadow(0 0 5px rgba(255,48,41,.8))}
-.map .mapbtn{border-radius:999px;animation:navPulse 2.6s ease-out 1.2s infinite;overflow:hidden}
-.contact{border:0;border-radius:24px;background:radial-gradient(360px circle at 100% 0%,rgba(0,160,227,.13),transparent 70%),radial-gradient(320px circle at 0% 100%,rgba(255,48,41,.1),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.66));
-  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 30px 64px -34px rgba(15,26,48,.45),0 0 0 1px rgba(255,255,255,.8) inset}
-.c-head h3{text-transform:uppercase;letter-spacing:.01em;background:linear-gradient(90deg,var(--ink) 55%,var(--blued));-webkit-background-clip:text;background-clip:text;color:transparent}
-.contact a.line{--c:#00a0e3;--c2:#0079ae;--tint:rgba(0,160,227,.1);overflow:hidden}
-.contact a.line:nth-of-type(even){--c:#ff3029;--c2:#e5231c;--tint:rgba(255,48,41,.09)}
-.contact a.line::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:3px;background:linear-gradient(var(--c),var(--c2));transform:scaleY(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.contact a.line:hover::before{transform:scaleY(1)}
-.contact a.line:hover{background:linear-gradient(90deg,var(--tint),transparent 85%);transform:translateX(6px)}
-.contact a.line>.ic:first-child{color:var(--c);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,#fff),#fff);border-color:color-mix(in srgb,var(--c) 28%,transparent);transition:background .25s,color .25s,transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
-.contact a.line:hover>.ic:first-child{background:linear-gradient(135deg,var(--c),var(--c2));border-color:var(--c);color:#fff;transform:rotate(-9deg) scale(1.12);box-shadow:0 12px 22px -8px color-mix(in srgb,var(--c) 75%,transparent)}
-.contact a.line>.go{color:var(--c)}
-.contact small{color:var(--c2)}
-input.t,textarea.t{background:rgba(255,255,255,.78);border:1.5px solid rgba(0,121,174,.16);border-radius:14px}
-input.t:focus,textarea.t:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,160,227,.16),0 12px 24px -14px rgba(0,160,227,.5);transform:translateY(-1px)}
-#form .btn{border-radius:999px;animation:navPulse 2.6s ease-out 1.6s infinite}
-#form .btn:hover{transform:translateY(-2px)}
-@media(prefers-reduced-motion:reduce){.map::after,.contact::after,.map svg rect[fill="#cfdcfb"],.map .mapbtn,#form .btn{animation:none}.map .walker{display:none}}
+/* closing panel */
+.close-p{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:64px;position:relative;overflow:hidden;max-width:1290px;margin:0 auto}
+.close-p .pair{position:relative;height:340px}
+.close-p .pair .a,.close-p .pair .b{position:absolute;background:#fff;padding:8px;border-radius:22px;box-shadow:var(--sh-lg)}
+.close-p .pair img{border-radius:15px;object-fit:cover;width:100%;height:100%}
+.close-p .pair .a{right:0;top:0;width:76%;height:84%}
+.close-p .pair .b{left:0;bottom:0;width:44%;height:54%;transform:rotate(-4deg);z-index:2}
 
-footer{background:var(--navy);color:rgba(255,255,255,.66);padding:56px 0 34px;font-size:.9rem}
-footer .top{display:grid;grid-template-columns:1.3fr .8fr 1.2fr;gap:40px 48px;align-items:start;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.12)}
-@media(max-width:900px){footer .top{grid-template-columns:1fr 1fr;gap:36px 28px}footer .top>div:first-child{grid-column:1/-1}}
-@media(max-width:560px){footer .top{grid-template-columns:1fr}footer .bot{padding-right:72px}}
-footer .logo{color:#fff}
-.foot-logo{display:inline-block;margin-bottom:-6px}
-.foot-logo+p{margin-top:0}
-.foot-logo img{display:block;width:230px;max-width:100%;height:auto;filter:url(#logoDark)}
-footer p{max-width:36ch;margin-top:14px;color:#fff}
-footer ul{list-style:none;padding:0;display:grid;gap:8px;color:#fff}
-footer ul a{text-decoration:none;color:#fff;transition:color .2s}footer ul a:hover{color:#5cc8f5}
-footer h4{position:relative;display:inline-block;font:700 .85rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:#5cc8f5;margin-bottom:20px;padding-bottom:10px}
-footer h4::after{content:"";position:absolute;left:0;bottom:0;width:34px;height:3px;border-radius:3px;background:linear-gradient(90deg,#ff3029,#00a0e3);transition:width .3s}
-footer .top>div:hover h4::after{width:100%}
-footer .bot{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem}
+/* footer */
+footer{background:#121316;color:#a7aab1;margin-top:96px;padding:64px 0 28px;font-size:14.5px}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px}
+.f-top img{height:66px;width:auto;margin-bottom:16px}
+footer h4{font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer a:hover{color:#fff}
+.f-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid #26282d;font-size:13px;color:#7d8089}
+.f-bot .two{display:inline-flex;gap:6px;align-items:center}
+.f-bot .two i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.f-bot .two i+i{background:var(--blue)}
 
-/* ---------- responsive ---------- */
-@media(max-width:980px){
-  .hero{grid-template-columns:1fr;padding-top:96px;min-height:0;gap:36px}
-  /* nav on tablet/phone: ONE straight row at the top: tabs (swipeable) + button */
-  nav.top{padding-top:8px}
-  nav .in{flex-wrap:nowrap;gap:8px;padding:5px 6px 5px 10px}
-  nav.top:not(.solid) .logo{display:none}
-  nav.top:not(.solid) .in{padding-left:6px}
-  .logo .nav-logo{height:38px;margin:-3px 0}
-  nav .btn.p{flex:none;padding:10px 16px;font-size:.78rem;white-space:nowrap;margin-left:0}
-  nav ul{flex:1 1 0;min-width:0;overflow-x:auto;gap:2px;padding:2px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
-  nav ul::-webkit-scrollbar{display:none}
-  nav ul li{flex:none}
-  nav ul a{font-size:.74rem;padding:8px 13px;white-space:nowrap}
-  .about-grid{grid-template-columns:1fr;gap:48px}
-  .about-head{margin-bottom:40px}
+/* floating quick actions */
+.qa{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .4s,transform .4s var(--ease)}
+.qa.on{opacity:1;transform:none;pointer-events:auto}
+.qa a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);color:var(--ink)}
+.qa a.wa{background:#1fa855;border-color:#1fa855;color:#fff}
+
+/* dialogs */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
+.sp{width:min(960px,calc(100vw - 32px));margin:auto}
+.sp[open]{animation:dlg .45s var(--ease)}
+@keyframes dlg{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.sp-in{background:#fff;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);height:min(640px,calc(100vh - 40px))}
+.sp-gal{background:#f1f0ed;display:flex;flex-direction:column;min-height:0}
+.sp-main{position:relative;flex:1;min-height:340px}
+.sp-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp-thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto;scrollbar-width:none}
+.sp-thumbs button{flex:none;width:72px;height:54px;border-radius:10px;overflow:hidden;opacity:.6;transition:opacity .25s;border:2px solid transparent}
+.sp-thumbs button.on{opacity:1;border-color:var(--ink)}
+.sp-thumbs img{width:100%;height:100%;object-fit:cover}
+.sp-tx{padding:30px 30px 26px;overflow-y:auto;position:relative}
+.sp-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f3f2ef}
+.sp-x .ic{width:16px;height:16px}
+.sp-tx h3{font-size:1.6rem;margin:16px 0 8px}
+.sp-tx>p{font-size:15px}
+.sp-tx h4{font:600 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:24px 0 12px}
+.prices{display:grid;gap:8px}
+.prices div{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:14px}
+.prices small{color:var(--text);font-size:14px}
+.prices b{color:var(--ink);font-weight:600}
+.prices b.ask{color:var(--mut);font-weight:500}
+.sp-cta{margin-top:24px;display:grid;gap:10px;justify-items:start}
+.sp-cta span{font-size:13px;color:var(--mut)}
+.lb{width:100vw;height:100vh;margin:0}
+.lb[open]{display:grid;place-items:center}
+.lb figure{max-width:min(1200px,90vw);text-align:center}
+.lb img{max-width:100%;max-height:80vh;border-radius:18px;margin:0 auto;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:dlg .4s var(--ease)}
+.lb figcaption{color:#fff;margin-top:16px;font-size:14.5px}
+.lb figcaption b{font-weight:600}
+.lb figcaption span{color:#c4c6cc}
+.lb .arrow{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.95);border:0}
+.lb .prev{left:20px}.lb .next{right:20px}
+.lb .sp-x{position:fixed;top:20px;right:20px;background:#fff}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:1180px){
+  .hd nav a{padding:10px 9px;font-size:14px}
 }
-@media(max-width:820px){
-  section{padding:44px 0}
-  .plan,.find{grid-template-columns:1fr}
-  .amen{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .panel{padding:26px}
+@media (max-width:1060px){
+  .hd nav{display:none}
+  .hd .menu{display:grid;margin-left:auto}
+  .mnav{position:fixed;top:84px;left:16px;right:16px;z-index:49;background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:var(--sh-lg);display:grid;gap:2px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
+  .mnav.on{opacity:1;transform:none;pointer-events:auto}
+  .mnav a{padding:13px 16px;border-radius:14px;font-weight:500;color:var(--ink)}
+  .mnav a:hover{background:#f3f2ef}
+  .hero{grid-template-columns:1fr;padding:44px 36px 40px;gap:36px}
+  .h-media{max-width:620px}
+  .about{grid-template-columns:1fr;gap:48px}
+  .stack{max-width:620px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .plan{grid-template-columns:1fr}
+  .amen{grid-template-columns:repeat(2,1fr)}
+  .voices{grid-template-columns:1fr}
+  .visit{grid-template-columns:1fr}
+  .close-p{grid-template-columns:1fr;padding:48px 36px}
+  .f-top{grid-template-columns:1fr 1fr}
+  .strip{grid-template-columns:1fr 1fr;margin-left:16px;margin-right:16px}
+  .strip>*:nth-child(3){border-left:0}
+  .strip>*:nth-child(n+3){border-top:1px solid var(--line2)}
 }
-@media(max-width:980px){
-  /* hero on tablet/phone: centred, full-width, no dead space */
-  /* order: logo -> photo scene -> status pills -> headline -> text -> buttons -> facts */
-  .hero>div:first-child{display:contents}
-  .hero{grid-template-columns:minmax(0,1fr);padding-left:16px;padding-right:16px;gap:18px;text-align:center}
-  .hero>div:first-child>*{order:3;grid-column:1/-1;margin-left:auto;margin-right:auto}
-  /* logo fills the full width on top, photos right below it */
-  .hero>div:first-child>.brand-logo{order:1;grid-column:1/-1;width:100%;max-width:640px;margin:0 auto}
-  .scene-wrap{order:4;grid-column:1/-1;width:100%;max-width:560px;margin:0 auto;padding:8px;border-radius:22px}
-  #scene{gap:6px}
-  #scene .ph{border-radius:12px;border-width:2px}
-  #scene .a{border-bottom-left-radius:28px;border-top-right-radius:28px}
-  #scene .b{border-top-right-radius:22px}
-  #scene .c{border-bottom-right-radius:22px}
-  .chip[style]{left:auto!important;right:auto!important}
-  .chip:nth-child(2){left:3%!important;top:2%!important}
-  .chip:nth-child(3){right:3%!important;top:14%!important}
-  .chip:nth-child(4){left:5%!important;bottom:2%!important}
-  .chip:nth-child(5){right:5%!important;bottom:2%!important}
-  .pills{flex-direction:column;align-items:stretch;width:100%;gap:12px;margin-bottom:8px}
-  .live{justify-content:center;text-align:center;width:100%}
-  h1{margin:6px 0 18px}
-  #hero .lead{padding:18px 0 0;max-width:34em}
-  #hero .lead::before{left:50%;top:0;bottom:auto;width:64px;height:4px;transform:translateX(-50%);background:linear-gradient(90deg,var(--red),var(--blue))}
-  #hero .cta{width:100%;flex-direction:column;gap:14px;margin-top:26px}
-  #hero .cta .btn{width:100%;justify-content:center;text-align:center}
-  .hero>div:first-child>.facts{order:5}
-  .facts{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-  .facts>div{padding:14px 8px 12px;text-align:center}
-  .facts b{font-size:1.25rem}
-  .facts span{font-size:.7rem;letter-spacing:.04em}
-  .facts>div::before{left:50%;width:34px;transform:translateX(-50%);border-radius:0 0 6px 6px}
-  .facts>div:hover::before{width:100%}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .wrap{padding:0 20px}
+  section{padding:72px 0}
+  .hd{top:10px;padding:0 10px}
+  .hd-in{height:58px;padding:0 7px 0 14px;gap:8px}
+  .hd .logo img{height:44px}
+  .hd .btn.sm{height:42px;padding:0 6px 0 14px;font-size:13.5px}
+  .mnav{top:76px;left:10px;right:10px}
+  .hero-sec{padding:80px 10px 0}
+  .tint,.band{margin:0 10px;border-radius:24px}
+  .sheet{border-radius:24px}
+  .hero{padding:32px 22px 30px}
+  .figs{grid-template-columns:repeat(2,auto);gap:20px 30px}
+  .print{display:none}
+  .h-media{padding:12px 0 6px}
+  .badge{left:-6px;top:-6px}
+  .frame .bar{left:15px;right:15px;bottom:15px;padding:8px 8px 8px 12px}
+  .frame .cap small{display:none}
+  .strip{grid-template-columns:1fr;margin:12px 10px 0}
+  .strip>*{border-left:0!important;border-top:1px solid var(--line2);padding:14px 18px}
+  .strip>*:first-child{border-top:0}
+  .ticks{grid-template-columns:1fr}
+  .stack{padding:0 22px 44px 0}
+  .stack .loc{bottom:56px;left:10px}
+  .cards{grid-template-columns:1fr}
+  .reel{--h:300px;--pad:20px}
+  .reel .it{max-width:calc(100vw - 60px)}
+  .head.row .reel-nav{display:none}
+  .quote{padding:64px 0}
+  .seats{grid-template-columns:repeat(17,1fr)}
+  .seats i:nth-child(n+35){display:none}
+  .res{padding:22px}
+  .sum{grid-template-columns:1fr 1fr}
+  .sum div:last-child{grid-column:1/-1}
+  .inc{grid-template-columns:1fr}
+  .amen{grid-template-columns:1fr 1fr;gap:10px}
+  .amen>div{padding:18px 16px}
+  .amen b{font-size:.98rem;margin-top:14px}
+  .amen small{font-size:13px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats>div:nth-child(3){border-left:0}
+  .stats>div:nth-child(n+3){border-top:1px solid var(--line2)}
+  .stats>div{padding:20px}
+  .stats b{font-size:2rem}
+  .map{min-height:440px}
+  .map .ways{grid-template-columns:1fr}
+  .close-p{padding:36px 22px}
+  .close-p .pair{height:250px}
+  .f-top{grid-template-columns:1fr}
+  .sp-in{grid-template-columns:minmax(0,1fr);height:auto;max-height:calc(100vh - 24px);overflow-y:auto}
+  .sp-main{min-height:0;aspect-ratio:4/3;flex:none}
+  .sp-tx{overflow:visible}
+  .lb .arrow{top:auto;bottom:24px;transform:none}
 }
-@media(max-width:640px){
-  /* workspace cards: 2 up, 2 below */
-  .grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:32px}
-  .grid4 .card{padding:18px 14px 14px;border-radius:18px}
-  .grid4 .card .ico{width:40px;height:40px;border-radius:12px;margin-bottom:12px}
-  .grid4 .card .ico::after{border-radius:12px}
-  .grid4 .card .ico .ic{width:20px;height:20px}
-  .grid4 .card h3{font-size:1rem;margin-bottom:6px}
-  .grid4 .card p{font-size:.76rem;line-height:1.45}
-  .grid4 .card .tag{display:none}
-  .grid4 .card[data-space]::after{font-size:2.8rem;right:12px;top:6px}
-  .grid4 .card[data-space]::before{width:30px}
-  .grid4 .card[data-space] .more{font-size:.72rem;padding-top:12px;margin-top:auto;line-height:1.25;align-items:flex-start;gap:4px}
-  .grid4 .card[data-space] .more .ic{width:13px;height:13px;flex:none;margin-top:1px}
-  .live{font-size:.76rem;padding:11px 14px;gap:8px;letter-spacing:.01em}
-  .facts b{font-size:1.1rem}
-  .chip>div{font-size:.66rem;padding:5px 11px 5px 5px;gap:6px;letter-spacing:.03em}
-  .chip .ic{width:22px;height:22px;padding:4px}
-  .dev{display:none}
+@media (max-height:760px) and (min-width:1061px){
+  .hero{padding-top:38px;padding-bottom:38px}
+  .figs{margin-top:28px;padding-top:20px}
+  .cta{margin-top:24px}
+  .h-media{max-width:500px;justify-self:end;width:100%}
 }
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.split .w>span{opacity:1!important;transform:none!important}
+  .unveil{clip-path:none!important}.unveil img{transform:none!important}
 }
 </style>
 </head>
 <body>
 
-<!-- icon sprite -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="logo-mark" viewBox="295 22 350 580"><ellipse cx="470" cy="145" rx="93" ry="86" fill="none" stroke="#ff3029" stroke-width="52"/><path id="lm-sh" fill="#ff3029" stroke="none" d="M304 361C304 320 350 262 398 240L470 254 542 240C590 262 637 320 637 361L583 361C575 330 540 280 470 278 400 280 365 330 357 361Z"/><ellipse cx="470" cy="381" rx="87" ry="80" fill="none" stroke="#00a0e3" stroke-width="50"/><path fill="#00a0e3" stroke="none" transform="translate(7 228)" d="M304 361C304 320 350 262 398 240L470 254 542 240C590 262 637 320 637 361L583 361C575 330 540 280 470 278 400 280 365 330 357 361Z"/></symbol>
-    <symbol id="i-mon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
-    <symbol id="i-door" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M15 12h.01M3 21h18"/></symbol>
-    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M12 15v5M8 20h8M7 12l3-3 3 2 4-4"/></symbol>
-    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
-    <symbol id="i-mail"viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
-    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
-    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 2v3M12 2v3"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
-    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2 19h20"/></symbol>
-    <symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11h.01M10 11h.01M14 11h.01M18 11h.01M7 14h10"/></symbol>
-    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 3v6"/></symbol>
-    <symbol id="i-hp" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  </defs>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M15 12h.01M3 21h18"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M12 15v5M8 20h8M7 12l3-3 3 2 4-4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 2v3M12 2v3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4M9 14h.01M15 14h.01"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24"><path d="M6 21L10 3M18 21L14 3M12 5v2M12 11v2M12 17v2"/></symbol>
+  <symbol id="i-build" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01M10 21v-3h4v3"/></symbol>
+  <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20 11.6a8.3 8.3 0 0 1-12.3 7.3L3.5 20l1.2-4A8.3 8.3 0 1 1 20 11.6z"/><path d="M9 8.5c0 3.2 2.9 6.3 6 6.5l1.2-1.4-2-1-1 .9c-1-.4-2.4-1.8-2.8-2.8l.9-1-1-2z"/></symbol>
 </svg>
 
-<div id="bar"></div>
-
-<nav class="top" id="nav">
-  <div class="in">
-    <a class="logo" href="#hero" aria-label="Co Works City home"><img class="nav-logo" src="https://coworkscity.com/wp-content/uploads/2021/01/10.png" alt="Co Works City" width="1157" height="731"></a>
-    <ul>
-      <li><a href="#hero" class="on">Home</a></li>
-      <li><a href="#about">About Us</a></li>
-      <li><a href="#spaces">Workspaces</a></li>
-      <li><a href="#plan">Plan</a></li>
-      <li><a href="#utilities">Amenities</a></li>
-      <li><a href="#voices">Reviews</a></li>
-      <li><a href="#find">Visit</a></li>
-    </ul>
-    <a class="btn p" href="#find">Book a visit</a>
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <a class="logo" href="#home" aria-label="Co Works City home"><img src="images/logo.png" alt="Co Works City" width="640" height="404"></a>
+    <nav aria-label="Sections">
+      <a href="#home" class="on">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#spaces">Workspaces</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#plan">Plan</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn p sm" href="#visit">Book a Visit <span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg class="ic"><use href="#i-menu"/></svg></button>
   </div>
-</nav>
+</header>
+<div class="mnav" id="mnav">
+  <a href="#home">Home</a><a href="#about">About Us</a><a href="#spaces">Workspaces</a><a href="#gallery">Gallery</a><a href="#plan">Plan Your Workspace</a><a href="#amenities">Amenities</a><a href="#reviews">Reviews</a><a href="#visit">Visit Us</a>
+</div>
 
 <main>
-<!-- HERO -->
-<section id="hero">
-  <div class="hero">
-    <div>
-      <img class="brand-logo" src="https://coworkscity.com/wp-content/uploads/2021/01/10.png" alt="Co Works City — Shaping the future of work" width="1157" height="731" fetchpriority="high">
-      <div class="pills reveal">
-        <span class="live" id="status"><span class="dot"></span><span id="stx">Open</span> · Delhi time <b id="ist">--:--</b></span>
-        <a class="live loc" href="https://www.google.com/maps/search/?api=1&query=CoWorks+City+Bharthal+Dwarka+Sector+26+New+Delhi" target="_blank" rel="noopener"><svg class="ic" style="width:16px;height:16px"><use href="#i-pin"/></svg>Dwarka Sec 26 · Get directions</a>
+
+<!-- ============ HERO ============ -->
+<section class="hero-sec" id="home">
+  <div class="sheet hero">
+    <div class="h-copy">
+      <span class="kicker rv">Co-working in Dwarka Sector 26</span>
+      <h1 class="split">A Calm, Ready Office Opposite Yashobhoomi.</h1>
+      <p class="lead rv" style="--i:2">Dedicated seats, private cabins, meeting rooms and a business address in Dwarka Sector&nbsp;26. For individuals and well-established companies alike, 100&nbsp;metres from the Dwarka Sector&nbsp;25 metro.</p>
+      <div class="cta rv" style="--i:3">
+        <a class="btn p" href="#plan">Plan Your Workspace <span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+        <a class="btn g" href="#spaces">See the Spaces</a>
       </div>
-      <h1 class="reveal">Workspaces built for <em>serious work</em>.</h1>
-      <p class="lead reveal">Dedicated seats, private cabins, meeting rooms and a business address in Dwarka Sector 26. Opposite the International Convention Center, close to the Sector 25 metro.</p>
-      <div class="cta reveal">
-        <a class="btn p" href="#plan">Plan your workspace <svg class="ic" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a>
-        <a class="btn g" href="#spaces">Explore workspaces</a>
-      </div>
-      
-      <div class="facts reveal">
-        <div><b>9:30–7:30</b><span>Daily hours</span></div>
-        <div><b>556+</b><span>Seating capacity</span></div>
-        <div><b>200+</b><span>Happy customers</span></div>
+      <div class="figs rv" style="--i:4">
+        <div><b data-n="556">556<i>+</i></b><span>Seating<br>capacity</span></div>
+        <div><b data-n="200">200<i>+</i></b><span>Happy<br>customers</span></div>
+        <div><b data-n="20">20<i>+</i></b><span>Companies<br>work here</span></div>
+        <div><b>100<i> m</i></b><span>From the<br>metro</span></div>
       </div>
     </div>
 
-    <div class="scene-col">
-    <div class="scene-wrap reveal" id="sceneWrap">
-      <div id="scene" data-mode="photos" role="group" aria-label="Photos of the Co Works City workspace">
-        <img class="ph a" src="https://coworkscity.com/wp-content/uploads/2023/08/works-space.jpg" alt="Open workspace at Co Works City" onerror="this.remove()">
-        <img class="ph b" src="https://coworkscity.com/wp-content/uploads/2023/08/Space-1.jpg" alt="Desks at Co Works City" onerror="this.remove()">
-        <img class="ph c" src="https://coworkscity.com/wp-content/uploads/2023/08/Space-2.jpg" alt="Seating at Co Works City" onerror="this.remove()">
-      </div>
+    <div class="h-media rv" style="--i:2">
+      <div class="print drift" data-drift="-0.05" data-rot="5"><img src="images/space/cabin-screen-s.webp" alt=""></div>
+      <div class="badge"><span class="dot" id="hDot"></span><span><b id="hState">Open now</b><small id="hTime">Delhi time</small></span></div>
+      <figure class="frame" id="show" aria-roledescription="slideshow" aria-label="Photos of Co Works City">
+        <div class="ph">
+          <img class="on" src="images/space/conference.webp" alt="Conference room with glass walls, a TV screen and seating for eight" data-cap="Conference Room" data-sub="Glass walls, a screen and seats for 8 to 10">
+          <img src="images/space/workstations.webp" alt="Open floor of partitioned workstations" data-cap="Workstations" data-sub="Partitioned desks on an open floor" loading="lazy">
+          <img src="images/space/cabin-suite.webp" alt="Cabin with white desks, warm shelf lighting and hanging plants" data-cap="Cabin Suite" data-sub="Warm shelf lighting and hanging plants" loading="lazy">
+          <img src="images/space/hallway.webp" alt="Hallway with glass cabins on one side and desks along the wall" data-cap="Glass Cabins" data-sub="Cabins along a bright, quiet hallway" loading="lazy">
+          <img src="images/space/cabin-lounge.webp" alt="Large private cabin with a desk, storage wall and lounge seating" data-cap="Private Cabin" data-sub="Desk, storage wall and lounge seating" loading="lazy">
+        </div>
+        <figcaption class="bar">
+          <span class="cap" id="cap">Conference Room<small>Glass walls, a screen and seats for 8 to 10</small></span>
+          <span class="ctl"><span class="pips" id="pips"></span><button type="button" class="pz" id="pz" aria-label="Pause slideshow"><svg class="ic"><use href="#i-pause"/></svg></button></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
 
-      <div class="chip" data-d="26" style="top:3%;left:-2%"><div><svg class="ic"><use href="#i-clock"/></svg>9:30 am – 7:30 pm</div></div>
-      <div class="chip" data-d="-20" style="top:15%;right:-2%"><div><svg class="ic"><use href="#i-wifi"/></svg>Fast Wi-Fi</div></div>
-      <div class="chip" data-d="22" style="bottom:-1%;left:6%"><div><svg class="ic"><use href="#i-bolt"/></svg>Power back-up</div></div>
-      <div class="chip" data-d="-28" style="bottom:-1%;right:24%"><div><svg class="ic"><use href="#i-board"/></svg>Meeting rooms</div></div>
-    </div>
-
-    <div class="find reveal">
-      <div class="find-in">
-        <div class="find-pin"><svg class="ic"><use href="#i-pin"/></svg></div>
-        <div class="find-tx"><small>Find us</small><b>497 Bharthal, Dwarka Sector 26</b><span>Opposite the International Convention Center · near Sector 25 metro</span></div>
-      </div>
-      <div class="find-act">
-        <a class="btn p" href="tel:+919958614447"><svg class="ic"><use href="#i-phone"/></svg>Call</a>
-        <a class="btn o" href="https://wa.me/919958614447?text=Hi%20Co%20Works%20City!%20I'd%20like%20to%20book%20a%20visit." target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </div>
-    </div>
+  <div class="strip rv" style="--i:5">
+    <div><span class="ico"><svg class="ic"><use href="#i-clock"/></svg></span><span><small>Open every day</small><b>9:30 am – 7:30 pm</b></span></div>
+    <a class="cell" href="https://www.google.com/maps/search/?api=1&query=CoWorks+City+Bharthal+Dwarka+Sector+26+New+Delhi" target="_blank" rel="noopener"><span class="ico"><svg class="ic"><use href="#i-pin"/></svg></span><span><small>Find us</small><b>497 Bharthal, Sector 26</b></span></a>
+    <div><span class="ico"><svg class="ic"><use href="#i-train"/></svg></span><span><small>Getting here</small><b>100 m from Dwarka Sector 25 metro</b></span></div>
+    <a class="cell" href="tel:+919958614447"><span class="ico r"><svg class="ic"><use href="#i-phone"/></svg></span><span><small>Call us</small><b>+91 99586 14447</b></span></a>
   </div>
 </section>
 
-<!-- ABOUT -->
+<!-- ============ ABOUT ============ -->
 <section id="about">
-  <div class="wrap">
-    <div class="about-head">
-      <h2 class="reveal">About <em>Us</em></h2>
-      <div class="bar reveal" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap about">
+    <div class="stack">
+      <div class="big unveil"><img src="images/space/cabin-lounge.webp" alt="Private cabin with a desk, storage wall and lounge seating" loading="lazy"></div>
+      <div class="small drift" data-drift="-0.035" data-rot="-3"><img src="images/space/conference-2-s.webp" alt="Conference room seen through its glass front" loading="lazy"></div>
+      <div class="loc rv" style="--i:4"><span class="ico r"><svg class="ic"><use href="#i-pin"/></svg></span><span><b>Dwarka Sector 26</b><small>Opposite Yashobhoomi (IICC)</small></span></div>
     </div>
-    <div class="about-grid">
-      <div class="collage reveal">
-        <!-- A: desk close-up -->
-        <div class="tile a">
-          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-            <defs><linearGradient id="aw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f7"/><stop offset="1" stop-color="#d9e0ea"/></linearGradient></defs>
-            <rect width="400" height="300" fill="url(#aw)"/>
-            <rect y="176" width="400" height="124" fill="#b9793a"/>
-            <path d="M0 196H400M0 226H400M0 262H400" stroke="#9c6128" stroke-width="2" opacity=".5"/>
-            <path d="M120 176H400V190H140Z" fill="#c98b4a" opacity=".6"/>
-            <!-- laptop -->
-            <path d="M178 70L330 58 346 160 196 176Z" fill="#2a2f3d"/>
-            <path d="M188 80L322 69 335 150 202 164Z" fill="#0c0e14"/>
-            <path d="M200 100L300 92M204 118L312 108M208 136L320 124" stroke="#4cc3f2" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-            <path d="M160 190L350 172 372 190 182 212Z" fill="#c9cfdb"/>
-            <path d="M174 192L350 176" stroke="#8a93a6" stroke-width="3" stroke-dasharray="4 4"/>
-            <!-- pen cup -->
-            <rect x="46" y="96" width="14" height="70" rx="3" fill="#00a0e3" transform="rotate(-10 53 166)"/>
-            <rect x="64" y="84" width="12" height="80" rx="3" fill="#ff3029" transform="rotate(-3 70 166)"/>
-            <rect x="82" y="92" width="12" height="74" rx="3" fill="#f5f5f5" transform="rotate(6 88 166)"/>
-            <rect x="98" y="104" width="12" height="62" rx="3" fill="#0c0e14" transform="rotate(14 104 166)"/>
-            <path d="M92 90L112 40M98 92L120 46" stroke="#c4cad6" stroke-width="5" stroke-linecap="round"/>
-            <rect x="36" y="128" width="88" height="132" rx="8" fill="#c68a4d"/>
-            <path d="M50 134V256M76 130V258M100 134V254" stroke="#9c6128" stroke-width="3" opacity=".55"/>
-            <rect x="36" y="128" width="88" height="10" rx="5" fill="#a9692a"/>
-            <!-- mug -->
-            <path d="M150 218h58v26a22 22 0 0 1-22 22h-14a22 22 0 0 1-22-22z" fill="#fff"/>
-            <path d="M208 226h8a12 12 0 0 1 0 24h-8" fill="none" stroke="#fff" stroke-width="7"/>
-            <ellipse cx="179" cy="218" rx="29" ry="6" fill="#e9edf3"/>
-            <ellipse cx="179" cy="219" rx="23" ry="4" fill="#5b3a1e"/>
-          </svg>
-          <img src="https://coworkscity.com/wp-content/uploads/2023/08/works-space.jpg" alt="Workspace at Co Works City" loading="lazy" onerror="this.remove()">
-        </div>
-        <!-- B: tall, person at laptop -->
-        <div class="tile b">
-          <svg viewBox="0 0 360 520" preserveAspectRatio="xMidYMid slice">
-            <defs><linearGradient id="bw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2230"/><stop offset="1" stop-color="#0c0e14"/></linearGradient></defs>
-            <rect width="360" height="520" fill="url(#bw)"/>
-            <rect x="0" width="70" height="330" fill="#e8dfd2"/>
-            <rect x="70" width="14" height="330" fill="#9aa3b2"/>
-            <rect x="96" y="0" width="250" height="330" fill="#243049" opacity=".6"/>
-            <path d="M96 150L200 90 330 150V330H96Z" fill="#cfd8e6" opacity=".22"/>
-            <!-- plant -->
-            <path d="M24 0C20 40 38 70 24 112M44 0C60 36 44 72 56 108" stroke="#2c6b3f" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <g fill="#2f8a4f"><ellipse cx="20" cy="36" rx="14" ry="7" transform="rotate(-30 20 36)"/><ellipse cx="40" cy="62" rx="14" ry="7" transform="rotate(30 40 62)"/><ellipse cx="24" cy="92" rx="14" ry="7" transform="rotate(-25 24 92)"/><ellipse cx="54" cy="104" rx="13" ry="6" transform="rotate(35 54 104)"/></g>
-            <!-- person -->
-            <path d="M200 300C200 250 240 228 290 228S360 250 360 300V420H200Z" fill="#26313f"/>
-            <path d="M232 240L290 228 340 240 360 300V330H226Z" fill="#2c3a4c"/>
-            <g stroke="#0c0e14" stroke-width="3" opacity=".7"><path d="M232 250V420M258 240V420M284 236V420M310 238V420M336 244V420"/><path d="M210 280H360M210 310H360M210 340H360M210 370H360"/></g>
-            <circle cx="288" cy="170" r="38" fill="#e0a77f"/>
-            <path d="M252 158C254 120 322 118 326 158L342 164C336 138 310 112 288 112S240 136 236 164Z" fill="#d6b682"/>
-            <path d="M246 156H338L350 168H238Z" fill="#c9a56a"/>
-            <path d="M262 190C270 208 306 208 314 190C312 200 300 214 288 214S266 204 262 190Z" fill="#6b4a33"/>
-            <circle cx="276" cy="178" r="3" fill="#3a2a1f"/><circle cx="298" cy="178" r="3" fill="#3a2a1f"/>
-            <!-- table -->
-            <path d="M0 400H360V430H0Z" fill="#d49a52"/>
-            <path d="M0 430H360V520H0Z" fill="#a9692a"/>
-            <path d="M0 450H360M0 484H360" stroke="#8a5420" stroke-width="2" opacity=".5"/>
-            <!-- laptop -->
-            <path d="M44 300L210 286 214 392 38 404Z" fill="#8c7a6b"/>
-            <path d="M54 308L202 296 205 384 50 394Z" fill="#6b5a4d"/>
-            <circle cx="128" cy="344" r="9" fill="#c9bcae"/>
-            <path d="M24 404L226 392 236 408H18Z" fill="#a8998a"/>
-            <!-- cup -->
-            <path d="M246 360h46v16a18 18 0 0 1-18 18h-10a18 18 0 0 1-18-18z" fill="#fff" transform="translate(0 -40)"/>
-            <path d="M292 326h6a9 9 0 0 1 0 18h-6" fill="none" stroke="#fff" stroke-width="5"/>
-            <ellipse cx="270" cy="404" rx="40" ry="7" fill="#e9edf3"/>
-            <rect x="52" y="406" width="64" height="12" rx="6" fill="#ff7a1a"/>
-          </svg>
-          <img src="https://coworkscity.com/wp-content/uploads/2023/08/Space-1.jpg" alt="Inside Co Works City" loading="lazy" onerror="this.remove()">
-        </div>
-        <!-- C: person in teal room -->
-        <div class="tile c">
-          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-            <defs><linearGradient id="cw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f6470"/><stop offset="1" stop-color="#0a2f3a"/></linearGradient></defs>
-            <rect width="400" height="300" fill="url(#cw)"/>
-            <rect x="238" width="10" height="300" fill="#1a8a99" opacity=".5"/>
-            <circle cx="210" cy="30" r="5" fill="#4cc3f2" opacity=".8"/><circle cx="332" cy="50" r="5" fill="#4cc3f2" opacity=".8"/><circle cx="360" cy="22" r="4" fill="#4cc3f2" opacity=".5"/>
-            <path d="M40 300C40 236 92 200 152 200S264 236 264 300Z" fill="#1a2347"/>
-            <rect x="124" y="180" width="56" height="34" rx="14" fill="#c98f66"/>
-            <circle cx="152" cy="140" r="46" fill="#e0a77f"/>
-            <path d="M106 140C100 90 140 78 168 84 196 88 204 116 198 142 190 124 176 116 160 114 138 112 116 118 106 140Z" fill="#4a3322"/>
-            <circle cx="118" cy="80" r="14" fill="#4a3322"/><circle cx="146" cy="68" r="15" fill="#4a3322"/><circle cx="176" cy="74" r="14" fill="#4a3322"/>
-            <path d="M126 140q10-6 20 0M164 140q10-6 20 0" stroke="#3a2a1f" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M138 172q16 8 32 0" stroke="#7a4a35" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M200 292L262 238 392 252 400 300Z" fill="#f0b48e"/>
-            <path d="M262 238L392 252" stroke="#fff" stroke-width="3" opacity=".6"/>
-          </svg>
-          <img src="https://coworkscity.com/wp-content/uploads/2023/08/Space-2.jpg" alt="Members working at Co Works City" loading="lazy" onerror="this.remove()">
-        </div>
-        <div class="badge">
-          <div class="pin"><svg class="ic"><use href="#i-pin"/></svg></div>
-          <div><b>Dwarka Sector 26</b><small>Opposite Yashobhoomi</small></div>
-        </div>
-      </div>
-      <div class="about-copy">
-        <span class="kicker reveal">Who we are</span>
-        <h3 class="reveal">Take the first step to <em>success</em> by working from an office.</h3>
-        <p class="reveal">Co Works City provides a hassle-free environment with abundant amenities, making it the go-to destination for those looking for a peaceful and productive workspace in Dwarka, New Delhi.</p>
-        <ul class="ticks">
-          <li class="reveal"><span class="ck"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>A true coworking space.</li>
-          <li class="reveal"><span class="ck"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Most affordable plans for you.</li>
-          <li class="reveal"><span class="ck"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Extremely well-connected location.</li>
-          <li class="reveal"><span class="ck"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Power back-up, fast Wi-Fi and meeting rooms.</li>
-        </ul>
-        <div class="about-cta reveal">
-          <a class="btn p" href="#plan">Plan your workspace <svg class="ic"><use href="#i-arrow"/></svg></a>
-          <a class="btn o" href="#find">Visit us</a>
-        </div>
+    <div>
+      <span class="kicker rv">About Us</span>
+      <h2 class="split">Take the First Step to Success by Working From an Office.</h2>
+      <p class="lead rv">Co Works City provides a hassle-free environment with abundant amenities, making it the go-to destination for anyone looking for a peaceful and productive workspace in Dwarka, New Delhi.</p>
+      <ul class="ticks">
+        <li class="rv" style="--i:1"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span>A true coworking space.</li>
+        <li class="rv" style="--i:2"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span>Most affordable plans for you.</li>
+        <li class="rv" style="--i:3"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span>Extremely well-connected location.</li>
+        <li class="rv" style="--i:4"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span>Power back-up, fast Wi-Fi and meeting rooms.</li>
+      </ul>
+      <p class="why rv"><b>More than just an office seat.</b>We help your company grow from day one: the services your business needs, a stronger image in the market, new relationships, and tea and coffee for the long days.</p>
+      <div class="cta rv" style="margin-top:0">
+        <a class="btn p" href="#plan">Plan Your Workspace <span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+        <a class="btn g" href="#visit">Visit Us</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SPACES -->
-<section id="spaces">
+<!-- ============ WORKSPACES ============ -->
+<section id="spaces" style="padding-top:24px">
   <div class="wrap">
-    <span class="kicker reveal">Workspaces</span>
-    <h2 class="reveal">A workspace for every <em>kind of team</em>.</h2>
-    <p class="lead reveal">Start with what you need today and move to a different setup as your team grows.</p>
-    <div class="grid4">
-      <article class="card reveal" data-space="seat" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg class="ic"><use href="#i-mon"/></svg></div><h3>Dedicated Seat</h3><p>A desk that's always yours, preferably the one you like best. Settle in, leave your things and return to it tomorrow.</p><span class="tag">DEDICATED SEAT</span><span class="more">View photos &amp; prices <svg class="ic"><use href="#i-arrow"/></svg></span></article>
-      <article class="card reveal" data-space="cabin" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg class="ic"><use href="#i-door"/></svg></div><h3>Private Cabin</h3><p>The feeling of a private room inside a shared office. A door, focus and your team's own rhythm.</p><span class="tag">PRIVATE CABIN</span><span class="more">View photos &amp; prices <svg class="ic"><use href="#i-arrow"/></svg></span></article>
-      <article class="card reveal" data-space="meeting" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg class="ic"><use href="#i-board"/></svg></div><h3>Meeting Room</h3><p>Audio-visual setup, whiteboards, tea and coffee, and fast Wi-Fi. For pitches, client meetings and brainstorms.</p><span class="tag">MEETING ROOM</span><span class="more">View photos &amp; prices <svg class="ic"><use href="#i-arrow"/></svg></span></article>
-      <article class="card reveal" data-space="virtual" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg class="ic"><use href="#i-mail"/></svg></div><h3>Virtual Office</h3><p>A credible Delhi address for your business, without the cost of keeping a physical office.</p><span class="tag">VIRTUAL OFFICE</span><span class="more">View photos &amp; prices <svg class="ic"><use href="#i-arrow"/></svg></span></article>
+    <div class="head c">
+      <span class="kicker rv">Workspaces</span>
+      <h2 class="split">A Workspace for Every Kind of Team</h2>
+      <p class="lead rv">Start with what you need today and move to a different setup as your team grows.</p>
+    </div>
+    <div class="cards">
+      <article class="card rv" style="--i:0" data-space="seat" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="pic"><img src="images/space/workstations-s.webp" alt="Partitioned workstations" loading="lazy"><span class="n">7 photos</span></div>
+        <div class="body"><span class="ico"><svg class="ic"><use href="#i-mon"/></svg></span><h3>Dedicated Seat</h3><p>A desk that's always yours, preferably the one you like best. Settle in, leave your things and return to it tomorrow.</p><span class="more">Photos &amp; Details <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+      </article>
+      <article class="card rv" style="--i:1" data-space="cabin" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="pic"><img src="images/space/cabin-screen-s.webp" alt="Private cabin with a desk, screen and warm lamp" loading="lazy"><span class="n">10 photos</span></div>
+        <div class="body"><span class="ico r"><svg class="ic"><use href="#i-door"/></svg></span><h3>Private Cabin</h3><p>The feeling of a private room inside a shared office. A door, focus and your team's own rhythm.</p><span class="more">Photos &amp; Details <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+      </article>
+      <article class="card rv" style="--i:2" data-space="meeting" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="pic"><img src="images/space/conference-3-s.webp" alt="Conference room with a long table and a wall screen" loading="lazy"><span class="n">4 photos</span></div>
+        <div class="body"><span class="ico"><svg class="ic"><use href="#i-board"/></svg></span><h3>Meeting Room</h3><p>Audio-visual setup, whiteboards, tea and coffee, and fast Wi-Fi. For pitches, client meetings and brainstorms.</p><span class="more">Photos &amp; Details <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+      </article>
+      <article class="card rv" style="--i:3" data-space="virtual" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="pic"><img src="images/space/reception-s.webp" alt="Reception counter and glass cabins" loading="lazy"><span class="n">3 photos</span></div>
+        <div class="body"><span class="ico k"><svg class="ic"><use href="#i-mail"/></svg></span><h3>Virtual Office</h3><p>A credible Delhi address for your business, without the cost of keeping a physical office.</p><span class="more">Photos &amp; Details <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- Photos + prices popup (filled from SPACES in the script) -->
-<dialog class="sp" id="sp" aria-labelledby="spT">
-  <div class="sp-in">
-    <button type="button" class="sp-x" id="spX" aria-label="Close">&times;</button>
-    <div class="sp-head"><div class="ico" id="spI"></div><h3 id="spT"></h3></div>
-    <p class="sub" id="spP"></p>
-    <h4 class="h-ph">Photos</h4>
-    <div class="sp-gal" id="spG"></div>
-    <h4 class="h-pr">Prices</h4>
-    <div class="sp-prices" id="spR"></div>
-    <div class="sp-cta"><a class="btn p" id="spW" target="_blank" rel="noopener">Ask on WhatsApp</a><span>Tell us your team size and we'll confirm availability.</span></div>
-  </div>
-</dialog>
-
-<!-- PLANNER -->
-<section id="plan">
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="tint">
   <div class="wrap">
-    <span class="kicker reveal">Plan your workspace</span>
-    <h2 class="reveal">Tell us who's coming.<br>We'll <em>size the floor</em>.</h2>
-    <div class="plan">
-      <div class="panel reveal">
-        <label class="f">What do you need?</label>
-        <div class="chips">
+    <div class="head row">
+      <div>
+        <span class="kicker rv">Gallery</span>
+        <h2 class="split">Inside Co Works City</h2>
+        <p class="lead rv">Real photos of our cabins, conference rooms and workstations. Tap any photo to see it larger.</p>
+      </div>
+      <div class="reel-nav rv"><button type="button" class="arrow" id="rPrev" aria-label="Previous photos"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" class="arrow" id="rNext" aria-label="Next photos"><svg class="ic"><use href="#i-right"/></svg></button></div>
+    </div>
+  </div>
+  <div class="rv" style="--i:2">
+    <div class="reel" id="reel">
+      <figure class="it" style="--ar:1.33"><img src="images/space/conference-s.webp" data-full="images/space/conference.webp" alt="Conference room with glass walls and a TV screen" loading="lazy"><figcaption><em>Meetings</em><b>Conference Room</b>Seats for 8 to 10, with a wall screen</figcaption></figure>
+      <figure class="it" style="--ar:1.34"><img src="images/space/cabin-screen-s.webp" data-full="images/space/cabin-screen.webp" alt="Private cabin with a screen and warm lamp" loading="lazy"><figcaption><em>Cabins</em><b>Private Cabin</b>Its own screen, storage and a warm lamp</figcaption></figure>
+      <figure class="it" style="--ar:.76"><img src="images/space/cabin-marble-s.webp" data-full="images/space/cabin-marble.webp" alt="Cabin for three with a marble-look wall" loading="lazy"><figcaption><em>Cabins</em><b>Cabin for Three</b>Marble-look wall, glass front</figcaption></figure>
+      <figure class="it" style="--ar:1.44"><img src="images/space/workstations-s.webp" data-full="images/space/workstations.webp" alt="Rows of partitioned workstations" loading="lazy"><figcaption><em>Seats</em><b>Workstations</b>Partitioned desks on an open floor</figcaption></figure>
+      <figure class="it" style="--ar:1.33"><img src="images/space/cabin-suite-s.webp" data-full="images/space/cabin-suite.webp" alt="Cabin suite with desks, shelf lighting and hanging plants" loading="lazy"><figcaption><em>Cabins</em><b>Cabin Suite</b>Room for a growing team</figcaption></figure>
+      <figure class="it" style="--ar:1.33"><img src="images/space/hallway-s.webp" data-full="images/space/hallway.webp" alt="Bright hallway with glass cabins and desks" loading="lazy"><figcaption><em>Floor</em><b>The Hallway</b>Glass cabins on one side, desks on the other</figcaption></figure>
+      <figure class="it" style="--ar:1.32"><img src="images/space/cabin-three-s.webp" data-full="images/space/cabin-three.webp" alt="Cabin with a wooden panel wall and three chairs" loading="lazy"><figcaption><em>Cabins</em><b>Cabin for Three</b>Wooden panel wall and a desk for three</figcaption></figure>
+      <figure class="it" style="--ar:1.33"><img src="images/space/conference-2-s.webp" data-full="images/space/conference-2.webp" alt="Conference room seen through its glass door" loading="lazy"><figcaption><em>Meetings</em><b>Conference Room</b>Bright, with a glass front</figcaption></figure>
+      <figure class="it" style="--ar:1.27"><img src="images/space/team-table-s.webp" data-full="images/space/team-table.webp" alt="Team cabin with a meeting table for five" loading="lazy"><figcaption><em>Cabins</em><b>Team Cabin</b>A meeting table of your own</figcaption></figure>
+      <figure class="it" style="--ar:1.33"><img src="images/space/cabin-lounge-s.webp" data-full="images/space/cabin-lounge.webp" alt="Large cabin with lounge seating" loading="lazy"><figcaption><em>Cabins</em><b>Large Cabin</b>Desk, storage wall and lounge seating</figcaption></figure>
+      <figure class="it" style="--ar:.76"><img src="images/space/cabin-glass-s.webp" data-full="images/space/cabin-glass.webp" alt="Glass cabin with a desk and chairs" loading="lazy"><figcaption><em>Cabins</em><b>Glass Cabin</b>Natural light through the glass</figcaption></figure>
+      <figure class="it" style="--ar:1.44"><img src="images/space/workstations-2-s.webp" data-full="images/space/workstations-2.webp" alt="Workstations seen from the corner of the floor" loading="lazy"><figcaption><em>Seats</em><b>Open Floor</b>Room for a whole team</figcaption></figure>
+      <figure class="it" style="--ar:1.33"><img src="images/space/cabin-storage-s.webp" data-full="images/space/cabin-storage.webp" alt="Cabin with a storage wall and two desks" loading="lazy"><figcaption><em>Cabins</em><b>Cabin With Storage</b>Full-height cupboards and two desks</figcaption></figure>
+      <figure class="it" style="--ar:1.5"><img src="images/space/reception-s.webp" data-full="images/space/reception.webp" alt="Reception counter beside glass cabins" loading="lazy"><figcaption><em>Floor</em><b>Reception</b>Where your visitors are welcomed</figcaption></figure>
+    </div>
+  </div>
+  <div class="reel-pips" id="rPips" aria-hidden="true"></div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="quote">
+  <div class="wrap">
+    <span class="mk rv" aria-hidden="true">&ldquo;<span>&rdquo;</span></span>
+    <h2 class="split">An Experience That Is More Than Just an Office Seat.</h2>
+    <p class="rv">We built Co Works City so you can focus on your next big project. From coffee to high-speed internet, we've thought about everything you might need.</p>
+  </div>
+</section>
+
+<!-- ============ PLANNER (the one dark band) ============ -->
+<section id="plan" class="band">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker rv">Plan Your Workspace</span>
+      <h2 class="split">Tell Us Who's Coming. We'll Size the Floor.</h2>
+      <p class="lead rv">Pick what you need, your team size and how long. We'll suggest a setup you can send us in one tap.</p>
+    </div>
+    <div class="plan" id="planForm">
+      <div class="ctrls rv">
+        <span class="f">What do you need?</span>
+        <div class="chips" role="radiogroup" aria-label="What do you need?">
           <input type="radio" name="need" id="n1" value="seat" checked><label for="n1">Dedicated seats</label>
           <input type="radio" name="need" id="n2" value="cabin"><label for="n2">Private cabin</label>
           <input type="radio" name="need" id="n3" value="meet"><label for="n3">Meeting room</label>
           <input type="radio" name="need" id="n4" value="virtual"><label for="n4">Virtual office</label>
         </div>
-        <label class="f">Team size</label>
-        <div class="big"><span id="size">4</span> <small>people</small></div>
+        <span class="f">Team size</span>
+        <div class="bigN"><b id="size">4</b><small id="sizeW">people</small></div>
         <input class="range" id="people" type="range" min="1" max="50" value="4" aria-label="Team size">
-        <div id="floor" aria-hidden="true"></div>
-        <label class="f">For how long?</label>
-        <div class="chips" style="margin-bottom:0">
+        <div class="seats" id="seats" aria-hidden="true"></div>
+        <span class="f">For how long?</span>
+        <div class="chips" role="radiogroup" aria-label="For how long?" style="margin-bottom:0">
           <input type="radio" name="dur" id="d1" value="a day"><label for="d1">A day</label>
           <input type="radio" name="dur" id="d2" value="1 month" checked><label for="d2">1 month</label>
           <input type="radio" name="dur" id="d3" value="6 months"><label for="d3">6 months</label>
           <input type="radio" name="dur" id="d4" value="12 months"><label for="d4">12 months</label>
         </div>
       </div>
-      <div class="panel dk reveal">
+      <div class="res rv" id="res" style="--i:2" aria-live="polite">
         <span class="kicker">Our suggestion</span>
         <h3 id="recT"></h3>
         <p id="recP"></p>
         <div class="sum">
           <div><small>Team</small><b id="sumN">4</b></div>
           <div><small>Duration</small><b id="sumD">1 month</b></div>
-          <div><small>Open</small><b>9:30am – 7:30pm</b></div>
+          <div><small>Open</small><b>9:30 am – 7:30 pm</b></div>
         </div>
-        <span class="inc-h">What's included</span>
         <ul class="inc" id="inc"></ul>
-        <div class="recph" id="recPh" hidden>
-          <img src="images/private-cabin-1.jpg" alt="Private cabin with a desk, shelving and a warm lamp" loading="lazy" onerror="this.remove()">
-          <img src="images/private-cabin-2.jpg" alt="Private cabin with a desk and glass partition" loading="lazy" onerror="this.remove()">
-        </div>
-        <div class="recph one" id="recSuite" hidden>
-          <img src="images/cabin-suite-1.jpg" alt="Cabin suite with white desks, hanging plants and warm shelf lighting" loading="lazy" onerror="this.remove()">
-        </div>
+        <div class="recph" id="recPh"></div>
         <div class="row">
-          <a class="btn p" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
-          <a class="btn g" id="ml">Email instead</a>
+          <a class="btn p" id="wa" target="_blank" rel="noopener">Send on WhatsApp <span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+          <a class="btn g" id="ml">Email Instead</a>
         </div>
         <p class="note">Rates are shared by the team after you send this. No sign-up, no forms.</p>
       </div>
@@ -1081,104 +712,97 @@ footer .bot{padding-top:24px;display:flex;justify-content:space-between;flex-wra
   </div>
 </section>
 
-<!-- AMENITIES -->
-<section id="utilities">
-  <div class="dev" style="width:120px;height:120px;top:8%;right:6%"><svg class="ic"><use href="#i-laptop"/></svg></div>
-  <div class="dev" style="width:90px;height:90px;top:46%;left:2%;animation-delay:-2s"><svg class="ic"><use href="#i-kbd"/></svg></div>
-  <div class="dev" style="width:70px;height:70px;bottom:10%;right:12%;animation-delay:-4s"><svg class="ic"><use href="#i-hp"/></svg></div>
-  <div class="dev" style="width:60px;height:60px;top:30%;right:30%;animation-delay:-3s"><svg class="ic"><use href="#i-mouse"/></svg></div>
+<!-- ============ AMENITIES ============ -->
+<section id="amenities">
   <div class="wrap">
-    <span class="kicker reveal">Amenities</span>
-    <h2 class="reveal">Everything that keeps<br>the work <em>running</em>.</h2>
-    <p class="lead reveal">The basics, done properly, so your team never has to think about them.</p>
+    <div class="head c">
+      <span class="kicker rv">Amenities</span>
+      <h2 class="split">Everything That Keeps the Work Running</h2>
+      <p class="lead rv">Office space solutions designed for all your needs. The basics, done properly, so your team never has to think about them.</p>
+    </div>
     <div class="amen">
-      <div class="reveal"><svg class="ic"><use href="#i-bolt"/></svg><b>Power back-up</b><small>Work doesn't stop when the grid does.</small></div>
-      <div class="reveal"><svg class="ic"><use href="#i-wifi"/></svg><b>High-speed internet</b><small>Built for video calls and heavy uploads.</small></div>
-      <div class="reveal"><svg class="ic"><use href="#i-snow"/></svg><b>Centralised A/C</b><small>Comfortable at 3 pm in June.</small></div>
-      <div class="reveal"><svg class="ic"><use href="#i-shield"/></svg><b>CCTV security</b><small>Round-the-clock eyes on the building.</small></div>
-      <div class="reveal"><svg class="ic"><use href="#i-clock"/></svg><b>Fixed hours</b><small>Open 9:30 am to 7:30 pm, so the whole team can plan around it.</small></div>
-      <div class="reveal"><svg class="ic"><use href="#i-cup"/></svg><b>Tea &amp; coffee</b><small>Fuel for the long stretches.</small></div>
+      <div class="rv" style="--i:0"><span class="ico"><svg class="ic"><use href="#i-bolt"/></svg></span><b>Power Back-up</b><small>Work doesn't stop when the grid does.</small></div>
+      <div class="rv" style="--i:1"><span class="ico"><svg class="ic"><use href="#i-wifi"/></svg></span><b>High-Speed Internet</b><small>Built for video calls and heavy uploads.</small></div>
+      <div class="rv" style="--i:2"><span class="ico"><svg class="ic"><use href="#i-snow"/></svg></span><b>Centralised A/C</b><small>Comfortable at 3 pm in June.</small></div>
+      <div class="rv" style="--i:3"><span class="ico"><svg class="ic"><use href="#i-shield"/></svg></span><b>CCTV Security</b><small>Round-the-clock eyes on the building.</small></div>
+      <div class="rv" style="--i:0"><span class="ico r"><svg class="ic"><use href="#i-clock"/></svg></span><b>Fixed Hours</b><small>Open 9:30 am to 7:30 pm, so the whole team can plan around it.</small></div>
+      <div class="rv" style="--i:1"><span class="ico r"><svg class="ic"><use href="#i-cup"/></svg></span><b>Tea &amp; Coffee</b><small>Fuel for the long stretches, with a pantry on the floor.</small></div>
+      <div class="rv" style="--i:2"><span class="ico r"><svg class="ic"><use href="#i-sofa"/></svg></span><b>Collaboration Areas</b><small>Room for casual discussions, teamwork and a short break.</small></div>
+      <div class="rv" style="--i:3"><span class="ico r"><svg class="ic"><use href="#i-build"/></svg></span><b>Reception &amp; Washrooms</b><small>A front desk for your visitors and clean washrooms.</small></div>
     </div>
-    <div class="stats">
-      <div class="reveal"><b data-n="200">0</b><span>happy customers</span></div>
-      <div class="reveal"><b data-n="20">0</b><span>companies</span></div>
-      <div class="reveal"><b data-n="50">0</b><span>team members</span></div>
-      <div class="reveal"><b data-n="556">0</b><span>seating capacity</span></div>
+    <div class="stats rv">
+      <div><b data-n="200">200<i>+</i></b><span>Happy customers</span></div>
+      <div><b data-n="20">20<i>+</i></b><span>Companies</span></div>
+      <div><b data-n="50">50<i>+</i></b><span>Team members</span></div>
+      <div><b data-n="556">556<i>+</i></b><span>Seating capacity</span></div>
     </div>
   </div>
 </section>
 
-<!-- REVIEWS -->
-<section id="voices">
+<!-- ============ REVIEWS ============ -->
+<section id="reviews" style="padding-top:24px">
   <div class="wrap">
-    <span class="kicker reveal">Reviews</span>
-    <h2 class="reveal">What our members <em>say</em>.</h2>
+    <div class="head c">
+      <span class="kicker rv">Reviews</span>
+      <h2 class="split">What Our Members Say</h2>
+    </div>
     <div class="voices">
-      <figure class="reveal"><blockquote>A very enthusiastic place to work. Better connectivity to metro and road vehicles, and the chairs are very comfortable.</blockquote><figcaption><i>RG</i><span>Rakesh Gupta<small>Member</small></span></figcaption></figure>
-      <figure class="reveal"><blockquote>One of the best coworking spaces you'll find for peace while working in and around west Delhi. Friendly staff.</blockquote><figcaption><i>NS</i><span>Nisha Sharma<small>Member</small></span></figcaption></figure>
+      <figure class="rv" style="--i:0"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>A very enthusiastic place to work. Better connectivity to metro and road vehicles, and the chairs are very comfortable.</blockquote><figcaption><i>RG</i><span><b>Rakesh Gupta</b><small>Member</small></span></figcaption></figure>
+      <figure class="rv" style="--i:1"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>A great place with an awesome ambience and lots of positivity, at an approachable distance from the metro.</blockquote><figcaption><i>NS</i><span><b>Nisha Sharma</b><small>Member</small></span></figcaption></figure>
+      <figure class="rv" style="--i:2"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>One of the best coworking spaces for peace while working in and around west Delhi. Friendly staff and a wonderful environment.</blockquote><figcaption><i>AS</i><span><b>Akansha Singh</b><small>Member</small></span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- VISIT -->
-<section id="find">
+<!-- ============ VISIT ============ -->
+<section id="visit" style="padding-top:24px">
   <div class="wrap">
-    <span class="kicker reveal">Visit us</span>
-    <h2 class="reveal" style="text-transform:uppercase">Right opposite <em>IICC</em>, Dwarka.</h2>
-    <div class="find">
-      <div class="map reveal">
-        <a class="btn p mapbtn" href="https://www.google.com/maps/search/?api=1&query=CoWorks+City+Bharthal+Dwarka+Sector+26+New+Delhi" target="_blank" rel="noopener"><svg class="ic" style="width:18px;height:18px"><use href="#i-pin"/></svg>Open in Google Maps</a>
-        <svg style="text-transform:uppercase" viewBox="0 0 600 400" role="img" aria-label="Stylised route from Dwarka Sector 25 metro to Co Works City">
-          <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#d5deef"/></pattern></defs>
-          <rect x="-600" y="-900" width="1800" height="2200" fill="url(#g)"/>
-          <!-- extra city blocks above and below the route, so the map fills the card at any height -->
-          <g fill="#dce4f6">
-            <rect x="24" y="-32" width="96" height="36" rx="8"/><rect x="140" y="-32" width="70" height="36" rx="8"/><rect x="230" y="-32" width="120" height="36" rx="8"/><rect x="370" y="-32" width="84" height="36" rx="8"/><rect x="474" y="-32" width="100" height="36" rx="8"/>
-            <rect x="24" y="-92" width="70" height="40" rx="8"/><rect x="114" y="-92" width="110" height="40" rx="8"/><rect x="244" y="-92" width="80" height="40" rx="8"/><rect x="344" y="-92" width="90" height="40" rx="8"/>
-            <rect x="24" y="-156" width="120" height="44" rx="8"/><rect x="164" y="-156" width="76" height="44" rx="8"/><rect x="260" y="-156" width="100" height="44" rx="8"/><rect x="474" y="-156" width="100" height="44" rx="8"/>
-            <rect x="24" y="-224" width="90" height="48" rx="8"/><rect x="134" y="-224" width="120" height="48" rx="8"/><rect x="274" y="-224" width="84" height="48" rx="8"/><rect x="378" y="-224" width="76" height="48" rx="8"/><rect x="474" y="-224" width="100" height="48" rx="8"/>
-            <rect x="262" y="424" width="86" height="40" rx="8"/><rect x="368" y="424" width="100" height="40" rx="8"/><rect x="488" y="424" width="90" height="40" rx="8"/>
-            <rect x="24" y="424" width="90" height="40" rx="8"/><rect x="262" y="486" width="110" height="44" rx="8"/><rect x="392" y="486" width="76" height="44" rx="8"/><rect x="488" y="486" width="90" height="44" rx="8"/>
-            <rect x="262" y="552" width="90" height="46" rx="8"/><rect x="372" y="552" width="106" height="46" rx="8"/><rect x="498" y="552" width="80" height="46" rx="8"/>
-            <rect x="262" y="620" width="120" height="48" rx="8"/><rect x="402" y="620" width="76" height="48" rx="8"/><rect x="498" y="620" width="80" height="48" rx="8"/>
-          </g>
-          <g fill="#d9ecdf"><rect x="474" y="-92" width="100" height="40" rx="8"/><rect x="24" y="486" width="96" height="44" rx="8"/><rect x="24" y="552" width="70" height="46" rx="8"/></g>
-          <path d="M0 -42 H600 M0 -102 H600 M0 -166 H600" stroke="#fff" stroke-width="7" fill="none" opacity=".85"/>
-          <path d="M0 470 H600 M0 536 H600 M0 604 H600" stroke="#fff" stroke-width="7" fill="none" opacity=".85"/>          <path id="expw" d="M0 100 C150 120 300 70 600 110" stroke="#fff" stroke-width="22" fill="none"/>
-          <path d="M0 100 C150 120 300 70 600 110" stroke="#cfd8ee" stroke-width="1.5" stroke-dasharray="10 8" fill="none"/>
-          <text font-size="11" fill="#3b4a73" font-weight="700" font-family="Inter,sans-serif" letter-spacing="1.5"><textPath href="#expw" startOffset="50%" text-anchor="middle" dy="4">DWARKA EXPRESSWAY</textPath></text>
-          <path d="M200 400 C230 320 330 300 350 140 S380 120 380 100" stroke="#fff" stroke-width="12" fill="none"/>
-          <path d="M20 880 L200 400" stroke="#fff" stroke-width="12" fill="none"/>
-          <rect x="40" y="170" width="110" height="64" rx="12" fill="#d9ecdf"/>
-          <rect x="360" y="165" width="160" height="90" rx="14" fill="#cfdcfb" stroke="#9db4f3" stroke-dasharray="4 6"/>
-          <text x="440" y="355" text-anchor="middle" fill="#3b4a73" font-size="12" font-family="Inter,sans-serif" font-weight="600">Yashobhoomi (IICC)</text>
-          <rect x="355" y="281" width="50" height="22" rx="11" fill="#fff" stroke="#00a0e3" stroke-width="1.5"/>
-          <text x="380" y="296" text-anchor="middle" fill="#0079ae" font-size="12" font-weight="800" font-family="Manrope,sans-serif">100m</text>
-          <path d="M196 52 C232 48 268 56 300 70" stroke="#ff3029" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" fill="none"/>
-          <text x="22" y="40" fill="#e5231c" font-size="13" font-weight="800" font-family="Inter,sans-serif">&#9992; IGI Airport</text>
-          <text x="22" y="56" fill="#5b6785" font-size="11" font-family="Inter,sans-serif">via Dwarka Expressway</text>
-          <path class="path" d="M300 290 C340 290 400 270 450 225" stroke="#00a0e3" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <circle class="walker" r="4.5" fill="#ff3029" stroke="#fff" stroke-width="1.5"><animateMotion dur="3s" repeatCount="indefinite" path="M300 290 C340 290 400 270 450 225"/></circle>
-          <circle cx="300" cy="290" r="12" fill="#fff" stroke="#0f1a30" stroke-width="4"/>
-          <text x="300" y="322" fill="#0f1a30" font-size="13" text-anchor="middle" font-weight="700" font-family="Inter,sans-serif">Dwarka Sec 25 Metro</text>
-          <g transform="translate(450 225)"><circle r="24" fill="rgba(0,160,227,.2)"><animate attributeName="r" values="16;32;16" dur="2.4s" repeatCount="indefinite"/></circle><circle r="11" fill="#00a0e3" stroke="#fff" stroke-width="3"/></g>
-          <text x="450" y="278" fill="#0f1a30" font-size="14" text-anchor="middle" font-weight="800" font-family="Manrope,sans-serif">Co Works City</text>
-          <g transform="translate(392 190)"><circle r="24" fill="rgba(255,48,41,.2)"><animate attributeName="r" values="16;32;16" dur="2.4s" repeatCount="indefinite"/></circle><circle r="11" fill="#ff3029" stroke="#fff" stroke-width="3"/></g>
-          <text x="412" y="195" fill="#e5231c" font-size="12" font-weight="800" font-family="Manrope,sans-serif">We Share Space</text>
-        </svg>
+    <div class="head">
+      <span class="kicker rv">Visit Us</span>
+      <h2 class="split">Right Opposite IICC, Dwarka</h2>
+    </div>
+    <div class="visit">
+      <div class="map rv">
+        <iframe title="Map showing Co Works City, Dwarka Sector 26" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=CoWorks+City,+497+Bharthal,+Dwarka+Sector+26,+New+Delhi&amp;output=embed"></iframe>
+        <div class="ways">
+          <div><span class="ico"><svg class="ic"><use href="#i-train"/></svg></span>100 m from Yashobhoomi Dwarka Sector 25 metro</div>
+          <div><span class="ico r"><svg class="ic"><use href="#i-build"/></svg></span>Opposite Yashobhoomi, the International Convention Centre</div>
+          <div><span class="ico"><svg class="ic"><use href="#i-road"/></svg></span>On the Dwarka Expressway</div>
+          <div><span class="ico k"><svg class="ic"><use href="#i-road"/></svg></span>500 m from UER-II</div>
+        </div>
       </div>
-      <div class="contact reveal">
-        <div class="c-head"><h3>Get in touch</h3><span class="c-open" id="cOpen"><i></i><span id="cOpenTx">9:30 am &ndash; 7:30 pm</span></span></div>
-        <a class="line" href="https://www.google.com/maps/search/?api=1&query=CoWorks+City+Bharthal+Dwarka+Sector+26+New+Delhi" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg><span><small>Address</small>497 Bharthal, Dwarka Sector 26, opposite International Convention Center, New Delhi 110077</span><svg class="ic go"><use href="#i-arrow"/></svg></a>
-        <a class="line" href="tel:+919958614447"><svg class="ic"><use href="#i-phone"/></svg><span><small>Call</small>+91 99586 14447</span><svg class="ic go"><use href="#i-arrow"/></svg></a>
-        <a class="line" href="mailto:contact@coworkscity.com"><svg class="ic"><use href="#i-mail"/></svg><span><small>Email</small>contact@coworkscity.com</span><svg class="ic go"><use href="#i-arrow"/></svg></a>
-        <a class="line" href="https://www.instagram.com/coworks_city/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg><span><small>Follow us on Instagram</small>@coworks_city</span><svg class="ic go"><use href="#i-arrow"/></svg></a>
-        <div class="c-div"><span>Book a site visit</span></div>
-        <form id="form">
+      <div class="contact rv" style="--i:1">
+        <div class="c-head"><h3>Get in Touch</h3><span class="c-open" id="cOpen"><i></i><span id="cOpenTx">9:30 am – 7:30 pm</span></span></div>
+        <a class="line" href="https://www.google.com/maps/search/?api=1&query=CoWorks+City+Bharthal+Dwarka+Sector+26+New+Delhi" target="_blank" rel="noopener"><svg class="ic k"><use href="#i-pin"/></svg><span><small>Address</small>497 Bharthal, Dwarka Sector 26, opposite International Convention Center, New Delhi 110077</span><svg class="ic go"><use href="#i-arrow"/></svg></a>
+        <a class="line" href="tel:+919958614447"><svg class="ic k"><use href="#i-phone"/></svg><span><small>Call</small>+91 99586 14447</span><svg class="ic go"><use href="#i-arrow"/></svg></a>
+        <a class="line" href="mailto:contact@coworkscity.com"><svg class="ic k"><use href="#i-mail"/></svg><span><small>Email</small>contact@coworkscity.com</span><svg class="ic go"><use href="#i-arrow"/></svg></a>
+        <a class="line" href="https://www.instagram.com/coworks_city/" target="_blank" rel="noopener"><svg class="ic k"><use href="#i-insta"/></svg><span><small>Follow us on Instagram</small>@coworks_city</span><svg class="ic go"><use href="#i-arrow"/></svg></a>
+        <form class="form" id="form">
+          <span class="f">Book a site visit</span>
           <input class="t" id="fn" placeholder="Your name" required aria-label="Your name" autocomplete="name">
-          <textarea class="t" id="fm" rows="2" placeholder="What are you looking for?" required aria-label="What are you looking for?"></textarea>
-          <button class="btn p" type="submit" style="justify-content:center">Book a site visit<svg class="ic"><use href="#i-arrow"/></svg></button>        </form>
+          <textarea class="t" id="fm" rows="2" placeholder="What are you looking for? (optional)" aria-label="What are you looking for?"></textarea>
+          <button class="btn p" type="submit">Book a Site Visit on WhatsApp <span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></button>
+        </form>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING PANEL ============ -->
+<section style="padding:0 16px">
+  <div class="sheet close-p">
+    <div>
+      <span class="kicker rv">Come and See</span>
+      <h2 class="split">The Best Way to Choose Is to Sit in It.</h2>
+      <p class="lead rv">Drop by between 9:30 am and 7:30 pm, or message us and we'll keep a cabin ready to show you.</p>
+      <div class="cta rv">
+        <a class="btn p" href="https://wa.me/919958614447?text=Hi%20Co%20Works%20City!%20I'd%20like%20to%20book%20a%20visit." target="_blank" rel="noopener">Book a Visit <span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+        <a class="btn g" href="tel:+919958614447"><svg class="ic"><use href="#i-phone"/></svg>Call +91 99586 14447</a>
+      </div>
+    </div>
+    <div class="pair rv" style="--i:2">
+      <div class="a"><img src="images/space/conference-3-s.webp" alt="Conference room with plants and a wall screen" loading="lazy"></div>
+      <div class="b drift" data-drift="-0.04" data-rot="-4"><img src="images/space/cabin-suite-2-s.webp" alt="Cabin suite with hanging plants" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -1186,202 +810,216 @@ footer .bot{padding-top:24px;display:flex;justify-content:space-between;flex-wra
 
 <footer>
   <div class="wrap">
-    <div class="top">
+    <div class="f-top">
       <div>
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="logoDark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.181 0 -1.124 0 1  -0.70 -0.595 0 0 1  -0.806 -0.175 0 0 1  0 0 0 1 0"/></filter></svg>
-        <a class="foot-logo" href="#hero" aria-label="Co Works City home"><img src="https://coworkscity.com/wp-content/uploads/2021/01/10.png" alt="Co Works City — Shaping the future of work" width="1157" height="731" loading="lazy"></a>
-        <p>Shaping the future of work, from Dwarka Sector 26, New Delhi.</p>
+        <a href="#home" aria-label="Co Works City home"><img src="images/logo-light.png" alt="Co Works City, shaping the future of work" width="640" height="404" loading="lazy"></a>
+        <p>A ready-to-use space with a range of services for every specific need, in Dwarka Sector 26, New Delhi.</p>
       </div>
-      <div><h4>Workspaces</h4><ul><li><a href="#spaces">Dedicated seat</a></li><li><a href="#spaces">Private cabin</a></li><li><a href="#spaces">Meeting room</a></li><li><a href="#spaces">Virtual office</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="tel:+919958614447">+91 99586 14447</a></li><li><a href="mailto:contact@coworkscity.com">contact@coworkscity.com</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=CoWorks+City+Bharthal+Dwarka+Sector+26+New+Delhi" target="_blank" rel="noopener">497 Bharthal, Dwarka Sector 26,<br>Opposite International Convention Center,<br>New Delhi 110077</a></li></ul></div>
+      <div><h4>Workspaces</h4><ul><li><a href="#spaces" data-open="seat">Dedicated Seat</a></li><li><a href="#spaces" data-open="cabin">Private Cabin</a></li><li><a href="#spaces" data-open="meeting">Meeting Room</a></li><li><a href="#spaces" data-open="virtual">Virtual Office</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#about">About Us</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#plan">Plan Your Workspace</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+919958614447">+91 99586 14447</a></li><li><a href="mailto:contact@coworkscity.com">contact@coworkscity.com</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=CoWorks+City+Bharthal+Dwarka+Sector+26+New+Delhi" target="_blank" rel="noopener">497 Bharthal, Dwarka Sector 26,<br>Opposite International Convention Center,<br>New Delhi 110077</a></li><li><a href="https://www.instagram.com/coworks_city/" target="_blank" rel="noopener">Instagram @coworks_city</a></li></ul></div>
     </div>
-    <div class="bot"><span>© 2026 Co Works City. All rights reserved.</span><span>Open 9:30 am – 7:30 pm</span></div>
+    <div class="f-bot"><span class="two"><i></i><i></i>&nbsp;© <span id="yr">2026</span> Co Works City. All rights reserved.</span><span>Open every day, 9:30 am – 7:30 pm</span></div>
   </div>
 </footer>
 
+<div class="qa" id="qa">
+  <a class="wa" href="https://wa.me/919958614447?text=Hi%20Co%20Works%20City!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
+  <a href="#home" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></a>
+</div>
+
+<!-- Workspace photos + details -->
+<dialog class="sp" id="sp" aria-labelledby="spT">
+  <div class="sp-in">
+    <div class="sp-gal"><div class="sp-main"><img id="spM" alt=""></div><div class="sp-thumbs" id="spG"></div></div>
+    <div class="sp-tx">
+      <button type="button" class="sp-x" id="spX" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+      <span class="ico" id="spI"></span>
+      <h3 id="spT"></h3>
+      <p id="spP"></p>
+      <h4>What's included</h4>
+      <ul class="inc" id="spInc"></ul>
+      <h4>Prices</h4>
+      <div class="prices" id="spR"></div>
+      <div class="sp-cta"><a class="btn p" id="spW" target="_blank" rel="noopener">Ask on WhatsApp <span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></a><span>Tell us your team size and we'll confirm availability.</span></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Gallery viewer -->
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <button type="button" class="sp-x" id="lbX" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+  <button type="button" class="arrow prev" id="lbP" aria-label="Previous photo"><svg class="ic"><use href="#i-left"/></svg></button>
+  <figure><img id="lbI" alt=""><figcaption id="lbC"></figcaption></figure>
+  <button type="button" class="arrow next" id="lbN" aria-label="Next photo"><svg class="ic"><use href="#i-right"/></svg></button>
+</dialog>
+
 <script>
 (()=>{
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WA='https://wa.me/919958614447?text=';
+const img=n=>`images/space/${n}.webp`;
+$('#yr').textContent=new Date().getFullYear();
 
-/* ---- nav, progress, active link ---- */
-const nav=$('#nav'),bar=$('#bar');
-function onScroll(){
-  const max=document.documentElement.scrollHeight-innerHeight;
-  bar.style.width=(max>0?scrollY/max*100:0)+'%';
-  nav.classList.toggle('solid',scrollY>40);
-  const tt=document.getElementById('toTop');if(tt)tt.classList.toggle('show',scrollY>500);
+/* ---- headings rise word by word ---- */
+$$('.split').forEach(h=>{let k=0;
+  h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span style="--k:${k++}">${w}</span></span>`).join(' ')});
+
+/* ---- numbers count up ---- */
+function countUp(el){if(el._c||RM)return;el._c=1;const n=+el.dataset.n,suf=el.querySelector('i')?el.querySelector('i').outerHTML:'';const t0=performance.now(),D=1400;
+  const f=t=>{const p=Math.min(1,(t-t0)/D),v=Math.round(n*(1-Math.pow(1-p,3)));el.innerHTML=v+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+/* ---- reveal once, as things come into view ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-n]').forEach(countUp)}),{rootMargin:'0px 0px -8% 0px',threshold:.12});
+$$('.rv,.split,.unveil').forEach(el=>io.observe(el));
+
+/* ---- header shadow, current section, gentle drift on the tilted prints ---- */
+const hd=$('#hd'),qa=$('#qa'),links=$$('.hd nav a'),secs=links.map(a=>$(a.getAttribute('href'))),drifts=$$('.drift');
+function onScroll(){const y=scrollY;hd.classList.toggle('on',y>10);qa.classList.toggle('on',y>700);
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+  if(!RM)drifts.forEach(d=>{const r=d.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;
+    const y=Math.max(-22,Math.min(22,c*+d.dataset.drift));d.style.transform=`translateY(${y.toFixed(1)}px) rotate(${d.dataset.rot}deg)`});
 }
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-const links=$$('nav ul a');
-const spy=new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
-    const a=document.querySelector('nav ul a.on'),u=a&&a.closest('ul');
-    if(u&&u.scrollWidth>u.clientWidth){const ar=a.getBoundingClientRect(),ur=u.getBoundingClientRect();u.scrollLeft+=ar.left-ur.left-(ur.width-ar.width)/2}}
-}),{rootMargin:'-45% 0px -50% 0px'});
-$$('main section[id]').forEach(s=>spy.observe(s));
+let ticking=0;addEventListener('scroll',()=>{if(!ticking){ticking=1;requestAnimationFrame(()=>{onScroll();ticking=0})}},{passive:true});onScroll();
 
-/* ---- reveal + counters ---- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  e.target.classList.add('in');
-  const n=e.target.querySelector('[data-n]');
-  if(n&&!n.done){n.done=1;const T=+n.dataset.n,t0=performance.now();
-    (function f(t){const k=Math.min(1,(t-t0)/1600);n.textContent=Math.round(T*(1-Math.pow(1-k,3)))+'+';if(k<1)requestAnimationFrame(f)})(t0)}
-  io.unobserve(e.target);
-}),{threshold:.15});
-$$('.reveal').forEach(e=>io.observe(e));
+/* ---- phone menu ---- */
+const mb=$('#menuBtn'),mn=$('#mnav');
+mb.addEventListener('click',()=>{const o=mn.classList.toggle('on');mb.setAttribute('aria-expanded',o)});
+mn.addEventListener('click',e=>{if(e.target.tagName==='A'){mn.classList.remove('on');mb.setAttribute('aria-expanded',false)}});
 
-/* ---- hero workstation: pointer depth + role switch ---- */
-const scene=$('#scene'),wrap=$('#sceneWrap'),chips=$$('.chip');
-if(!reduce){
-  $('#hero').addEventListener('pointermove',e=>{
-    const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
-    scene.style.transform=`perspective(1100px) rotateY(${x*7}deg) rotateX(${-y*5}deg)`;
-    chips.forEach(c=>{const d=+c.dataset.d;c.style.transform=`translate(${x*d}px,${y*d}px)`});
-  });
-  $('#hero').addEventListener('pointerleave',()=>{scene.style.transform='';chips.forEach(c=>c.style.transform='')});
-}
-const modes=['dev','design','biz'],btns=$$('.modes button');
-function setMode(m){scene.dataset.mode=m;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
-let mi=0,auto=reduce?null:setInterval(()=>{mi=(mi+1)%3;setMode(modes[mi])},6500);
-btns.forEach(b=>b.addEventListener('click',()=>{clearInterval(auto);setMode(b.dataset.m)}));
+/* ---- hero slideshow (pausable) ---- */
+const sl=$$('#show .ph img'),pips=$('#pips');let si=0,playing=!RM,tm;
+sl.forEach((_,i)=>{const p=document.createElement('i');if(!i)p.className='on';pips.appendChild(p)});
+function go(i){sl[si].classList.remove('on');pips.children[si].classList.remove('on');si=(i+sl.length)%sl.length;
+  sl[si].classList.add('on');pips.children[si].classList.add('on');
+  $('#cap').innerHTML=`${sl[si].dataset.cap}<small>${sl[si].dataset.sub}</small>`}
+function tick(){clearInterval(tm);if(playing)tm=setInterval(()=>go(si+1),5500)}
+$('#pz').addEventListener('click',()=>{playing=!playing;tick();
+  $('#pz').innerHTML=`<svg class="ic"><use href="#i-${playing?'pause':'play'}"/></svg>`;$('#pz').setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow')});
+[...pips.children].forEach((p,i)=>p.addEventListener('click',()=>{go(i);tick()}));
+tick();
 
-/* ---- card tilt ---- */
-if(!reduce)$$('.card').forEach(c=>{
-  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    c.style.transform=`perspective(800px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`;
-    c.style.setProperty('--mx',(x+.5)*100+'%');c.style.setProperty('--my',(y+.5)*100+'%')});
-  c.addEventListener('pointerleave',()=>c.style.transform='');
-});
+/* ---- gallery reel ---- */
+const reel=$('#reel'),items=[...reel.children],rp=$('#rPips');
+const padL=()=>parseFloat(getComputedStyle(reel).paddingLeft);
+items.forEach((_,i)=>{const p=document.createElement('i');p.addEventListener('click',()=>reel.scrollTo({left:items[i].offsetLeft-reel.offsetLeft-padL(),behavior:'smooth'}));rp.appendChild(p)});
+function reelState(){const x=reel.scrollLeft,end=x+reel.clientWidth>=reel.scrollWidth-4;let k=0;
+  items.forEach((it,i)=>{if(it.offsetLeft-reel.offsetLeft-padL()-30<=x)k=i});if(end)k=items.length-1;
+  [...rp.children].forEach((p,i)=>p.classList.toggle('on',i===k));
+  $('#rPrev').disabled=x<4;$('#rNext').disabled=end}
+reel.addEventListener('scroll',()=>requestAnimationFrame(reelState),{passive:true});addEventListener('resize',reelState);reelState();
+const step=d=>reel.scrollBy({left:d*Math.min(reel.clientWidth*.8,720),behavior:'smooth'});
+$('#rPrev').addEventListener('click',()=>step(-1));$('#rNext').addEventListener('click',()=>step(1));
 
-/* ---- amenity spotlight ---- */
-if(!reduce)$$('.amen>div').forEach(c=>{
-  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
-    c.style.setProperty('--mx',(e.clientX-r.left)/r.width*100+'%');c.style.setProperty('--my',(e.clientY-r.top)/r.height*100+'%')});
-});
+/* ---- photo viewer ---- */
+const lb=$('#lb');let li=0;
+function show(i){li=(i+items.length)%items.length;const im=items[li].querySelector('img'),c=items[li].querySelector('figcaption');
+  const I=$('#lbI');I.style.animation='none';void I.offsetWidth;I.style.animation='';I.src=im.dataset.full;I.alt=im.alt;
+  $('#lbC').innerHTML=`<b>${c.querySelector('b').textContent}</b> <span>· ${c.lastChild.textContent}</span>`}
+items.forEach((it,i)=>it.addEventListener('click',()=>{show(i);lb.showModal();document.documentElement.classList.add('lock')}));
+$('#lbP').addEventListener('click',()=>show(li-1));$('#lbN').addEventListener('click',()=>show(li+1));
+$('#lbX').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
+lb.addEventListener('close',()=>document.documentElement.classList.remove('lock'));
 
-/* ---- space popups: photos + prices ----
-   TO ADD PHOTOS: save image files in the "images" folder next to index.html using the names below
-   (or add more names to a photos list). Missing files simply show a "Photo coming soon" tile.
+/* ---- what each plan includes (planner + workspace popups) ---- */
+const INC={
+  seat:['A reserved desk that is always yours','Fast Wi-Fi and power back-up','Centralised A/C, tea & coffee','CCTV security around the clock'],
+  cabin:['A lockable private space for your team','Fast Wi-Fi and power back-up','Centralised A/C, tea & coffee','CCTV security around the clock'],
+  meet:['Audio-visual setup and whiteboards','Fast Wi-Fi for calls and demos','Centralised A/C','Tea & coffee on request'],
+  virtual:['A business address in Dwarka, Delhi','For registration and mail','No desk to maintain','Upgrade to a seat any time']
+};
+const tickLi=t=>`<li><svg class="ic"><use href="#i-check"/></svg>${t}</li>`;
+
+/* ---- workspace popups: photos + prices ----
    TO ADD PRICES: type the price in the second quote of each row, e.g. ['Per seat · monthly','₹ 6,500'].
    Leave it '' to show "Ask us for the price". */
 const SPACES={
-  seat:{photos:['images/dedicated-seat-1.jpg','images/dedicated-seat-2.jpg','images/dedicated-seat-3.jpg'],
+  seat:{inc:'seat',icon:'mon',tone:'',lead:"A desk that's always yours, preferably the one you like best. Settle in, leave your things and return to it tomorrow.",
+    photos:['workstations','workstations-2','desks-glass','hallway','workstations-3','open-seats','hallway-2'],
     prices:[['Per seat · monthly',''],['Per seat · yearly','']]},
-  cabin:{photos:['images/private-cabin-1.jpg','images/private-cabin-2.jpg'],
+  cabin:{inc:'cabin',icon:'door',tone:'r',lead:"The feeling of a private room inside a shared office. A door, focus and your team's own rhythm.",
+    photos:['cabin-screen','cabin-suite','cabin-three','cabin-lounge','cabin-marble','cabin-wood','cabin-storage','cabin-suite-2','cabin-glass','cabin-desk'],
     prices:[['Per cabin · monthly',''],['Per cabin · yearly','']]},
-  meeting:{photos:['images/meeting-room-1.jpg'],
+  meeting:{inc:'meet',icon:'board',tone:'',lead:'Audio-visual setup, whiteboards, tea and coffee, and fast Wi-Fi. For pitches, client meetings and brainstorms.',
+    photos:['conference','conference-2','conference-3','team-table'],
     prices:[['Per hour',''],['Half day',''],['Full day','']]},
-  virtual:{photos:['images/virtual-office-1.jpg','images/virtual-office-2.jpg','images/virtual-office-3.jpg'],
+  virtual:{inc:'virtual',icon:'mail',tone:'k',lead:'A credible Delhi address for your business, without the cost of keeping a physical office.',
+    photos:['reception','hallway-2','conference-2'],
     prices:[['Per month',''],['Per year','']]}
 };
 const dlg=$('#sp');
-function showSpace(card){
-  const s=SPACES[card.dataset.space],name=card.querySelector('h3').textContent;
-  $('#spT').textContent=name;
-  $('#spP').textContent=card.querySelector('p').textContent;
-  $('#spI').innerHTML=card.querySelector('.ico').innerHTML;
-  const g=$('#spG');g.textContent='';g.classList.toggle('one',s.photos.length===1);$('#sp').classList.toggle('one',s.photos.length===1);
-  s.photos.forEach((src,i)=>{
-    const f=document.createElement('figure');
-    f.innerHTML='<div class="ph"><svg class="ic"><use href="#i-laptop"/></svg>Photo coming soon</div>';
-    const im=document.createElement('img');im.loading='lazy';im.alt=name+' photo '+(i+1);im.src=src;
-    im.onerror=()=>im.remove();f.appendChild(im);g.appendChild(f);
-  });
-  const r=$('#spR');r.textContent='';
-  s.prices.forEach(([l,v])=>{
-    const d=document.createElement('div'),sm=document.createElement('small'),b=document.createElement('b');
-    sm.textContent=l;b.textContent=v||'Ask us for the price';if(!v)b.className='ask';
-    d.append(sm,b);r.appendChild(d);
-  });
-  $('#spW').href='https://wa.me/919958614447?text='+encodeURIComponent(`Hi Co Works City! I'd like the price and availability for: ${name}.`);
-  dlg.showModal();document.documentElement.classList.add('lock');
-}
-$$('.card[data-space]').forEach(c=>{
-  c.addEventListener('click',()=>showSpace(c));
-  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showSpace(c)}});
-});
+function openSpace(key){const s=SPACES[key],name=$(`.card[data-space="${key}"] h3`).textContent;
+  $('#spT').textContent=name;$('#spP').textContent=s.lead;
+  $('#spI').className='ico '+s.tone;$('#spI').innerHTML=`<svg class="ic"><use href="#i-${s.icon}"/></svg>`;
+  $('#spInc').innerHTML=INC[s.inc].map(tickLi).join('');
+  const M=$('#spM'),G=$('#spG');G.innerHTML='';
+  const pick=i=>{M.src=img(s.photos[i]);M.alt=name+', photo '+(i+1)+' of '+s.photos.length;[...G.children].forEach((b,j)=>b.classList.toggle('on',i===j))};
+  s.photos.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1));
+    b.innerHTML=`<img src="${img(p+'-s')}" alt="" loading="lazy">`;b.addEventListener('click',()=>pick(i));G.appendChild(b)});
+  pick(0);
+  $('#spR').innerHTML=s.prices.map(([l,v])=>`<div><small>${l}</small><b class="${v?'':'ask'}">${v||'Ask us for the price'}</b></div>`).join('');
+  $('#spW').href=WA+encodeURIComponent(`Hi Co Works City! I'd like the price and availability for: ${name}.`);
+  dlg.showModal();document.documentElement.classList.add('lock')}
+$$('.card[data-space]').forEach(c=>{c.addEventListener('click',()=>openSpace(c.dataset.space));
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSpace(c.dataset.space)}})});
+$$('[data-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openSpace(a.dataset.open)}));
 $('#spX').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>document.documentElement.classList.remove('lock'));
 
 /* ---- planner ---- */
-const fl=$('#floor');fl._p=0;
-for(let i=0;i<50;i++){const d=document.createElement('div');d.innerHTML='<svg class="ic" viewBox="0 0 24 24"><use href="#i-mon"/></svg>';fl.appendChild(d)}
+const seats=$('#seats');let prev=0;
+for(let i=0;i<50;i++)seats.appendChild(document.createElement('i'));
+const PH={seat:['workstations','hallway'],cabin:['cabin-screen','cabin-three'],suite:['cabin-suite'],meet:['conference','conference-3'],virtual:['reception']};
 function plan(){
-  const n=+$('#people').value,need=document.querySelector('[name=need]:checked').value,dur=document.querySelector('[name=dur]:checked').value;
-  const sz=$('#size');
-  if(sz.textContent!=n){sz.textContent=n;sz.classList.remove('pop');void sz.offsetWidth;sz.classList.add('pop')}
+  const n=+$('#people').value,need=$('[name=need]:checked').value,dur=$('[name=dur]:checked').value;
+  $('#size').textContent=n;$('#sizeW').textContent=n>1?'people':'person';
   $('#people').style.setProperty('--f',(n-1)/49);
-  [...fl.children].forEach((d,i)=>{const on=i<n;
-    if(on&&!d.classList.contains('on'))d.style.setProperty('--d',Math.min((i-fl._p)*28,500)+'ms');
-    d.classList.toggle('on',on)});
-  fl._p=n;
+  [...seats.children].forEach((d,i)=>{const on=i<n;if(on&&!d.classList.contains('on'))d.style.setProperty('--d',Math.min(Math.max(i-prev,0)*18,400)+'ms');d.classList.toggle('on',on)});
+  prev=n;
   let T,P,K;
   if(need==='virtual'){K='virtual';T='Virtual office';P='A professional Delhi business address for your registration and mail, with no desk to maintain. You can upgrade to a seat whenever you need to be on site.'}
   else if(need==='meet'){K='meet';T=n>12?'Meeting room, large format':'Meeting room';P=`Meeting room for ${n} with audio-visual setup, whiteboards, tea/coffee and fast Wi-Fi. ${n>12?'For this headcount we will confirm the best-sized room for you.':''}`}
   else if(need==='cabin'||n>=4){K='cabin';T=n>14?'Cabin suite':'Private cabin';P=`A lockable private space for your team of ${n}, in the middle of a shared community, so you get privacy without isolation.`}
   else{K='seat';T=n===1?'Your own dedicated seat':`${n} dedicated seats, side by side`;P='Reserved seats that are always yours, chosen where you like. Add a private cabin later if the team grows.'}
-  const rp=$('.panel.dk');
-  if(rp._t!==T){rp._t=T;rp.classList.remove('swap');void rp.offsetWidth;rp.classList.add('swap');clearTimeout(rp._w);rp._w=setTimeout(()=>rp.classList.remove('swap'),900)}
+  const res=$('#res');
+  if(res._t!==T){res._t=T;res.classList.remove('swap');void res.offsetWidth;res.classList.add('swap')}
   $('#recT').textContent=T;$('#recP').textContent=P;
   $('#sumN').textContent=n;$('#sumD').textContent=dur;
-  const INC={
-    seat:['A reserved desk that is always yours','Fast Wi-Fi and power back-up','Centralised A/C, tea & coffee','CCTV security around the clock'],
-    cabin:['A lockable private space for your team','Fast Wi-Fi and power back-up','Centralised A/C, tea & coffee','CCTV security around the clock'],
-    meet:['Audio-visual setup and whiteboards','Fast Wi-Fi for calls and demos','Centralised A/C','Tea & coffee on request'],
-    virtual:['A business address in Dwarka, Delhi','For registration and mail','No desk to maintain','Upgrade to a seat any time']
-  };
-  const tick='<span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
-  $('#inc').innerHTML=INC[K].map(t=>'<li>'+tick+t+'</li>').join('');
-  $('#recPh').hidden=!(K==='cabin'&&T==='Private cabin');
-  $('#recSuite').hidden=!(K==='cabin'&&T==='Cabin suite');
+  $('#inc').innerHTML=INC[K].map(tickLi).join('');
+  const ph=PH[T==='Cabin suite'?'suite':K],box=$('#recPh');
+  if(box._k!==ph.join()){box._k=ph.join();box.className='recph'+(ph.length===1?' one':'');
+    box.innerHTML=ph.map(p=>`<img src="${img(p+'-s')}" alt="" loading="lazy">`).join('')}
   const msg=`Hi Co Works City! I'd like to know about: ${T} for ${n} ${n>1?'people':'person'}, for ${dur}. Could you share rates and availability?`;
-  $('#wa').href='https://wa.me/919958614447?text='+encodeURIComponent(msg);
+  $('#wa').href=WA+encodeURIComponent(msg);
   $('#ml').href='mailto:contact@coworkscity.com?subject='+encodeURIComponent('Workspace enquiry: '+T)+'&body='+encodeURIComponent(msg);
 }
-$('#plan').addEventListener('input',plan);plan();
+$('#planForm').addEventListener('input',plan);plan();
 
-/* ---- contact ---- */
+/* ---- book a visit ---- */
 $('#form').addEventListener('submit',e=>{e.preventDefault();
-  const m=`Hi, I'm ${$('#fn').value}. ${$('#fm').value} I'd like to book a site visit.`;
-  open('https://wa.me/919958614447?text='+encodeURIComponent(m),'_blank')});
+  const what=$('#fm').value.trim();
+  const m=`Hi, I'm ${$('#fn').value.trim()}. ${what?what+' ':''}I'd like to book a site visit.`;
+  open(WA+encodeURIComponent(m),'_blank')});
 
-/* ---- live Delhi time + open/closed status (open 9:30 am - 7:30 pm) ---- */
+/* ---- live Delhi time + open/closed (open 9:30 am – 7:30 pm) ---- */
 const ist=()=>{
   const o={timeZone:'Asia/Kolkata'},d=new Date();
-  $('#ist').textContent=d.toLocaleTimeString('en-IN',{...o,hour:'2-digit',minute:'2-digit',hour12:true});
+  const t=d.toLocaleTimeString('en-IN',{...o,hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?(am|pm)/i,(_,a)=>' '+a.toLowerCase());
   const p=d.toLocaleTimeString('en-GB',{...o,hour:'2-digit',minute:'2-digit',hour12:false}).split(':');
-  const m=+p[0]*60+ +p[1], open=m>=570&&m<1170;
-  $('#stx').textContent=open?'Open now · Closes 7:30 pm':'Closed · Opens 9:30 am';
-  $('#status .dot').classList.toggle('off',!open);
-  $('#cOpenTx').textContent=open?'Open now · 9:30 am – 7:30 pm':'Closed · Opens 9:30 am';
+  const m=+p[0]*60+ +p[1],open=m>=570&&m<1170;
+  $('#hState').textContent=open?'Open now':'Closed now';
+  $('#hTime').textContent=open?`${t} in Delhi · until 7:30 pm`:`${t} in Delhi · opens 9:30 am`;
+  $('#hDot').classList.toggle('off',!open);
+  $('#cOpenTx').textContent=open?'Open now · until 7:30 pm':'Closed · opens 9:30 am';
   $('#cOpen').classList.toggle('off',!open);
 };
 ist();setInterval(ist,30000);
-})();
-</script>
-<a id="toTop" class="to-top" href="#hero" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="url(#ttGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="ttGrad" gradientUnits="userSpaceOnUse" x1="12" y1="4" x2="12" y2="20"><stop offset="0" stop-color="#ff3029"/><stop offset="1" stop-color="#00a0e3"/></linearGradient></defs><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
-<canvas id="parts"aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none"></canvas>
-<script>
-(function(){
-const cv=document.getElementById('parts'),cx=cv.getContext('2d');
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W,H,dpr,P=[];
-function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
-function make(){const n=Math.max(9,Math.min(18,Math.round(W/90)));P=[];
- for(let i=0;i<n;i++){const edge=Math.random()*.2*W,x=i%2?edge:W-edge;
-  P.push({x:(W<700||i%3===0)?Math.random()*W:x,y:Math.random()*H,r:2.5+Math.random()*3.5,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,c:i%2?'0,160,227':'255,48,41',a:.25+Math.random()*.25})}
- const m=W<700?4:Math.max(6,Math.round(W/200));
- for(let i=0;i<m;i++)P.push({x:W*(.2+Math.random()*.6),y:Math.random()*H,r:2.5+Math.random()*3.5,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,c:i%2?'0,160,227':'255,48,41',a:.3+Math.random()*.25})}
-function draw(){cx.clearRect(0,0,W,H);
- for(const p of P){
-  if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<-12)p.x=W+12;if(p.x>W+12)p.x=-12;if(p.y<-12)p.y=H+12;if(p.y>H+12)p.y=-12}
-  cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.2832);cx.lineWidth=1.5;cx.strokeStyle='rgba('+p.c+','+p.a+')';cx.stroke()}
- if(!still)requestAnimationFrame(draw)}
-size();make();draw();
-addEventListener('resize',()=>{size();make();if(still)draw()});
 })();
 </script>
 </body>
