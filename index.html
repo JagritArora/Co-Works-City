@@ -285,6 +285,8 @@ section:not(.hero-sec)+section::after{top:12px}
 section:not(.hero-sec)+.tint,section:not(.hero-sec)+.band{padding-top:96px;margin-top:24px}
 section:not(.hero-sec)+.tint::after,section:not(.hero-sec)+.band::after{display:none}
 section+section[style*="padding:0"]::after{top:-48px}
+#spaces::after{top:-34px}
+.hero-sec+section::after{display:none}
 .tint{margin:0 16px;border-radius:30px;background:linear-gradient(180deg,#eef0f1 0%,#f2f3f3 100%);border:1px solid #e7e9ea}
 
 /* about */
@@ -380,20 +382,30 @@ section+section[style*="padding:0"]::after{top:-48px}
 /* gallery reel */
 .reel{--h:400px;--pad:max(28px,calc((100% - var(--wrap))/2 + 28px));display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px var(--pad) 14px;scrollbar-width:none;scroll-padding:0 var(--pad)}
 .reel::-webkit-scrollbar{display:none}
-.reel .it{flex:none;height:var(--h);width:calc(var(--h)*var(--ar,1.33));border-radius:var(--r);overflow:hidden;position:relative;scroll-snap-align:start;background:#e2e0da;cursor:zoom-in;box-shadow:var(--sh)}
+/* fit the whole gallery section in one screen */
+#gallery.tint{margin:16px clamp(12px,2vw,28px) clamp(32px,5vh,56px);width:auto;border-radius:28px;border:1px solid rgba(0,0,0,.06);overflow:hidden;padding:32px 0 clamp(32px,5vh,56px);min-height:calc(100svh - 128px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start}
+#gallery .head{margin-bottom:clamp(16px,3vh,28px)}
+#gallery .reel{--h:clamp(220px,calc(100svh - 440px),640px)}
+#gallery .reel-pips{margin-top:14px}
+#gallery+section{padding-top:clamp(48px,8vh,80px)}
+.t-click{display:none}
+@media (hover:hover) and (pointer:fine){.t-tap{display:none}.t-click{display:inline}}
+.reel .it{flex:none;height:var(--h);width:min(calc(var(--h)*1.33),82vw);border-radius:var(--r);overflow:hidden;position:relative;scroll-snap-align:start;background:#e2e0da;cursor:zoom-in;box-shadow:var(--sh)}
 .reel .it img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
 .reel .it:hover img{transform:scale(1.035)}
-.reel .it figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;line-height:1.35;color:var(--mut)}
-.reel .it figcaption em{display:block;font:600 11px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;margin-bottom:6px;color:var(--blue)}
-.reel .it figcaption b{display:block;color:var(--ink);font-weight:600;font-size:14.5px}
+.reel .it figcaption{position:absolute;inset:0;pointer-events:none;font-size:0;color:transparent;background:linear-gradient(0deg,rgba(0,0,0,.5),transparent 40%)}
+.reel .it figcaption span{position:absolute;left:16px;right:16px;bottom:14px;font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.reel .it figcaption em{position:absolute;top:12px;left:12px;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:600 10.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--blue)}
+.reel .it figcaption b{position:absolute;left:16px;right:16px;bottom:34px;color:#fff;font-weight:600;font-size:15px;line-height:1.3;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .reel-nav{display:flex;align-items:center;gap:10px}
 .arrow{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);transition:border-color .25s,opacity .25s}
 .arrow:hover{border-color:#cfccc5}
 .arrow:disabled{opacity:.4;cursor:default}
 .arrow .ic{width:18px;height:18px}
-.reel-pips{display:flex;justify-content:center;gap:6px;margin-top:20px}
-.reel-pips i{width:7px;height:7px;border-radius:999px;background:#d1cec6;transition:width .4s var(--ease),background .4s;cursor:pointer}
-.reel-pips i.on{width:22px;background:var(--ink)}
+.reel-pips{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px}
+.reel-pips .bar{width:min(240px,50vw);height:3px;border-radius:999px;background:#d8d5ce;overflow:hidden}
+.reel-pips .bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--ink);transition:width .3s var(--ease)}
+.reel-pips .cnt{font:600 13px/1 Inter,sans-serif;color:var(--mut);font-variant-numeric:tabular-nums;min-width:5ch}
 
 /* quote */
 .quote{text-align:center;padding:88px 0 96px}
@@ -401,6 +413,17 @@ section+section[style*="padding:0"]::after{top:-48px}
 .quote .mk span{color:var(--blue)}
 .quote h2{max-width:22ch;margin:18px auto 18px}
 .quote p{margin:0 auto;color:var(--text)}
+.perks{list-style:none;padding:0;margin:44px auto 0;max-width:980px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.perks li{position:relative;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:20px;padding:30px 18px 26px;box-shadow:0 10px 30px rgba(0,0,0,.06);transition:transform .25s,box-shadow .25s;text-align:center}
+.perks li{--ac:var(--red);--ac-bg:rgba(255,59,48,.07)}
+.perks li:nth-child(even){--ac:var(--blue);--ac-bg:rgba(0,149,255,.07)}
+.perks li::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:36px;height:3px;border-radius:0 0 3px 3px;background:var(--ac)}
+.perks li:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.08);border-color:var(--ac)}
+.perks .pk-ic{width:52px;height:52px;margin:0 auto 14px;display:grid;place-items:center;border-radius:14px;background:var(--ac-bg);color:var(--ac)}
+.perks .pk-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.perks b{display:block;font:600 18px Outfit,sans-serif;margin-bottom:4px}
+.perks small{display:block;color:var(--text);font-size:14px}
+@media(max-width:700px){.perks{grid-template-columns:repeat(2,1fr)}}
 
 /* planner: the one strong band */
 .band{margin:0 16px;border-radius:30px;background:#16171b;color:#c9cbd1;overflow:hidden;position:relative}
@@ -446,6 +469,30 @@ section+section[style*="padding:0"]::after{top:-48px}
 .note{font-size:13px;color:var(--mut);margin-top:14px}
 .res.swap #recT,.res.swap #recP{animation:sw .5s var(--ease)}
 @keyframes sw{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* desktop: fit the whole planner in one screen */
+@media(min-width:1061px){
+  #plan{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:clamp(84px,11vh,110px)!important;padding-bottom:clamp(24px,4vh,48px)!important}
+  #plan>.wrap{width:100%}
+  #plan .head{margin-bottom:clamp(18px,3vh,32px)}
+  #plan .head h2{font-size:clamp(1.8rem,3.2vw,2.6rem)}
+  #plan .head .lead{margin-top:8px;font-size:15.5px;max-width:60ch}
+  #plan .plan{align-items:start;gap:clamp(28px,4vw,56px)}
+  #plan .ctrls .chips{margin-bottom:clamp(14px,2.4vh,24px)}
+  #plan .f{margin-bottom:9px}
+  #plan .bigN b{font-size:2.6rem}
+  #plan .range{margin:6px 0 12px}
+  #plan .seats{gap:4px;margin-bottom:clamp(14px,2.4vh,24px)}
+  #plan .res{padding:clamp(18px,2.6vh,28px) 26px}
+  #plan .res h3{font-size:1.4rem}
+  #plan .res #recP{margin-top:6px;font-size:14px}
+  #plan .sum{margin:clamp(10px,1.8vh,18px) 0}
+  #plan .sum div{padding:9px 12px}
+  #plan .inc{gap:6px 16px;font-size:13.5px}
+  #plan .recph{margin-top:clamp(10px,1.8vh,18px)}
+  #plan .recph img{aspect-ratio:auto;height:clamp(70px,13vh,130px)}
+  #plan .res .row{margin-top:clamp(12px,2vh,20px)}
+  #plan .note{margin-top:8px;font-size:12px}
+}
 
 /* amenities */
 .amen{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -839,30 +886,30 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
       <div>
         <span class="kicker">Gallery</span>
         <h2 class="split">Inside Co Works City</h2>
-        <p class="lead rv">Real photos of our cabins, conference rooms and workstations. Tap any photo to see it larger.</p>
+        <p class="lead rv">Real photos of our cabins, conference rooms and workstations.</p>
       </div>
       <div class="reel-nav rv"><button type="button" class="arrow" id="rPrev" aria-label="Previous photos"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" class="arrow" id="rNext" aria-label="Next photos"><svg class="ic"><use href="#i-right"/></svg></button></div>
     </div>
   </div>
   <div class="rv" style="--i:2">
     <div class="reel" id="reel">
-      <figure class="it" style="--ar:1.33"><img src="images/space/conference-s.webp" data-full="images/space/conference.webp" alt="Conference room with glass walls and a TV screen" loading="lazy"><figcaption><em>Meetings</em><b>Conference Room</b>Seats for 8 to 10, with a wall screen</figcaption></figure>
-      <figure class="it" style="--ar:1.34"><img src="images/space/cabin-screen-s.webp" data-full="images/space/cabin-screen.webp" alt="Private cabin with a screen and warm lamp" loading="lazy"><figcaption><em>Cabins</em><b>Private Cabin</b>Its own screen, storage and a warm lamp</figcaption></figure>
-      <figure class="it" style="--ar:.76"><img src="images/space/cabin-marble-s.webp" data-full="images/space/cabin-marble.webp" alt="Cabin for three with a marble-look wall" loading="lazy"><figcaption><em>Cabins</em><b>Cabin for Three</b>Marble-look wall, glass front</figcaption></figure>
-      <figure class="it" style="--ar:1.44"><img src="images/space/workstations-s.webp" data-full="images/space/workstations.webp" alt="Rows of partitioned workstations" loading="lazy"><figcaption><em>Seats</em><b>Workstations</b>Partitioned desks on an open floor</figcaption></figure>
-      <figure class="it" style="--ar:1.33"><img src="images/space/cabin-suite-s.webp" data-full="images/space/cabin-suite.webp" alt="Cabin suite with desks, shelf lighting and hanging plants" loading="lazy"><figcaption><em>Cabins</em><b>Cabin Suite</b>Room for a growing team</figcaption></figure>
-      <figure class="it" style="--ar:1.33"><img src="images/space/hallway-s.webp" data-full="images/space/hallway.webp" alt="Bright hallway with glass cabins and desks" loading="lazy"><figcaption><em>Floor</em><b>The Hallway</b>Glass cabins on one side, desks on the other</figcaption></figure>
-      <figure class="it" style="--ar:1.32"><img src="images/space/cabin-three-s.webp" data-full="images/space/cabin-three.webp" alt="Cabin with a wooden panel wall and three chairs" loading="lazy"><figcaption><em>Cabins</em><b>Cabin for Three</b>Wooden panel wall and a desk for three</figcaption></figure>
-      <figure class="it" style="--ar:1.33"><img src="images/space/conference-2-s.webp" data-full="images/space/conference-2.webp" alt="Conference room seen through its glass door" loading="lazy"><figcaption><em>Meetings</em><b>Conference Room</b>Bright, with a glass front</figcaption></figure>
-      <figure class="it" style="--ar:1.27"><img src="images/space/team-table-s.webp" data-full="images/space/team-table.webp" alt="Team cabin with a meeting table for five" loading="lazy"><figcaption><em>Cabins</em><b>Team Cabin</b>A meeting table of your own</figcaption></figure>
-      <figure class="it" style="--ar:1.33"><img src="images/space/cabin-lounge-s.webp" data-full="images/space/cabin-lounge.webp" alt="Large cabin with lounge seating" loading="lazy"><figcaption><em>Cabins</em><b>Large Cabin</b>Desk, storage wall and lounge seating</figcaption></figure>
-      <figure class="it" style="--ar:.76"><img src="images/space/cabin-glass-s.webp" data-full="images/space/cabin-glass.webp" alt="Glass cabin with a desk and chairs" loading="lazy"><figcaption><em>Cabins</em><b>Glass Cabin</b>Natural light through the glass</figcaption></figure>
-      <figure class="it" style="--ar:1.44"><img src="images/space/workstations-2-s.webp" data-full="images/space/workstations-2.webp" alt="Workstations seen from the corner of the floor" loading="lazy"><figcaption><em>Seats</em><b>Open Floor</b>Room for a whole team</figcaption></figure>
-      <figure class="it" style="--ar:1.33"><img src="images/space/cabin-storage-s.webp" data-full="images/space/cabin-storage.webp" alt="Cabin with a storage wall and two desks" loading="lazy"><figcaption><em>Cabins</em><b>Cabin With Storage</b>Full-height cupboards and two desks</figcaption></figure>
-      <figure class="it" style="--ar:1.5"><img src="images/space/reception-s.webp" data-full="images/space/reception.webp" alt="Reception counter beside glass cabins" loading="lazy"><figcaption><em>Floor</em><b>Reception</b>Where your visitors are welcomed</figcaption></figure>
+      <figure class="it" style="--ar:1.33"><img src="images/space/conference-s.webp" data-full="images/space/conference.webp" alt="Conference room with glass walls and a TV screen" loading="lazy"><figcaption><em>Meetings</em><b>Conference Room</b><span>Seats for 8 to 10, with a wall screen</span></figcaption></figure>
+      <figure class="it" style="--ar:1.34"><img src="images/space/cabin-screen-s.webp" data-full="images/space/cabin-screen.webp" alt="Private cabin with a screen and warm lamp" loading="lazy"><figcaption><em>Cabins</em><b>Private Cabin</b><span>Its own screen, storage and a warm lamp</span></figcaption></figure>
+      <figure class="it" style="--ar:.76"><img src="images/space/cabin-marble-s.webp" data-full="images/space/cabin-marble.webp" alt="Cabin for three with a marble-look wall" loading="lazy"><figcaption><em>Cabins</em><b>Cabin for Three</b><span>Marble-look wall, glass front</span></figcaption></figure>
+      <figure class="it" style="--ar:1.44"><img src="images/space/workstations-s.webp" data-full="images/space/workstations.webp" alt="Rows of partitioned workstations" loading="lazy"><figcaption><em>Seats</em><b>Workstations</b><span>Partitioned desks on an open floor</span></figcaption></figure>
+      <figure class="it" style="--ar:1.33"><img src="images/space/cabin-suite-s.webp" data-full="images/space/cabin-suite.webp" alt="Cabin suite with desks, shelf lighting and hanging plants" loading="lazy"><figcaption><em>Cabins</em><b>Cabin Suite</b><span>Room for a growing team</span></figcaption></figure>
+      <figure class="it" style="--ar:1.33"><img src="images/space/hallway-s.webp" data-full="images/space/hallway.webp" alt="Bright hallway with glass cabins and desks" loading="lazy"><figcaption><em>Floor</em><b>The Hallway</b><span>Glass cabins on one side, desks on the other</span></figcaption></figure>
+      <figure class="it" style="--ar:1.32"><img src="images/space/cabin-three-s.webp" data-full="images/space/cabin-three.webp" alt="Cabin with a wooden panel wall and three chairs" loading="lazy"><figcaption><em>Cabins</em><b>Cabin for Three</b><span>Wooden panel wall and a desk for three</span></figcaption></figure>
+      <figure class="it" style="--ar:1.33"><img src="images/space/conference-2-s.webp" data-full="images/space/conference-2.webp" alt="Conference room seen through its glass door" loading="lazy"><figcaption><em>Meetings</em><b>Conference Room</b><span>Bright, with a glass front</span></figcaption></figure>
+      <figure class="it" style="--ar:1.27"><img src="images/space/team-table-s.webp" data-full="images/space/team-table.webp" alt="Team cabin with a meeting table for five" loading="lazy"><figcaption><em>Cabins</em><b>Team Cabin</b><span>A meeting table of your own</span></figcaption></figure>
+      <figure class="it" style="--ar:1.33"><img src="images/space/cabin-lounge-s.webp" data-full="images/space/cabin-lounge.webp" alt="Large cabin with lounge seating" loading="lazy"><figcaption><em>Cabins</em><b>Large Cabin</b><span>Desk, storage wall and lounge seating</span></figcaption></figure>
+      <figure class="it" style="--ar:.76"><img src="images/space/cabin-glass-s.webp" data-full="images/space/cabin-glass.webp" alt="Glass cabin with a desk and chairs" loading="lazy"><figcaption><em>Cabins</em><b>Glass Cabin</b><span>Natural light through the glass</span></figcaption></figure>
+      <figure class="it" style="--ar:1.44"><img src="images/space/workstations-2-s.webp" data-full="images/space/workstations-2.webp" alt="Workstations seen from the corner of the floor" loading="lazy"><figcaption><em>Seats</em><b>Open Floor</b><span>Room for a whole team</span></figcaption></figure>
+      <figure class="it" style="--ar:1.33"><img src="images/space/cabin-storage-s.webp" data-full="images/space/cabin-storage.webp" alt="Cabin with a storage wall and two desks" loading="lazy"><figcaption><em>Cabins</em><b>Cabin With Storage</b><span>Full-height cupboards and two desks</span></figcaption></figure>
+      <figure class="it" style="--ar:1.5"><img src="images/space/reception-s.webp" data-full="images/space/reception.webp" alt="Reception counter beside glass cabins" loading="lazy"><figcaption><em>Floor</em><b>Reception</b><span>Where your visitors are welcomed</span></figcaption></figure>
     </div>
   </div>
-  <div class="reel-pips" id="rPips" aria-hidden="true"></div>
+  <div class="reel-pips" id="rPips"><span class="bar" aria-hidden="true"><i id="rBar"></i></span><span class="cnt" id="rCnt" aria-live="polite">1 / 14</span></div>
 </section>
 
 <!-- ============ QUOTE ============ -->
@@ -871,6 +918,12 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
     <span class="mk rv" aria-hidden="true">&ldquo;<span>&rdquo;</span></span>
     <h2 class="split">An Experience That Is More Than Just an Office Seat.</h2>
     <p class="rv">We built Co Works City so you can focus on your next big project. From coffee to high-speed internet, we've thought about everything you might need.</p>
+    <ul class="perks rv">
+      <li><span class="pk-ic"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v3M11 2v3"/></svg></span><b>Unlimited Coffee</b><small>Tea &amp; coffee all day</small></li>
+      <li><span class="pk-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r=".8"/></svg></span><b>High-Speed Wi-Fi</b><small>Fast, reliable internet</small></li>
+      <li><span class="pk-ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><b>Power Backup</b><small>No interruptions</small></li>
+      <li><span class="pk-ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>Secure Access</b><small>Safe, private workspace</small></li>
+    </ul>
   </div>
 </section>
 
@@ -1130,14 +1183,13 @@ tick();
 /* ---- gallery reel ---- */
 const reel=$('#reel'),items=[...reel.children],rp=$('#rPips');
 const padL=()=>parseFloat(getComputedStyle(reel).paddingLeft);
-items.forEach((_,i)=>{const p=document.createElement('i');p.addEventListener('click',()=>reel.scrollTo({left:items[i].offsetLeft-reel.offsetLeft-padL(),behavior:'smooth'}));rp.appendChild(p)});
 function reelState(){const x=reel.scrollLeft,end=x+reel.clientWidth>=reel.scrollWidth-4;let k=0;
   items.forEach((it,i)=>{if(it.offsetLeft-reel.offsetLeft-padL()-30<=x)k=i});if(end)k=items.length-1;
-  [...rp.children].forEach((p,i)=>p.classList.toggle('on',i===k));
-  $('#rPrev').disabled=x<4;$('#rNext').disabled=end}
+  $('#rCnt').textContent=`${k+1} / ${items.length}`;$('#rBar').style.width=((k+1)/items.length*100)+'%';
+  $('#rNext').disabled=end}
 reel.addEventListener('scroll',()=>requestAnimationFrame(reelState),{passive:true});addEventListener('resize',reelState);reelState();
 const step=d=>reel.scrollBy({left:d*Math.min(reel.clientWidth*.8,720),behavior:'smooth'});
-$('#rPrev').addEventListener('click',()=>step(-1));$('#rNext').addEventListener('click',()=>step(1));
+$('#rPrev').addEventListener('click',()=>reel.scrollLeft<4?reel.scrollTo({left:reel.scrollWidth,behavior:'smooth'}):step(-1));$('#rNext').addEventListener('click',()=>step(1));
 
 /* ---- photo viewer ---- */
 const lb=$('#lb');let li=0;
