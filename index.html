@@ -973,6 +973,41 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
   .rv,.split .w>span{opacity:1!important;transform:none!important}
   .unveil{clip-path:none!important}.unveil img{transform:none!important}
 }
+
+/* ===== Enhancements: living hero, Spaces deck, gallery strip, review carousel ===== */
+/* hero: soft light follows the mouse, logo-colour line draws under the headline */
+.hero .glow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(0,159,227,.07),transparent 70%)}
+.hero:hover .glow{opacity:1}
+.hero>*{position:relative;z-index:1}
+.h-copy h1{position:relative;padding-bottom:14px}
+.h-copy h1::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:96px;border-radius:3px;background:linear-gradient(90deg,var(--red) 0 34%,var(--blue) 34% 100%);transform:scaleX(0);transform-origin:left;animation:lineIn 1.1s var(--ease) 1.2s forwards}
+@keyframes lineIn{to{transform:scaleX(1)}}
+/* Spaces deck: cards start stacked and fan out into place */
+@media (min-width:1061px){
+  .cards.deck .card{translate:var(--dx,0) 18px;rotate:var(--rot,0deg);transition:translate .9s var(--ease),rotate .9s var(--ease),transform .35s var(--ease),box-shadow .35s,opacity .8s var(--ease);transition-delay:calc(var(--i,0)*90ms),calc(var(--i,0)*90ms),0s,0s,0s}
+  .cards.deck.dealt .card{translate:0 0;rotate:0deg}
+  .cards .card{transform-style:preserve-3d}
+  .cards .card.in:hover{transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(-4px)}
+}
+/* gallery strip: drag with the mouse, eases along on its own */
+.reel.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.reel.drag .it{cursor:grabbing}
+.reel.drag img{pointer-events:none}
+/* reviews: one card in focus at a time; a swipe strip on phones */
+.v-dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.v-dots button{width:8px;height:8px;border-radius:99px;background:#d5d3cd;transition:width .4s var(--ease),background .4s}
+.v-dots button.on{width:26px;background:var(--ink)}
+@media (min-width:901px){
+  .voices figure.in{transition:opacity .8s var(--ease),transform .6s var(--ease),box-shadow .6s var(--ease),border-color .6s}
+  .voices.live figure.in{opacity:.72}
+  .voices.live figure.in.lit{opacity:1;transform:translateY(-6px);border-color:rgba(0,159,227,.35);box-shadow:0 18px 40px -18px rgba(15,23,42,.25)}
+}
+@media (max-width:900px){
+  .voices{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -28px;padding:4px 28px 10px;scroll-padding:0 28px;scrollbar-width:none}
+  .voices::-webkit-scrollbar{display:none}
+  .voices figure{flex:none;width:min(86%,420px);scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){.h-copy h1::after{animation:none;transform:none}.cards.deck .card{translate:none!important;rotate:none!important}.hero .glow{display:none}}
 </style>
 <script>(function(){var B=1440;function f(){var z=Math.max(1,Math.min(2.2,innerWidth/B));document.documentElement.style.zoom=z>1.02?z:"";}f();addEventListener("resize",f);})();</script>
 </head>
@@ -1603,6 +1638,50 @@ const ist=()=>{
   $('#cOpen').classList.toggle('off',!open);
 };
 ist();setInterval(ist,30000);
+})();
+</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* hero glow */
+const hero=$('.hero');if(hero&&fine&&!RM){const g=document.createElement('span');g.className='glow';hero.prepend(g);
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--gx',e.clientX-r.left+'px');hero.style.setProperty('--gy',e.clientY-r.top+'px')})}
+/* Spaces deck */
+const cards=$('.cards');
+if(cards&&!RM&&innerWidth>1060){const cs=[...cards.children],cr=cards.getBoundingClientRect(),mid=cr.left+cr.width/2;
+  cs.forEach((c,i)=>{const r=c.getBoundingClientRect();c.style.setProperty('--dx',(mid-(r.left+r.width/2))+'px');c.style.setProperty('--rot',((i-1.5)*4)+'deg');c.style.zIndex=10-i});
+  cards.classList.add('deck');
+  const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){setTimeout(()=>cards.classList.add('dealt'),150);o.disconnect()}},{threshold:.3});o.observe(cards);
+  if(fine)cs.forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ty',(x*6).toFixed(2)+'deg');c.style.setProperty('--tx',(-y*6).toFixed(2)+'deg')});
+    c.addEventListener('pointerleave',()=>{c.style.setProperty('--tx','0deg');c.style.setProperty('--ty','0deg')})})}
+/* gallery strip: drag + gentle auto-advance */
+const reel=$('#reel');if(reel){
+  let down=0,x0=0,s0=0,moved=0;
+  if(fine){reel.addEventListener('pointerdown',e=>{if(e.button)return;down=1;moved=0;x0=e.clientX;s0=reel.scrollLeft});
+    addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;if(Math.abs(d)>5){moved=1;reel.classList.add('drag')}if(moved)reel.scrollLeft=s0-d});
+    addEventListener('pointerup',()=>{if(!down)return;down=0;if(moved){reel.classList.remove('drag');const its=[...reel.children],pl=parseFloat(getComputedStyle(reel).paddingLeft);
+      let best=its[0];its.forEach(it=>{if(Math.abs(it.offsetLeft-reel.offsetLeft-pl-reel.scrollLeft)<Math.abs(best.offsetLeft-reel.offsetLeft-pl-reel.scrollLeft))best=it});
+      reel.scrollTo({left:best.offsetLeft-reel.offsetLeft-pl,behavior:'smooth'})}});
+    reel.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=0}},true)}
+  if(!RM){let vis=0,hold=0;new IntersectionObserver(([e])=>vis=e.isIntersecting,{threshold:.4}).observe(reel);
+    ['pointerenter','focusin','touchstart'].forEach(t=>reel.addEventListener(t,()=>hold=1,{passive:true}));
+    ['pointerleave','focusout'].forEach(t=>reel.addEventListener(t,()=>hold=0));
+    setInterval(()=>{if(!vis||hold||down||$('#lb').open)return;const end=reel.scrollLeft+reel.clientWidth>=reel.scrollWidth-4;
+      if(end)reel.scrollTo({left:0,behavior:'smooth'});else reel.scrollBy({left:reel.children[0].offsetWidth+16,behavior:'smooth'})},4500)}}
+/* review carousel */
+const vc=$('.voices');if(vc){const fs=[...vc.children],dots=document.createElement('div');dots.className='v-dots';
+  fs.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Review '+(i+1));b.addEventListener('click',()=>{pick(i,1);rest()});dots.appendChild(b)});
+  vc.after(dots);let k=0,vis=0,hold=0;
+  const narrow=()=>innerWidth<=900;
+  function pick(i,scroll){k=(i+fs.length)%fs.length;fs.forEach((f,j)=>f.classList.toggle('lit',j===k));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===k));
+    if(scroll&&narrow())vc.scrollTo({left:fs[k].offsetLeft-vc.offsetLeft-28,behavior:'smooth'})}
+  let rt;const rest=()=>{hold=1;clearTimeout(rt);rt=setTimeout(()=>hold=0,8000)};
+  vc.addEventListener('scroll',()=>{if(!narrow())return;let b=0;fs.forEach((f,j)=>{if(Math.abs(f.offsetLeft-vc.offsetLeft-28-vc.scrollLeft)<Math.abs(fs[b].offsetLeft-vc.offsetLeft-28-vc.scrollLeft))b=j});if(b!==k)pick(b)},{passive:true});
+  ['pointerenter','touchstart'].forEach(t=>vc.addEventListener(t,rest,{passive:true}));
+  vc.classList.add('live');pick(0);
+  new IntersectionObserver(([e])=>vis=e.isIntersecting,{threshold:.5}).observe(vc);
+  if(!RM)setInterval(()=>{if(vis&&!hold)pick(k+1,1)},5000)}
 })();
 </script>
 </body>
