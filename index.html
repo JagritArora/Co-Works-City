@@ -1048,11 +1048,42 @@ body::after{display:none}
 body::before{animation:gridDrift 70s linear infinite}
 @keyframes gridDrift{to{background-position:56px 56px,56px 56px}}
 @media (prefers-reduced-motion:reduce){.aura,.aura i,body::before{animation:none!important;transition:none!important;transform:none!important}}
+/* round 4: more life in the backdrop + tighter rhythm */
+.aura i:nth-child(1){background:radial-gradient(closest-side,rgba(255,48,40,.26),rgba(255,48,40,.09) 55%,transparent)}
+.aura i:nth-child(2){background:radial-gradient(closest-side,rgba(0,159,227,.32),rgba(0,159,227,.10) 55%,transparent)}
+.aura i:nth-child(3){background:radial-gradient(closest-side,rgba(110,200,245,.32),transparent)}
+.aura i:nth-child(4){background:radial-gradient(closest-side,rgba(255,170,120,.26),transparent)}
+.aura i:nth-child(5){background:radial-gradient(closest-side,rgba(140,150,255,.20),transparent)}
+.flow{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%;opacity:.55}
+.flow path{fill:none;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:6 14;animation:flowDash 30s linear infinite}
+.flow g{animation:flowSway 26s ease-in-out infinite alternate;transform-origin:50% 50%}
+.flow g+g{animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes flowDash{to{stroke-dashoffset:-400}}
+@keyframes flowSway{0%{transform:translate3d(0,-3vh,0) scaleY(.9)}100%{transform:translate3d(0,4vh,0) scaleY(1.1)}}
+.bokeh{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bokeh b{position:absolute;bottom:-40px;border-radius:50%;animation:bkRise var(--d,30s) linear var(--dl,0s) infinite;opacity:0}
+.bokeh b.f{background:var(--c)}
+.bokeh b.r{border:1.5px solid var(--c)}
+@keyframes bkRise{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:var(--o,.5)}50%{transform:translate3d(var(--sx,20px),-55vh,0)}90%{opacity:var(--o,.5)}100%{transform:translate3d(0,-112vh,0);opacity:0}}
+.spot{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;z-index:-1;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,159,227,.16),rgba(255,48,40,.06) 55%,transparent);opacity:0;transition:opacity .8s;will-change:transform}
+.spot.on{opacity:1}
+/* logo strip as a soft glass band */
+.mq-row{max-width:1290px;margin-top:28px;padding:10px 12px;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 12px 30px -24px rgba(0,80,140,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero-sec{padding-bottom:0}
+#about{padding-top:64px}
+/* full-screen sections: cap height so tall screens don't show empty bands */
+@media (min-width:1025px) and (min-height:600px){#amenities,#plan+#amenities{height:auto;min-height:min(100svh,760px);padding-top:72px;padding-bottom:24px}}
+@media (min-width:900px){#reviews,#amenities+#reviews{min-height:min(100svh,640px);padding-top:64px;padding-bottom:40px}}
+@media (min-width:1061px){#visit{min-height:min(100svh,820px);padding-top:clamp(72px,9vh,96px)}}
+@media (max-width:640px){.mq-row{border-radius:22px;padding:12px}.spot{display:none}}
+@media (prefers-reduced-motion:reduce){.flow,.bokeh,.spot{display:none}}
 </style>
 <script>(function(){var B=1440;function f(){var z=Math.max(1,Math.min(2.2,innerWidth/B));document.documentElement.style.zoom=z>1.02?z:"";}f();addEventListener("resize",f);})();</script>
 </head>
 <body>
-<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div><svg class="flow" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><g><path stroke="rgba(255,48,40,.55)" d="M-40 260 C 220 140, 420 420, 720 300 S 1180 160, 1480 320"/></g><g><path stroke="rgba(0,159,227,.6)" d="M-40 640 C 260 520, 520 780, 820 640 S 1220 500, 1480 660"/></g></svg><div class="bokeh" aria-hidden="true"></div><div class="spot" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-mon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
@@ -1726,5 +1757,13 @@ const vc=$('.voices');if(vc){const fs=[...vc.children],dots=document.createEleme
 })();
 </script>
 <script>(()=>{const a=document.querySelector('.aura');if(!a||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t=0;const f=()=>{t=0;const h=document.documentElement,m=h.scrollHeight-innerHeight;a.style.setProperty('--sp',m>0?(scrollY/m).toFixed(3):0)};addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(f)},{passive:true});f()})();</script>
+<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const bk=document.querySelector('.bokeh'),C=['rgba(255,48,40,.5)','rgba(0,159,227,.55)','rgba(110,200,245,.6)'],n=innerWidth<640?9:16;
+for(let i=0;i<n;i++){const b=document.createElement('b'),z=4+Math.random()*(i%3?10:22);b.className=Math.random()<.45?'r':'f';
+b.style.cssText=`left:${(i/n*100+Math.random()*6).toFixed(1)}%;width:${z}px;height:${z}px;--c:${C[i%3]};--d:${(26+Math.random()*24).toFixed(1)}s;--dl:${(-Math.random()*40).toFixed(1)}s;--sx:${(Math.random()*80-40).toFixed(0)}px;--o:${(.35+Math.random()*.35).toFixed(2)}`;bk.appendChild(b)}
+const sp=document.querySelector('.spot');if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+let x=innerWidth/2,y=innerHeight/3,tx=x,ty=y,r=0;const tick=()=>{x+=(tx-x)*.08;y+=(ty-y)*.08;sp.style.transform=`translate3d(${x}px,${y}px,0)`;r=Math.abs(tx-x)+Math.abs(ty-y)>.5?requestAnimationFrame(tick):0};
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;sp.classList.add('on');if(!r)r=requestAnimationFrame(tick)},{passive:true});
+document.addEventListener('pointerleave',()=>sp.classList.remove('on'))})();</script>
 </body>
 </html>
