@@ -52,7 +52,7 @@ p{max-width:62ch}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
 
 /* kicker: the logo's two people, as two small dots */
-.kicker{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:800 16px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);opacity:.8;margin-bottom:16px}
 .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:10px 0 0 var(--blue);margin-right:10px}
 .lead{font-size:1.075rem;color:var(--text);margin-top:16px}
 .head{margin-bottom:40px}
@@ -105,7 +105,7 @@ p{max-width:62ch}
 .hd nav .pill.ready{opacity:1}
 .hd nav:hover a.on:not(:hover){color:var(--text)}
 .hd-in::after{content:"";position:absolute;left:28px;right:28px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#ef3b2d,#ff8a5c);transform-origin:left;transform:scaleX(var(--p,0));opacity:0;transition:opacity .3s}
-.hd.on .hd-in::after{opacity:1}
+.hd.on .hd-in::after{opacity:0}
 .hd-in>.btn .go{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .hd-in>.btn:hover .go{transform:rotate(-45deg)}
 @media (prefers-reduced-motion:reduce){.hd nav .pill{transition:opacity .3s}}
@@ -232,17 +232,17 @@ p{max-width:62ch}
 @media (prefers-reduced-motion:reduce){.hd,.hero.sheet,.h-copy .kicker,.h-copy .lead,.h-copy .cta>*,.figs>div,.h-media .frame,.h-media .print,.h-media .badge,.hero-sec .mq-row{animation:none!important}}
 /* backdrop behind hero card */
 .hero-sec{position:relative;isolation:isolate}
-.hero-sec::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background-image:radial-gradient(rgba(22,23,27,.07) 1px,transparent 1.2px);background-size:22px 22px;
-  -webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000 30%,transparent 80%);mask-image:radial-gradient(70% 60% at 50% 40%,#000 30%,transparent 80%)}
-.hero-sec::after{content:"";position:absolute;inset:-60px 0 -40px;z-index:-2;pointer-events:none;
+  -webkit-mask-image:radial-gradient(90% 80% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(90% 80% at 50% 50%,#000 40%,transparent 100%)}
+body::after{content:"";position:fixed;inset:-60px;z-index:-2;pointer-events:none;
   background:radial-gradient(32% 40% at 12% 20%,rgba(255,48,40,.10),transparent 70%),
              radial-gradient(36% 46% at 88% 70%,rgba(0,159,227,.13),transparent 70%),
              radial-gradient(30% 36% at 60% 5%,rgba(0,159,227,.07),transparent 70%);
   filter:blur(10px);animation:bgDrift 22s ease-in-out infinite alternate}
 @keyframes bgDrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2%,-2%,0) scale(1.04)}100%{transform:translate3d(-2%,1.5%,0) scale(1.02)}}
 html,body{overflow-x:clip;max-width:100%}
-@media (prefers-reduced-motion:reduce){.hero-sec::after{animation:none}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
 
 /* info strip under the hero */
 .mq{max-width:1180px;margin:22px auto 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
@@ -252,11 +252,11 @@ html,body{overflow-x:clip;max-width:100%}
 .mq span:nth-of-type(even){color:transparent;-webkit-text-stroke:1px rgba(0,159,227,.6)}
 .mq i{width:9px;height:9px;border-radius:50%;margin:0 42px 0 28px;background:var(--red);box-shadow:14px 0 0 var(--blue);flex:none}
 @keyframes mq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.mq-row{max-width:1180px;margin:22px auto 0;display:flex;align-items:center;gap:20px}
+.mq-row{max-width:1180px;margin:56px auto 0;display:flex;align-items:center;gap:20px}
 .mq-row .mq{flex:1;min-width:0;margin:0}
 .mq-lbl{flex:none;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
 .mq-dots{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:10px 0 0 var(--blue);margin-right:12px}
-@media (max-width:640px){.mq-row{flex-direction:column;align-items:stretch;gap:12px;margin:16px 12px 0}.mq-lbl{align-self:center}}
+@media (max-width:640px){.mq-row{flex-direction:column;align-items:stretch;gap:12px;margin:32px 12px 0}.mq-lbl{align-self:center}}
 @media (prefers-reduced-motion:reduce){.mq-t{animation:none}}
 .strip{max-width:1180px;margin:18px auto 0;display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
 .strip>*{display:flex;gap:14px;align-items:center;padding:18px 22px;border-left:1px solid var(--line2);min-width:0}
@@ -274,6 +274,17 @@ a.cell:hover b{text-decoration:underline;text-decoration-color:#cfccc5;text-unde
 
 /* ---------- sections ---------- */
 section{padding:96px 0}
+#about{scroll-margin-top:-150px}
+section+section{position:relative}
+section+section::after{content:"";position:absolute;left:8%;right:8%;top:32px;height:1px;background:linear-gradient(90deg,transparent,var(--line) 30%,var(--line) 70%,transparent);pointer-events:none}
+/* uniform gap between sections (matches About -> Spaces) */
+section:not(.hero-sec)+section{padding-top:24px}
+section:not(.hero-sec)+section::after{top:12px}
+.tint+section,.band+section{padding-top:120px}
+.tint+section::after,.band+section::after{display:none}
+section:not(.hero-sec)+.tint,section:not(.hero-sec)+.band{padding-top:96px;margin-top:24px}
+section:not(.hero-sec)+.tint::after,section:not(.hero-sec)+.band::after{display:none}
+section+section[style*="padding:0"]::after{top:-48px}
 .tint{margin:0 16px;border-radius:30px;background:linear-gradient(180deg,#eef0f1 0%,#f2f3f3 100%);border:1px solid #e7e9ea}
 
 /* about */
@@ -288,12 +299,67 @@ section{padding:96px 0}
 .stack .loc .ico .ic{width:18px;height:18px}
 .stack .loc b{display:block;color:var(--ink);font-weight:600}
 .stack .loc small{color:var(--mut)}
-.ticks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0 28px}
-.ticks li{display:flex;gap:11px;align-items:flex-start;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);font-size:14.5px;line-height:1.4;color:var(--ink2)}
+.stack a.loc{z-index:3;text-decoration:none;cursor:pointer;transition:translate .3s var(--ease),scale .3s var(--ease),box-shadow .3s}
+.stack a.loc:hover{translate:0 -4px;scale:1.04;box-shadow:0 18px 40px rgba(0,0,0,.14)}
+.stack a.loc:hover .ico .ic{animation:pinBounce .6s var(--ease)}
+.stack a.loc:active{scale:.97}
+.stack a.loc:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@keyframes pinBounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}70%{transform:translateY(1px)}}
+.ticks{list-style:none;display:grid;grid-template-columns:1fr;gap:10px;margin:28px 0 28px}
+.ticks li:nth-child(odd) .ck{background:rgba(237,50,55,.12);color:var(--red)}
+.ticks li{display:flex;gap:11px;align-items:center;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);font-size:14.5px;line-height:1.4;color:var(--ink2)}
 .ticks .ck{width:22px;height:22px;border-radius:50%;background:var(--blue-t);color:var(--blue);display:grid;place-items:center;flex:none;margin-top:-1px}
-.ticks .ck .ic{width:13px;height:13px;stroke-width:2.6}
+.ticks .ck .ic{width:14px;height:14px;stroke-width:3.6}
 .why{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 30px;color:var(--text);font-size:15px}
 .why b{color:var(--ink);font-weight:600;display:block;margin-bottom:4px}
+/* About section animations */
+#about .stack .big img{transition:scale 1.2s var(--ease)}
+#about .stack:hover .big img{scale:1.05}
+#about .stack .small{animation:floatY 6s ease-in-out infinite}
+@keyframes floatY{0%,100%{translate:0 0}50%{translate:0 -10px}}
+#about .stack .loc .ico{position:relative}
+@keyframes pinPing{0%{opacity:.6;scale:1}100%{opacity:0;scale:1.6}}
+#about .ticks li.rv{transform:translateX(-24px)}
+#about .ticks li.rv.in{transform:none}
+#about .ticks li{transition:opacity .8s var(--ease),transform .8s var(--ease),translate .3s var(--ease),box-shadow .3s,border-color .3s}
+#about .ticks li .ck{scale:0;transition:scale .5s cubic-bezier(.34,1.8,.64,1) calc(var(--i,0)*70ms + .35s)}
+#about .ticks li.in .ck{scale:1}
+#about .ticks li{--c:var(--blue);--t:rgba(0,159,227,.07);position:relative;overflow:hidden;cursor:default;isolation:isolate}
+#about .ticks li:nth-child(odd){--c:var(--red);--t:rgba(237,50,55,.06)}
+#about .ticks li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--t),transparent 80%);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+#about .ticks li::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0 3px 3px 0;background:var(--c);transform:scaleY(.33);transition:transform .45s var(--ease)}
+#about .ticks .ck .ic{stroke-width:4.4!important}
+#about .ticks .ck{position:relative}
+#about .ticks li{--c2:var(--red)}
+#about .ticks li:nth-child(odd){--c2:var(--blue)}
+@keyframes ckSpin{to{rotate:360deg}}
+@keyframes ckGlow{0%{box-shadow:0 0 0 0 var(--c);opacity:.45}100%{box-shadow:0 0 0 9px var(--c);opacity:0}}
+#about .ticks li .ck{transition:scale .5s cubic-bezier(.34,1.8,.64,1) calc(var(--i,0)*70ms + .35s),background .3s,color .3s,rotate .3s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  #about .ticks li:hover{translate:0 -3px;box-shadow:var(--sh);border-color:transparent;color:var(--ink)}
+  #about .ticks li:hover::before{transform:none}
+  #about .ticks li:hover::after{transform:none}
+  #about .ticks li:hover .ck{rotate:-12deg;scale:1.15;background:var(--c);color:#fff;transition-delay:0s}
+}
+#about .why{border-left-color:transparent;position:relative}
+#about .why::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red);transform:scaleY(0);transform-origin:top;transition:transform 1s var(--ease) .3s}
+#about .why.in::before{transform:none}
+#about .cta .btn.p .go{transition:translate .3s var(--ease)}
+#about .cta .btn.p:hover .go{translate:4px 0}
+#about h2{font-size:clamp(25px,2.8vw,40px);margin-bottom:12px}
+#about .about{gap:56px}
+@media (min-width:1061px){
+  #about .about{align-items:stretch}
+  #about .stack{display:flex;flex-direction:column}
+  #about .stack .big{flex:1;aspect-ratio:auto;min-height:360px}
+}
+#about .stack{padding:0 34px 48px 0}
+#about .ticks{gap:10px;margin:20px 0;grid-template-columns:1fr}
+#about .ticks li{padding:12px 14px;align-items:center}
+#about .ticks li:nth-child(n){--c:var(--blue);--t:rgba(0,159,227,.07)}
+#about .ticks li:nth-child(odd){--c:var(--red);--t:rgba(237,50,55,.06)}
+#about .why{margin-bottom:22px;font-size:14.5px}
+@media (prefers-reduced-motion:reduce){#about .ticks .ck::before,#about .ticks .ck::after,#about .stack .small,#about .stack .loc .ico::after{animation:none}#about .ticks li .ck,#about .why::before{scale:1;transform:none;transition:none}#about .ticks li.rv{transform:none}}
 
 /* workspace cards */
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -303,8 +369,8 @@ section{padding:96px 0}
 .card .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .card:hover .pic img{transform:scale(1.04)}
 .card .pic .n{position:absolute;top:12px;left:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.92);font:600 11.5px/1 Inter,sans-serif;color:var(--ink);letter-spacing:.02em}
-.card .body{padding:0 22px 22px;display:flex;flex-direction:column;flex:1}
-.card .ico{margin-top:-23px;position:relative;border:3px solid #fff;width:52px;height:52px}
+.card .body{padding:22px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card .ico{position:relative;width:52px;height:52px}
 .card h3{margin:14px 0 8px}
 .card p{font-size:14.5px;line-height:1.55;color:var(--text);flex:1}
 .card .more{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:600 14px/1 Inter,sans-serif;color:var(--ink)}
@@ -330,7 +396,7 @@ section{padding:96px 0}
 .reel-pips i.on{width:22px;background:var(--ink)}
 
 /* quote */
-.quote{text-align:center;padding:88px 0}
+.quote{text-align:center;padding:88px 0 96px}
 .quote .mk{font:700 64px/0.6 Outfit,sans-serif;color:var(--red);height:30px;display:block}
 .quote .mk span{color:var(--blue)}
 .quote h2{max-width:22ch;margin:18px auto 18px}
@@ -467,7 +533,28 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 .sp-gal{background:#f1f0ed;display:flex;flex-direction:column;min-height:0}
 .sp-main{position:relative;flex:1;min-height:340px}
 .sp-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sp-thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto;scrollbar-width:none}
+.sp-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);color:#111;font-size:28px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;z-index:1;transition:background .2s}
+.sp-nav:hover{background:#fff}.sp-nav.prev{left:14px}.sp-nav.next{right:14px}.sp-nav[hidden]{display:none}
+@keyframes spPop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes spUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes spImgR{from{opacity:0;transform:scale(1.06) translateX(3%)}to{opacity:1;transform:none}}
+@keyframes spImgL{from{opacity:0;transform:scale(1.06) translateX(-3%)}to{opacity:1;transform:none}}
+@keyframes spFade{from{opacity:0}to{opacity:1}}
+.sp[open] .sp-in{animation:spPop .45s cubic-bezier(.2,.8,.2,1)}
+.sp[open]::backdrop{animation:spFade .3s ease}
+.sp[open] .sp-tx>*{animation:spUp .5s cubic-bezier(.2,.8,.2,1) both}
+.sp[open] .sp-tx>*:nth-child(2){animation-delay:.08s}.sp[open] .sp-tx>*:nth-child(3){animation-delay:.13s}
+.sp[open] .sp-tx>*:nth-child(4){animation-delay:.18s}.sp[open] .sp-tx>*:nth-child(5){animation-delay:.23s}
+.sp[open] .sp-tx>*:nth-child(6){animation-delay:.28s}.sp[open] .sp-tx>*:nth-child(7){animation-delay:.33s}
+.sp[open] .sp-tx>*:nth-child(8){animation-delay:.38s}.sp[open] .sp-tx>*:nth-child(n+9){animation-delay:.43s}
+.sp-main{overflow:hidden}
+#spM.go-r{animation:spImgR .5s cubic-bezier(.2,.8,.2,1)}#spM.go-l{animation:spImgL .5s cubic-bezier(.2,.8,.2,1)}
+.sp-nav{transition:background .2s,transform .2s}.sp-nav:hover{transform:translateY(-50%) scale(1.1)}.sp-nav:active{transform:translateY(-50%) scale(.92)}
+.sp-thumbs button{transition:opacity .25s,transform .25s,border-color .25s!important}.sp-thumbs button:hover{opacity:1;transform:translateY(-3px)}
+.sp-thumbs button.on{transform:scale(1.05)}
+.prices>div{transition:transform .2s,box-shadow .2s}.prices>div:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
+@media (prefers-reduced-motion:reduce){.sp *,.sp::backdrop,.sp .sp-in{animation:none!important;transition:none!important}}
+.sp-thumbs{scroll-behavior:smooth;display:flex;gap:8px;padding:10px;overflow-x:auto;scrollbar-width:none}
 .sp-thumbs button{flex:none;width:72px;height:54px;border-radius:10px;overflow:hidden;opacity:.6;transition:opacity .25s;border:2px solid transparent}
 .sp-thumbs button.on{opacity:1;border-color:var(--ink)}
 .sp-thumbs img{width:100%;height:100%;object-fit:cover}
@@ -525,6 +612,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
   body{font-size:15.5px}
   .wrap{padding:0 20px}
   section{padding:72px 0}
+  #about{scroll-margin-top:-110px}
   .hd{top:10px;padding:0 10px}
   .hd-in{height:58px;padding:0 7px 0 14px;gap:8px}
   .hd .logo img{height:44px}
@@ -694,20 +782,20 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
     <div class="stack">
       <div class="big unveil"><img src="images/space/cabin-lounge.webp" alt="Private cabin with a desk, storage wall and lounge seating" loading="lazy"></div>
       <div class="small drift" data-drift="-0.035" data-rot="-3"><img src="images/space/conference-2-s.webp" alt="Conference room seen through its glass front" loading="lazy"></div>
-      <div class="loc rv" style="--i:4"><span class="ico r"><svg class="ic"><use href="#i-pin"/></svg></span><span><b>Dwarka Sector 26</b><small>Opposite Yashobhoomi (IICC)</small></span></div>
+      <a class="loc rv" style="--i:4" href="https://www.google.com/maps/search/?api=1&query=CoWorks+City+Bharthal+Dwarka+Sector+26+New+Delhi" target="_blank" rel="noopener" aria-label="Open Co Works City, Dwarka Sector 26, in Google Maps"><span class="ico r"><svg class="ic"><use href="#i-pin"/></svg></span><span><b>Dwarka Sector 26</b><small>Opposite Yashobhoomi (IICC)</small></span></a>
     </div>
     <div>
-      <span class="kicker">About Us</span>
+      <span class="kicker" style="font-size:22px;font-weight:900">About Us</span>
       <h2 class="split">Take the First Step to Success by Working From an Office.</h2>
       <p class="lead rv">Co Works City provides a hassle-free environment with abundant amenities, making it the go-to destination for anyone looking for a peaceful and productive workspace in Dwarka, New Delhi.</p>
       <ul class="ticks">
         <li class="rv" style="--i:1"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span>A true coworking space.</li>
-        <li class="rv" style="--i:2"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span>Most affordable plans for you.</li>
-        <li class="rv" style="--i:3"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span>Extremely well-connected location.</li>
-        <li class="rv" style="--i:4"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span>Power back-up, fast Wi-Fi and meeting rooms.</li>
+        <li class="rv" style="--i:2"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span>100m from Dwarka Sector 25 Metro.</li>
+        <li class="rv" style="--i:3"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span>Dedicated desks, cabins and meeting rooms available.</li>
+        <li class="rv" style="--i:4"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span>Power back-up and fast Wi-Fi.</li>
       </ul>
-      <p class="why rv"><b>More than just an office seat.</b>We help your company grow from day one: the services your business needs, a stronger image in the market, new relationships, and tea and coffee for the long days.</p>
-      <div class="cta rv" style="margin-top:0">
+      <p class="why rv"><b>More than just an office seat.</b>Business services, a stronger brand image, new connections and free tea and coffee, all from day one.</p>
+      <div class="cta" style="margin-top:0">
         <a class="btn p" href="#plan">Plan Your Workspace <span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
         <a class="btn g" href="#visit">Visit Us</a>
       </div>
@@ -716,7 +804,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 </section>
 
 <!-- ============ WORKSPACES ============ -->
-<section id="spaces" style="padding-top:24px">
+<section id="spaces">
   <div class="wrap">
     <div class="head c">
       <span class="kicker">Workspaces</span>
@@ -726,7 +814,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
     <div class="cards">
       <article class="card rv" style="--i:0" data-space="seat" role="button" tabindex="0" aria-haspopup="dialog">
         <div class="pic"><img src="images/space/workstations-s.webp" alt="Partitioned workstations" loading="lazy"><span class="n">7 photos</span></div>
-        <div class="body"><span class="ico"><svg class="ic"><use href="#i-mon"/></svg></span><h3>Dedicated Seat</h3><p>A desk that's always yours, preferably the one you like best. Settle in, leave your things and return to it tomorrow.</p><span class="more">Photos &amp; Details <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+        <div class="body"><span class="ico"><svg class="ic"><use href="#i-mon"/></svg></span><h3>Dedicated Seat</h3><p>A desk that's always yours. Settle in, leave your things, and return to it tomorrow.</p><span class="more">Photos &amp; Details <svg class="ic"><use href="#i-arrow"/></svg></span></div>
       </article>
       <article class="card rv" style="--i:1" data-space="cabin" role="button" tabindex="0" aria-haspopup="dialog">
         <div class="pic"><img src="images/space/cabin-screen-s.webp" alt="Private cabin with a desk, screen and warm lamp" loading="lazy"><span class="n">10 photos</span></div>
@@ -734,7 +822,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
       </article>
       <article class="card rv" style="--i:2" data-space="meeting" role="button" tabindex="0" aria-haspopup="dialog">
         <div class="pic"><img src="images/space/conference-3-s.webp" alt="Conference room with a long table and a wall screen" loading="lazy"><span class="n">4 photos</span></div>
-        <div class="body"><span class="ico"><svg class="ic"><use href="#i-board"/></svg></span><h3>Meeting Room</h3><p>Audio-visual setup, whiteboards, tea and coffee, and fast Wi-Fi. For pitches, client meetings and brainstorms.</p><span class="more">Photos &amp; Details <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+        <div class="body"><span class="ico"><svg class="ic"><use href="#i-board"/></svg></span><h3>Meeting Room</h3><p>Audio-visual setup, whiteboards, tea and coffee, and fast Wi-Fi for pitches and client meetings.</p><span class="more">Photos &amp; Details <svg class="ic"><use href="#i-arrow"/></svg></span></div>
       </article>
       <article class="card rv" style="--i:3" data-space="virtual" role="button" tabindex="0" aria-haspopup="dialog">
         <div class="pic"><img src="images/space/reception-s.webp" alt="Reception counter and glass cabins" loading="lazy"><span class="n">3 photos</span></div>
@@ -864,7 +952,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 </section>
 
 <!-- ============ REVIEWS ============ -->
-<section id="reviews" style="padding-top:24px">
+<section id="reviews">
   <div class="wrap">
     <div class="head c">
       <span class="kicker">Reviews</span>
@@ -879,7 +967,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 </section>
 
 <!-- ============ VISIT ============ -->
-<section id="visit" style="padding-top:24px">
+<section id="visit">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Visit Us</span>
@@ -954,7 +1042,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 <!-- Workspace photos + details -->
 <dialog class="sp" id="sp" aria-labelledby="spT">
   <div class="sp-in">
-    <div class="sp-gal"><div class="sp-main"><img id="spM" alt=""></div><div class="sp-thumbs" id="spG"></div></div>
+    <div class="sp-gal"><div class="sp-main"><img id="spM" alt=""><button type="button" class="sp-nav prev" id="spPrev" aria-label="Previous photo">&#8249;</button><button type="button" class="sp-nav next" id="spNext" aria-label="Next photo">&#8250;</button></div><div class="sp-thumbs" id="spG"></div></div>
     <div class="sp-tx">
       <button type="button" class="sp-x" id="spX" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
       <span class="ico" id="spI"></span>
@@ -997,6 +1085,12 @@ function countUp(el){if(el._c||RM)return;el._c=1;const n=+el.dataset.n,suf=el.qu
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
   e.target.querySelectorAll('[data-n]').forEach(countUp)}),{rootMargin:'0px 0px -8% 0px',threshold:.12});
 $$('.rv,.split,.unveil').forEach(el=>io.observe(el));
+/* safety net: anchor jumps can skip the observer, so reveal anything already on screen */
+const revealVisible=()=>{const h=innerHeight;$$('.rv:not(.in),.split:not(.in),.unveil:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<h&&r.bottom>0){el.classList.add('in');io.unobserve(el);el.querySelectorAll('[data-n]').forEach(countUp)}})};
+let rvT;addEventListener('scroll',()=>{clearTimeout(rvT);rvT=setTimeout(revealVisible,120)},{passive:true});
+addEventListener('hashchange',()=>setTimeout(revealVisible,50));
+addEventListener('load',()=>setTimeout(revealVisible,300));
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))setTimeout(revealVisible,700)});
 
 /* ---- header shadow, current section, gentle drift on the tilted prints ---- */
 const hd=$('#hd'),qa=$('#qa'),links=$$('.hd nav a'),secs=links.map(a=>$(a.getAttribute('href'))),drifts=$$('.drift');
@@ -1070,26 +1164,31 @@ const tickLi=t=>`<li><svg class="ic"><use href="#i-check"/></svg>${t}</li>`;
    TO ADD PRICES: type the price in the second quote of each row, e.g. ['Per seat · monthly','₹ 6,500'].
    Leave it '' to show "Ask us for the price". */
 const SPACES={
-  seat:{inc:'seat',icon:'mon',tone:'',lead:"A desk that's always yours, preferably the one you like best. Settle in, leave your things and return to it tomorrow.",
+  seat:{inc:'seat',icon:'mon',tone:'',lead:"A desk that's always yours. Settle in, leave your things, and return to it tomorrow.",
     photos:['workstations','workstations-2','desks-glass','hallway','workstations-3','open-seats','hallway-2'],
     prices:[['Per seat · monthly',''],['Per seat · yearly','']]},
   cabin:{inc:'cabin',icon:'door',tone:'r',lead:"The feeling of a private room inside a shared office. A door, focus and your team's own rhythm.",
     photos:['cabin-screen','cabin-suite','cabin-three','cabin-lounge','cabin-marble','cabin-wood','cabin-storage','cabin-suite-2','cabin-glass','cabin-desk'],
     prices:[['Per cabin · monthly',''],['Per cabin · yearly','']]},
-  meeting:{inc:'meet',icon:'board',tone:'',lead:'Audio-visual setup, whiteboards, tea and coffee, and fast Wi-Fi. For pitches, client meetings and brainstorms.',
+  meeting:{inc:'meet',icon:'board',tone:'',lead:'Audio-visual setup, whiteboards, tea and coffee, and fast Wi-Fi for pitches and client meetings.',
     photos:['conference','conference-2','conference-3','team-table'],
     prices:[['Per hour',''],['Half day',''],['Full day','']]},
   virtual:{inc:'virtual',icon:'mail',tone:'k',lead:'A credible Delhi address for your business, without the cost of keeping a physical office.',
     photos:['reception','hallway-2','conference-2'],
     prices:[['Per month',''],['Per year','']]}
 };
-const dlg=$('#sp');
+const dlg=$('#sp');let spCur=0,spStep=()=>{};
+$('#spPrev').addEventListener('click',()=>spStep(-1));$('#spNext').addEventListener('click',()=>spStep(1));
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')spStep(-1);else if(e.key==='ArrowRight')spStep(1)});
 function openSpace(key){const s=SPACES[key],name=$(`.card[data-space="${key}"] h3`).textContent;
   $('#spT').textContent=name;$('#spP').textContent=s.lead;
   $('#spI').className='ico '+s.tone;$('#spI').innerHTML=`<svg class="ic"><use href="#i-${s.icon}"/></svg>`;
   $('#spInc').innerHTML=INC[s.inc].map(tickLi).join('');
   const M=$('#spM'),G=$('#spG');G.innerHTML='';
-  const pick=i=>{M.src=img(s.photos[i]);M.alt=name+', photo '+(i+1)+' of '+s.photos.length;[...G.children].forEach((b,j)=>b.classList.toggle('on',i===j))};
+  const n=s.photos.length;
+  const pick=(i,dir)=>{i=(i+n)%n;M.classList.remove('go-r','go-l');void M.offsetWidth;M.classList.add((dir??(i>=spCur?1:-1))>0?'go-r':'go-l');spCur=i;M.src=img(s.photos[i]);M.alt=name+', photo '+(i+1)+' of '+n;[...G.children].forEach((b,j)=>b.classList.toggle('on',i===j));
+    const b=G.children[i];if(b)G.scrollTo({left:b.offsetLeft-G.offsetLeft-(G.clientWidth-b.offsetWidth)/2})};
+  spStep=d=>pick(spCur+d,d);$('#spPrev').hidden=$('#spNext').hidden=n<2;
   s.photos.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1));
     b.innerHTML=`<img src="${img(p+'-s')}" alt="" loading="lazy">`;b.addEventListener('click',()=>pick(i));G.appendChild(b)});
   pick(0);
