@@ -66,7 +66,7 @@ p{max-width:62ch}
 .btn.p .go .ic{width:16px;height:16px;stroke-width:2.2}
 .btn.p:hover{background:#000;transform:scale(1.06)}
 .btn.p:hover .go{transform:none}
-.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.g{background:#fff;color:var(--ink);border:1px solid #d5d8de}
 .btn.g:hover{border-color:#cfccc5;transform:scale(1.06)}
 .btn.sm{height:40px;font-size:14px;padding:0 16px}
 .btn.p.sm{padding-right:6px}.btn.p.sm .go{width:28px;height:28px}
@@ -475,38 +475,60 @@ section+section[style*="padding:0"]::after{top:-48px}
 .help-c{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;transition:transform .25s}
 .help-c:hover{transform:translateY(-2px)}
 .help-c .ic{width:16px;height:16px;color:var(--blue)}
+.recN{margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--blue-t);color:#0b5f88;font-size:13px}
+.recN button{background:none;border:0;padding:0;font:inherit;font-weight:600;color:#0b7fb6;text-decoration:underline;cursor:pointer}
+#plan .f,#plan .help-q span{color:#a8adb8}
+#plan .res .note{color:#555a64}
+#plan+#amenities{padding-top:clamp(130px,16vh,180px)}
+#plan+#amenities::after{display:block;top:clamp(65px,8vh,90px)}
+#plan.band{margin:16px clamp(12px,2vw,28px);width:auto;box-sizing:border-box;border-radius:28px;overflow:hidden}
+.scale{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-10px 0 18px;font-size:12px;color:#a8adb8}
+.scale #big{visibility:hidden;color:#fff}
+.scale #big a{color:var(--blue);font-weight:600;text-decoration:underline}
+.scale.max #big{visibility:visible}
+@media(max-width:1060px){.range{height:44px;background:linear-gradient(90deg,var(--blue) calc(var(--f,0)*100%),#33363d 0) center/100% 6px no-repeat}.range::-webkit-slider-thumb{width:44px;height:44px;border-width:14px}.range::-moz-range-thumb{width:16px;height:16px;border-width:14px}}
+.help-a{display:flex;gap:8px;flex-wrap:wrap}
+.help-c.wa{background:transparent;color:#fff;border:1px solid #3a3e46}
+.help-c.wa .ic{color:#25d366}
+@media(max-width:1060px){.help-a{width:100%}.help-a .help-c{flex:1;justify-content:center;min-height:44px}}
 /* desktop: fit the whole planner in one screen */
 @media(min-width:1061px){
-  #plan{scroll-margin-top:12px;min-height:calc(100vh - 24px);min-height:calc(100svh - 24px);display:flex;align-items:center;padding-top:clamp(84px,11vh,110px)!important;padding-bottom:clamp(24px,4vh,48px)!important}
+  #plan{scroll-margin-top:12px;min-height:calc(100vh - 24px);min-height:calc(100svh - 24px);display:flex;align-items:center;padding-top:clamp(76px,9.5vh,96px)!important;padding-bottom:clamp(16px,2.5vh,32px)!important}
   #plan>.wrap{width:100%}
-  #plan .head{margin-bottom:clamp(18px,3vh,32px)}
-  #plan .head{display:grid;grid-template-columns:auto 1fr;column-gap:40px;align-items:end;max-width:none}
+  #plan .head{margin-bottom:clamp(12px,2vh,22px)}
+  #plan .head{display:grid;grid-template-columns:1.1fr 1fr;column-gap:clamp(28px,4vw,56px);align-items:end;max-width:none}
   #plan .head .kicker{grid-column:1/-1}
-  #plan .head h2{font-size:clamp(1.6rem,2.4vw,2.2rem)!important;margin:0}
-  #plan .head .lead{margin:0;font-size:14.5px;max-width:46ch;justify-self:end}
+  #plan .head h2{font-size:clamp(1.5rem,2.1vw,1.95rem)!important;margin:0;max-width:20ch}
+  #plan .head .lead{margin:0;font-size:14.5px;max-width:46ch;justify-self:start}
   #plan .chips label{padding:9px 14px;font-size:14px}
   #plan .plan{grid-template-columns:1.1fr 1fr}
-  #plan .ctrls{display:flex;flex-direction:column}
+  #plan .ctrls{display:flex;flex-direction:column;padding-top:0}
+  #plan .res{margin-top:0}
   #plan .help{margin-top:auto}
   #plan .plan{align-items:stretch;gap:clamp(28px,4vw,56px)}
-  #plan .ctrls .chips{margin-bottom:clamp(14px,2.4vh,24px)}
+  #plan .ctrls .chips{margin-bottom:clamp(10px,1.8vh,18px)}
   #plan .f{margin-bottom:9px}
-  #plan .bigN b{font-size:2.6rem}
+  #plan .bigN b{font-size:2.1rem}
   #plan .range{margin:6px 0 12px}
-  #plan .seats{gap:4px;margin-bottom:clamp(14px,2.4vh,24px)}
-  #plan .res{padding:clamp(18px,2.6vh,28px) 26px}
-  #plan .res h3{font-size:1.4rem}
-  #plan .res #recP{margin-top:6px;font-size:14px}
-  #plan .sum{margin:clamp(10px,1.8vh,18px) 0}
-  #plan .sum div{padding:9px 12px}
-  #plan .inc{gap:6px 16px;font-size:13.5px}
-  #plan .recph{margin-top:clamp(10px,1.8vh,18px)}
-  #plan .recph img{aspect-ratio:auto;height:clamp(70px,13vh,130px)}
-  #plan .res .row{margin-top:clamp(12px,2vh,20px)}
-  #plan .note{margin-top:8px;font-size:12px}
+  #plan .seats{gap:3px;margin-bottom:clamp(10px,1.8vh,18px)}
+  #plan .seats i{aspect-ratio:auto;height:clamp(8px,1.1vh,12px);border-radius:3px}
+  #plan .res{padding:clamp(16px,2.2vh,24px) 24px}
+  #plan .res h3{font-size:1.25rem}
+  #plan .res #recP{margin-top:4px;font-size:13.5px;line-height:1.5}
+  #plan .sum{margin:clamp(8px,1.4vh,14px) 0}
+  #plan .sum div{padding:7px 12px}
+  #plan .inc{gap:4px 16px;font-size:13px}
+  #plan .recph{margin-top:clamp(8px,1.4vh,14px)}
+  #plan .recph img{aspect-ratio:auto;height:clamp(48px,7.5vh,86px)}
+  #plan .inc li:nth-child(n+5){display:none}
+  #plan .recN{margin-top:8px;padding:6px 10px;font-size:12.5px}
+  #plan .help{padding:12px 16px}
+  #plan .res .row{margin-top:clamp(10px,1.6vh,16px)}
+  #plan .note{margin-top:6px;font-size:12px}
+  #plan .res:has(#recN:not([hidden])) .recph{display:none}
 }
 @media(min-width:1061px) and (max-height:860px){
-  #plan .recph img{height:clamp(56px,9vh,84px)}
+  #plan .recph img{height:clamp(44px,6.5vh,70px)}
   #plan .inc li:nth-child(n+5){display:none}
 }
 
@@ -517,11 +539,74 @@ section+section[style*="padding:0"]::after{top:-48px}
 .amen b{display:block;font:600 1.06rem/1.25 Outfit,sans-serif;color:var(--ink);margin:18px 0 6px}
 .amen small{display:block;font-size:14px;line-height:1.5;color:var(--text)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
-.stats>div{padding:26px 28px;border-left:1px solid var(--line2)}
+.stats>div{padding:26px 28px;border-left:1px solid var(--line)}
 .stats>div:first-child{border-left:0}
 .stats b{display:block;font:600 2.4rem/1 Outfit,sans-serif;color:var(--ink);letter-spacing:-.03em}
 .stats b i{font-style:normal;color:var(--red)}
 .stats span{display:block;color:var(--mut);font-size:14px;margin-top:8px}
+/* desktop: fit amenities + stats in one viewport */
+@media (min-width:1025px) and (min-height:600px){
+  #amenities .amen{grid-auto-rows:1fr}
+  #amenities,#plan+#amenities{scroll-margin-top:-96px;height:100vh;height:100svh;box-sizing:border-box;display:flex;align-items:center;padding-top:clamp(84px,10vh,104px);padding-bottom:clamp(16px,2.5vh,32px)}
+  #plan+#amenities{margin-top:clamp(56px,8vh,90px)}
+  #plan+#amenities::after{top:calc(clamp(56px,8vh,90px) / -2)}
+  #amenities .amen>div{align-content:start;align-items:start}
+  #amenities .amen b{grid-column:2;margin-top:4px!important}
+  #amenities .amen small{grid-column:2}
+  #amenities>.wrap{width:100%}
+  #amenities .head{margin-bottom:clamp(12px,1.8vh,20px)}
+  #amenities .head h2{font-size:clamp(1.7rem,2.6vw,2.4rem)}
+  #amenities .head .lead{margin-top:8px;font-size:15px;max-width:60ch}
+  #amenities .amen{gap:clamp(10px,1.4vh,16px)}
+  #amenities .amen>div{padding:clamp(14px,2vh,22px) 20px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
+  #amenities .amen .ico{grid-row:1/3;align-self:start}
+  #amenities .amen b{margin:0 0 4px}
+  #amenities .amen small{font-size:13.5px;line-height:1.45}
+  #amenities .stats{margin-top:clamp(12px,2vh,20px)}
+  #amenities .stats>div{padding:clamp(14px,2.2vh,22px) 26px}
+  #amenities .stats b{font-size:clamp(1.8rem,3.4vh,2.3rem)}
+  #amenities .stats span{margin-top:4px}
+  /* fill the frame: cards grow into the free space, nothing left empty at the bottom */
+  #amenities{padding-bottom:clamp(28px,4vh,48px)}
+  #amenities .amen>div{padding:26px clamp(20px,1.6vw,26px);column-gap:18px}
+  #amenities .amen .ico{width:clamp(48px,6vh,60px);height:clamp(48px,6vh,60px);border-radius:16px}
+  #amenities .amen .ico .ic{width:24px;height:24px}
+  #amenities .amen b{font-size:clamp(1.08rem,2.2vh,1.3rem);margin-bottom:8px}
+  #amenities .amen small{font-size:clamp(13.5px,1.7vh,15.5px);line-height:1.55}
+  #amenities .stats>div{padding:clamp(18px,2.8vh,28px) 30px}
+  #amenities .stats b{font-size:clamp(2rem,4.2vh,2.8rem)}
+  #amenities .stats span{font-size:15px}
+  /* keep the next section's divider out of this frame */
+  #amenities+section{padding-top:150px}
+  #amenities+section::after{top:75px}
+}
+
+#amenities .metro{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--blue-t);color:var(--ink);font-size:14px;font-weight:500}
+#amenities .metro{text-decoration:none;transition:background .3s,transform .3s var(--ease)}
+#amenities .metro:hover{background:#d9effb;transform:translateY(-1px)}
+#amenities .metro .ic{width:18px;height:18px;color:var(--blue)}
+@media (min-width:1025px) and (min-height:600px){#amenities .metro{margin-top:10px}}
+/* amenities animations */
+#amenities .amen>div{position:relative;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s,border-color .45s,opacity .8s var(--ease)}
+#amenities .amen>div::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(14,165,233,.09),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+#amenities .amen>div:has(.ico.r)::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(239,68,68,.08),transparent 45%)}
+#amenities .amen>div{border-radius:var(--r);isolation:isolate}
+#amenities .amen>div::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--blue),var(--red));transform:scaleX(0);transform-origin:left;opacity:0;transition:transform .5s var(--ease),opacity .2s}
+#amenities .amen>div.in:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(15,23,42,.25);border-color:transparent}
+#amenities .amen>div:hover::before{opacity:1}
+#amenities .amen>div.in:hover::after{transform:scaleX(1);opacity:1}
+#amenities .amen .ico{transition:transform .5s var(--ease)}
+#amenities .amen>div:hover .ico{transform:rotate(-8deg) scale(1.1)}
+#amenities .amen>div.in .ico{animation:inPop .7s var(--ease) both;animation-delay:calc(var(--i,0)*90ms + .25s)}
+#amenities .amen>div.in .ico .ic{animation:amFloat 3.6s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.6s)}
+@keyframes amFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+#amenities .stats{position:relative;overflow:hidden}
+#amenities .stats::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);pointer-events:none}
+#amenities .stats.in::after{animation:shine 6s ease-in-out 1s infinite}
+#amenities .stats>div{transition:background .35s}
+#amenities .stats>div:hover{background:#fafafa}
+#amenities .stats>div:hover b i{display:inline-block;animation:inPop .5s var(--ease)}
+@media (prefers-reduced-motion:reduce){#amenities .amen>div.in .ico,#amenities .amen>div.in .ico .ic,#amenities .stats.in::after{animation:none}}
 
 /* reviews */
 .voices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -583,6 +668,8 @@ footer a:hover{color:#fff}
 /* floating quick actions */
 .qa{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .4s,transform .4s var(--ease)}
 .qa.on{opacity:1;transform:none;pointer-events:auto}
+.qa.on.hide{opacity:0;transform:translateY(10px);pointer-events:none}
+@media (max-width:480px){#amenities .amen{grid-template-columns:1fr}}
 .qa a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);color:var(--ink)}
 .qa a.wa{background:#1fa855;border-color:#1fa855;color:#fff}
 
@@ -714,7 +801,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
   .amen small{font-size:13px}
   .stats{grid-template-columns:1fr 1fr}
   .stats>div:nth-child(3){border-left:0}
-  .stats>div:nth-child(n+3){border-top:1px solid var(--line2)}
+  .stats>div:nth-child(n+3){border-top:1px solid var(--line)}
   .stats>div{padding:20px}
   .stats b{font-size:2rem}
   .map{min-height:440px}
@@ -963,6 +1050,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
         <span class="f">Team size</span>
         <div class="bigN"><b id="size">4</b><small id="sizeW">people</small></div>
         <input class="range" id="people" type="range" min="1" max="50" value="4" aria-label="Team size">
+        <div class="scale"><span>1</span><span id="big">50+ people → <a href="tel:+919958614447">Talk to us</a></span><span>50+</span></div>
         <div class="seats" id="seats" aria-hidden="true"></div>
         <span class="f">For how long?</span>
         <div class="chips" role="radiogroup" aria-label="For how long?" style="margin-bottom:20px">
@@ -973,13 +1061,14 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
         </div>
         <div class="help">
           <div class="help-q"><b>Not sure what fits?</b><span>Talk to us. We'll walk you through the options in a few minutes.</span></div>
-          <a class="help-c" href="tel:+919958614447"><svg class="ic"><use href="#i-phone"/></svg>+91 99586 14447</a>
+          <div class="help-a"><a class="help-c" href="tel:+919958614447" aria-label="Call +91 99586 14447"><svg class="ic"><use href="#i-phone"/></svg>+91 99586 14447</a><a class="help-c wa" id="wa2" href="https://wa.me/919958614447?text=Hi%20Co%20Works%20City!%20I%20need%20help%20picking%20a%20workspace." target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp us</a></div>
         </div>
       </div>
       <div class="res rv" id="res" style="--i:2" aria-live="polite">
         <span class="kicker">Our suggestion</span>
         <h3 id="recT"></h3>
         <p id="recP"></p>
+        <p class="recN" id="recN" hidden><span id="recNt"></span> <button type="button" id="keep">Keep dedicated seats</button></p>
         <div class="sum">
           <div><small>Team</small><b id="sumN">4</b></div>
           <div><small>Duration</small><b id="sumD">1 month</b></div>
@@ -991,7 +1080,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
           <a class="btn p" id="wa" target="_blank" rel="noopener">Send on WhatsApp <span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
           <a class="btn g" id="ml">Send by Email</a>
         </div>
-        <p class="note">Rates are shared by the team after you send this. No sign-up, no forms.</p>
+        <p class="note">Your message will include the space type, team size and duration you picked. The team replies with rates. No sign-up, no forms.</p>
       </div>
     </div>
   </div>
@@ -1003,17 +1092,18 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
     <div class="head c">
       <span class="kicker">Amenities</span>
       <h2 class="split">Everything That Keeps the Work Running</h2>
-      <p class="lead rv">Office space solutions designed for all your needs. The basics, done properly, so your team never has to think about them.</p>
+      <p class="lead rv">The basics, done properly, so your team never has to think about them.</p>
+      <a class="metro rv" style="--i:1" href="#visit"><svg class="ic" aria-hidden="true"><use href="#i-train"/></svg>100m from Dwarka Sector 25 Metro</a>
     </div>
     <div class="amen">
-      <div class="rv" style="--i:0"><span class="ico"><svg class="ic"><use href="#i-bolt"/></svg></span><b>Power Back-up</b><small>Work doesn't stop when the grid does.</small></div>
-      <div class="rv" style="--i:1"><span class="ico"><svg class="ic"><use href="#i-wifi"/></svg></span><b>High-Speed Internet</b><small>Built for video calls and heavy uploads.</small></div>
-      <div class="rv" style="--i:2"><span class="ico"><svg class="ic"><use href="#i-snow"/></svg></span><b>Centralised A/C</b><small>Comfortable at 3 pm in June.</small></div>
-      <div class="rv" style="--i:3"><span class="ico"><svg class="ic"><use href="#i-shield"/></svg></span><b>CCTV Security</b><small>Round-the-clock eyes on the building.</small></div>
-      <div class="rv" style="--i:0"><span class="ico r"><svg class="ic"><use href="#i-clock"/></svg></span><b>Fixed Hours</b><small>Open 9:30 am to 7:30 pm, so the whole team can plan around it.</small></div>
-      <div class="rv" style="--i:1"><span class="ico r"><svg class="ic"><use href="#i-cup"/></svg></span><b>Tea &amp; Coffee</b><small>Fuel for the long stretches, with a pantry on the floor.</small></div>
-      <div class="rv" style="--i:2"><span class="ico r"><svg class="ic"><use href="#i-sofa"/></svg></span><b>Collaboration Areas</b><small>Room for casual discussions, teamwork and a short break.</small></div>
-      <div class="rv" style="--i:3"><span class="ico r"><svg class="ic"><use href="#i-build"/></svg></span><b>Reception &amp; Washrooms</b><small>A front desk for your visitors and clean washrooms.</small></div>
+      <div class="rv" style="--i:0"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><b>Power Back-up</b><small>Work doesn't stop when the grid does.</small></div>
+      <div class="rv" style="--i:1"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg></span><b>High-Speed Internet</b><small>Built for video calls and heavy uploads.</small></div>
+      <div class="rv" style="--i:2"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-snow"/></svg></span><b>Centralised A/C</b><small>Comfortable at 3 pm in June.</small></div>
+      <div class="rv" style="--i:3"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><b>CCTV Security</b><small>Round-the-clock eyes on the building.</small></div>
+      <div class="rv" style="--i:0"><span class="ico r"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><b>Predictable Hours</b><small>Open 9:30 am to 7:30 pm, Monday to Saturday.</small></div>
+      <div class="rv" style="--i:1"><span class="ico r"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg></span><b>Tea &amp; Coffee</b><small>Fuel for the long stretches, with a pantry on the floor.</small></div>
+      <div class="rv" style="--i:2"><span class="ico r"><svg class="ic" aria-hidden="true"><use href="#i-sofa"/></svg></span><b>Collaboration Areas</b><small>Room for casual discussions, teamwork and a short break.</small></div>
+      <div class="rv" style="--i:3"><span class="ico r"><svg class="ic" aria-hidden="true"><use href="#i-build"/></svg></span><b>Reception</b><small>A front desk for your visitors, plus clean washrooms.</small></div>
     </div>
     <div class="stats rv">
       <div><b data-n="200">200<i>+</i></b><span>Happy customers</span></div>
@@ -1050,7 +1140,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
       <div class="map rv">
         <iframe title="Map showing Co Works City, Dwarka Sector 26" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=CoWorks+City,+497+Bharthal,+Dwarka+Sector+26,+New+Delhi&amp;output=embed"></iframe>
         <div class="ways">
-          <div><span class="ico"><svg class="ic"><use href="#i-train"/></svg></span>100 m from Yashobhoomi Dwarka Sector 25 metro</div>
+          <div><span class="ico"><svg class="ic"><use href="#i-train"/></svg></span>100m from Dwarka Sector 25 Metro</div>
           <div><span class="ico r"><svg class="ic"><use href="#i-build"/></svg></span>Opposite Yashobhoomi, the International Convention Centre</div>
           <div><span class="ico"><svg class="ic"><use href="#i-road"/></svg></span>On the Dwarka Expressway</div>
           <div><span class="ico k"><svg class="ic"><use href="#i-road"/></svg></span>500 m from UER-II</div>
@@ -1104,7 +1194,7 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
       <div><h4>Explore</h4><ul><li><a href="#about">About Us</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#plan">Plan Your Workspace</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:+919958614447">+91 99586 14447</a></li><li><a href="mailto:contact@coworkscity.com">contact@coworkscity.com</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=CoWorks+City+Bharthal+Dwarka+Sector+26+New+Delhi" target="_blank" rel="noopener">497 Bharthal, Dwarka Sector 26,<br>Opposite International Convention Center,<br>New Delhi 110077</a></li><li><a href="https://www.instagram.com/coworks_city/" target="_blank" rel="noopener">Instagram @coworks_city</a></li></ul></div>
     </div>
-    <div class="f-bot"><span class="two"><i></i><i></i>&nbsp;© <span id="yr">2026</span> Co Works City. All rights reserved.</span><span>Open every day, 9:30 am – 7:30 pm</span></div>
+    <div class="f-bot"><span class="two"><i></i><i></i>&nbsp;© <span id="yr">2026</span> Co Works City. All rights reserved.</span><span>Open Monday to Saturday, 9:30 am – 7:30 pm</span></div>
   </div>
 </footer>
 
@@ -1158,6 +1248,8 @@ function countUp(el){if(el._c||RM)return;el._c=1;const n=+el.dataset.n,suf=el.qu
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
   e.target.querySelectorAll('[data-n]').forEach(countUp)}),{rootMargin:'0px 0px -8% 0px',threshold:.12});
 $$('.rv,.split,.unveil').forEach(el=>io.observe(el));
+new IntersectionObserver(([e])=>$('#qa').classList.toggle('hide',e.isIntersecting),{rootMargin:'0px 0px -10% 0px'}).observe($('#amenities .amen'));
+$$('#amenities .amen>div').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
 /* safety net: anchor jumps can skip the observer, so reveal anything already on screen */
 const revealVisible=()=>{const h=innerHeight;$$('.rv:not(.in),.split:not(.in),.unveil:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<h&&r.bottom>0){el.classList.add('in');io.unobserve(el);el.querySelectorAll('[data-n]').forEach(countUp)}})};
 let rvT;addEventListener('scroll',()=>{clearTimeout(rvT);rvT=setTimeout(revealVisible,120)},{passive:true});
@@ -1275,20 +1367,25 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>document.documentElement.classList.remove('lock'));
 
 /* ---- planner ---- */
-const seats=$('#seats');let prev=0;
+const seats=$('#seats');let prev=0,keep=false,lastNeed='';
 for(let i=0;i<50;i++)seats.appendChild(document.createElement('i'));
 const PH={seat:['workstations','open-seats','workstations-2'],cabin:['cabin-screen','cabin-three','cabin-wood'],suite:['cabin-suite','cabin-suite-2','team-table'],meet:['conference','conference-3','conference-2'],virtual:['reception','hallway','desks-glass']};
 function plan(){
   const n=+$('#people').value,need=$('[name=need]:checked').value,dur=$('[name=dur]:checked').value;
-  $('#size').textContent=n;$('#sizeW').textContent=n>1?'people':'person';
+  $('#size').textContent=n>=50?'50+':n;$('.scale').classList.toggle('max',n>=50);$('#sizeW').textContent=n>1?'people':'person';
   $('#people').style.setProperty('--f',(n-1)/49);
   [...seats.children].forEach((d,i)=>{const on=i<n;if(on&&!d.classList.contains('on'))d.style.setProperty('--d',Math.min(Math.max(i-prev,0)*18,400)+'ms');d.classList.toggle('on',on)});
   prev=n;
+  if(need!==lastNeed){keep=false;lastNeed=need}
+  const over=need==='seat'&&n>=4&&!keep;
   let T,P,K;
   if(need==='virtual'){K='virtual';T='Virtual office';P='A professional Delhi business address for your registration and mail, with no desk to maintain. You can upgrade to a seat whenever you need to be on site.'}
   else if(need==='meet'){K='meet';T=n>12?'Meeting room, large format':'Meeting room';P=`Meeting room for ${n} with audio-visual setup, whiteboards, tea/coffee and fast Wi-Fi. ${n>12?'For this headcount we will confirm the best-sized room for you.':''}`}
-  else if(need==='cabin'||n>=4){K='cabin';T=n>14?'Cabin suite':'Private cabin';P=`A lockable private space for your team of ${n}, in the middle of a shared community, so you get privacy without isolation.`}
+  else if(need==='cabin'||over){K='cabin';T=n>14?'Cabin suite':'Private cabin';P=`A lockable private space for your team of ${n}, in the middle of a shared community, so you get privacy without isolation.`}
   else{K='seat';T=n===1?'Your own dedicated seat':`${n} dedicated seats, side by side`;P='Reserved seats that are always yours, chosen where you like. Add a private cabin later if the team grows.'}
+  $('#recN').hidden=!over;
+  if(over)$('#recNt').textContent=`You picked dedicated seats, but a team of ${n} usually fits a private cabin better.`;
+  const picked=$('[name=need]:checked+label').textContent;
   const res=$('#res');
   if(res._t!==T){res._t=T;res.classList.remove('swap');void res.offsetWidth;res.classList.add('swap')}
   $('#recT').textContent=T;$('#recP').textContent=P;
@@ -1297,11 +1394,14 @@ function plan(){
   const ph=PH[T==='Cabin suite'?'suite':K],box=$('#recPh');
   if(box._k!==ph.join()){box._k=ph.join();box.className='recph'+(ph.length===1?' one':'');
     box.innerHTML=ph.map(p=>`<img src="${img(p+'-s')}" alt="" loading="lazy">`).join('')}
-  const msg=`Hi Co Works City! I'd like to know about: ${T} for ${n} ${n>1?'people':'person'}, for ${dur}. Could you share rates and availability?`;
+  const what=over?`${picked} (or a ${T.toLowerCase()}, as you suggested)`:T;
+  const msg=`Hi Co Works City! I'd like to know about: ${what} for ${n} ${n>1?'people':'person'}, for ${dur}. Could you share rates and availability?`;
   $('#wa').href=WA+encodeURIComponent(msg);
+  $('#wa2').href=WA+encodeURIComponent(`Hi Co Works City! I'm looking at ${what} for ${n} ${n>1?'people':'person'}, for ${dur}, but I'm not sure it's the right fit. Could you help me pick?`);
   $('#ml').href='mailto:contact@coworkscity.com?subject='+encodeURIComponent('Workspace enquiry: '+T)+'&body='+encodeURIComponent(msg);
 }
-$('#planForm').addEventListener('input',plan);plan();
+$('#planForm').addEventListener('input',plan);
+$('#keep').addEventListener('click',()=>{keep=true;plan()});plan();
 
 /* ---- book a visit ---- */
 $('#form').addEventListener('submit',e=>{e.preventDefault();
